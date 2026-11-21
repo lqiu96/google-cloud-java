@@ -378,9 +378,13 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
   List<Entity> put(FullEntity<?>... entities);
 
   /**
-   * {@inheritDoc} with specified {@link DatastoreExecutionOptions}.
+   * A Datastore put operation with specified {@link DatastoreExecutionOptions}. This method will
+   * also allocate an id for any entity with an incomplete key. See <a
+   * href="https://docs.cloud.google.com/datastore/docs/concepts/entities">Entities, properties, and
+   * keys</a> for upsert semantics and automatic ID allocation for incomplete keys.
    *
    * @throws DatastoreException upon failure
+   * @throws IllegalArgumentException if any of the given entities is missing a key
    */
   @BetaApi
   List<Entity> put(List<FullEntity<?>> entities, DatastoreExecutionOptions executionOptions);
@@ -584,7 +588,9 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
 
   /**
    * Submits a {@link AggregationQuery} and returns {@link AggregationResults}. {@link ReadOption}s
-   * can be specified if desired.
+   * can be specified if desired. See <a
+   * href="https://docs.cloud.google.com/datastore/docs/aggregation-queries">Datastore aggregation
+   * queries</a> for supported aggregations and result semantics.
    *
    * <p>Example of running an {@link AggregationQuery} to find the count of entities of one kind.
    *
@@ -600,7 +606,7 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
    *    .build();
    * AggregationResults aggregationResults = datastore.runAggregation(aggregationQuery);
    * for (AggregationResult aggregationResult : aggregationResults) {
-   *     System.out.println(aggregationResult.get("total_count"));
+   *   System.out.println(aggregationResult.getLong("total_count"));
    * }
    * }</pre>
    *
@@ -617,8 +623,8 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
    *     .build();
    * AggregationResults aggregationResults = datastore.runAggregation(aggregationQuery);
    * for (AggregationResult aggregationResult : aggregationResults) {
-   *   System.out.println(aggregationResult.get("total_count"));
-   *   System.out.println(aggregationResult.get("count_upto_100"));
+   *   System.out.println(aggregationResult.getLong("total_count"));
+   *   System.out.println(aggregationResult.getLong("count_upto_100"));
    * }
    * }</pre>
    *
