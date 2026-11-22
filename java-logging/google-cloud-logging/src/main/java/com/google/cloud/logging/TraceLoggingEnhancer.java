@@ -16,7 +16,11 @@
 
 package com.google.cloud.logging;
 
-/* Adds tracing support for logging with thread-local trace ID tracking. */
+/**
+ * Adds tracing support for logging with thread-local trace ID tracking. See <a
+ * href="https://docs.cloud.google.com/trace/docs/trace-log-integration">Integrating with Cloud
+ * Logging</a> for how Cloud Logging correlates log entries with Cloud Trace IDs.
+ */
 public class TraceLoggingEnhancer implements LoggingEnhancer {
 
   public TraceLoggingEnhancer() {}
