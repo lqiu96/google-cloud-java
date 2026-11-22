@@ -49,14 +49,16 @@ import org.jspecify.annotations.Nullable;
  * <pre>{@code
  * // Increase flow control limits if there was throttling in the past 5 minutes and throttled time
  * // was longer than 1 minute.
- * while(true) {
- *    FlowControlEvent event = flowControlEventStats.getLastFlowControlEvent();
- *    if (event != null
- *         && event.getTimestampMs() > System.currentMillis() - TimeUnit.MINUTES.toMillis(5)
- *         && event.getThrottledTimeInMs() > TimeUnit.MINUTES.toMillis(1)) {
- *      flowController.increaseThresholds(elementSteps, byteSteps);
- *    }
- *    Thread.sleep(TimeUnit.MINUTE.toMillis(10));
+ * while (true) {
+ *   FlowControlEvent event = flowControlEventStats.getLastFlowControlEvent();
+ *   if (event != null
+ *       && event.getTimestampMs() > System.currentTimeMillis() - TimeUnit.MINUTES.toMillis(5)) {
+ *     Long throttledTimeMs = event.getThrottledTime(TimeUnit.MILLISECONDS);
+ *     if (throttledTimeMs != null && throttledTimeMs > TimeUnit.MINUTES.toMillis(1)) {
+ *       flowController.increaseThresholds(elementSteps, byteSteps);
+ *     }
+ *   }
+ *   Thread.sleep(TimeUnit.MINUTES.toMillis(10));
  * }
  * }</pre>
  */
