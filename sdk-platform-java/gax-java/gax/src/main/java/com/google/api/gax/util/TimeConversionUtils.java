@@ -33,6 +33,11 @@ package com.google.api.gax.util;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * Utility methods for converting between {@link java.time.Duration} or {@link java.time.Instant}
+ * and their legacy {@code org.threeten.bp} counterparts. All methods return {@code null} when given
+ * a {@code null} input.
+ */
 @NullMarked
 public class TimeConversionUtils {
   public static java.time.@Nullable Duration toJavaTimeDuration(

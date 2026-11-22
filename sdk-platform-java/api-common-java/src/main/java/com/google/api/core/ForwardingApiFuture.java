@@ -34,6 +34,14 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+/**
+ * An {@link ApiFuture} that forwards all method calls to a delegate {@link ApiFuture}. Subclass
+ * this decorator to customize specific {@link ApiFuture} methods (for example, overriding {@code
+ * cancel} or {@code get}). For transforming results, handling failures, or registering callbacks,
+ * prefer {@link ApiFutures}.
+ *
+ * @param <T> the result type returned by the future
+ */
 public class ForwardingApiFuture<T> implements ApiFuture<T> {
   private final ApiFuture<T> delegate;
 

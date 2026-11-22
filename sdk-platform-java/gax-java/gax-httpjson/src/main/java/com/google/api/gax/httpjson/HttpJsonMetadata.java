@@ -38,6 +38,10 @@ import java.util.Map;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * Container for HTTP/JSON call headers, status message, and any associated exception passed through
+ * {@link HttpJsonClientCall} and {@link HttpJsonClientInterceptor}.
+ */
 @NullMarked
 @AutoValue
 @InternalExtensionOnly
@@ -54,6 +58,11 @@ public abstract class HttpJsonMetadata {
     return new AutoValue_HttpJsonMetadata.Builder().setHeaders(Collections.emptyMap());
   }
 
+  /**
+   * Returns a copy of this metadata whose header map replaces (rather than merges with) the
+   * existing headers. Keys with empty value lists are omitted, and keys with multiple values keep
+   * only the first value.
+   */
   public HttpJsonMetadata withHeaders(Map<String, List<String>> headers) {
     Map<String, Object> extraHeaders = new HashMap<>();
     for (Map.Entry<String, List<String>> entrySet : headers.entrySet()) {

@@ -36,6 +36,17 @@ import com.google.api.core.ObsoleteApi;
 import java.util.concurrent.ScheduledExecutorService;
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Supplies or instantiates a {@link Watchdog} for monitoring server-streaming RPCs, configured via
+ * {@link ClientSettings.Builder} or {@link StubSettings.Builder}.
+ *
+ * <p>Callers should check each {@code needs*} predicate before invoking the matching {@code with*}
+ * method, and prefer {@link #withCheckIntervalDuration(java.time.Duration)} over the obsolete
+ * {@link #withCheckInterval(org.threeten.bp.Duration)}.
+ *
+ * @see InstantiatingWatchdogProvider
+ * @see FixedWatchdogProvider
+ */
 @NullMarked
 public interface WatchdogProvider {
   boolean needsClock();
@@ -58,8 +69,12 @@ public interface WatchdogProvider {
 
   WatchdogProvider withExecutor(ScheduledExecutorService executor);
 
+  /** Returns the configured {@link Watchdog}, or {@code null} if stream monitoring is disabled. */
   Watchdog getWatchdog();
 
-  /** Return true if the watchdog should be automatically unscheduled. */
+  /**
+   * Returns {@code true} if {@link ClientContext} should shut down the returned {@link Watchdog}
+   * when the client closes.
+   */
   boolean shouldAutoClose();
 }

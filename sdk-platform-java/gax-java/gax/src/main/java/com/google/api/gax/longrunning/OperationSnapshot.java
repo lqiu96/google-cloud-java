@@ -59,8 +59,8 @@ public interface OperationSnapshot {
   Object getResponse();
 
   /**
-   * If the operation is done and it failed, returns the failure status code; if the operation is
-   * not done or if it succeeded, returns null.
+   * Returns the failure status code if the operation is done and failed, or a {@link StatusCode}
+   * with {@link StatusCode.Code#OK} when no error is set.
    */
   StatusCode getErrorCode();
 
