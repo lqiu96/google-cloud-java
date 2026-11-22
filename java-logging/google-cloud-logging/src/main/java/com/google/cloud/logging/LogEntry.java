@@ -42,13 +42,14 @@ import java.util.Objects;
 
 /**
  * A Cloud Logging log entry. All log entries are represented via objects of this class. Log entries
- * can have different type of payloads: an UTF-8 string (see {@link Payload.StringPayload}), a JSON
- * object (see {@link Payload.JsonPayload}, or a protobuf object (see {@link Payload.ProtoPayload}).
- * Entries can also store additional information about the operation or the HTTP request that
- * generated the log (see {@link LogEntry#getOperation()} and {@link LogEntry#getHttpRequest()},
- * respectively).
+ * can have different types of payloads: a UTF-8 string (see {@link Payload.StringPayload}), a JSON
+ * object (see {@link Payload.JsonPayload}), or a protobuf object (see {@link
+ * Payload.ProtoPayload}). Entries can also store additional information about the operation or the
+ * HTTP request that generated the log (see {@link LogEntry#getOperation()} and {@link
+ * LogEntry#getHttpRequest()}, respectively).
  *
- * @see <a href="https://cloud.google.com/logging/docs/view/logs_index">Log Entries and Logs</a>
+ * @see <a href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry">LogEntry
+ *     REST reference</a>
  */
 public class LogEntry implements Serializable {
 
@@ -165,10 +166,12 @@ public class LogEntry implements Serializable {
 
     /**
      * Sets the time the log entry was received by Cloud Logging, in milliseconds. If omitted, the
-     * Logging service will set the time at which the log entry is received.
+     * Logging service will set the time at which the log entry is received. See <a
+     * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.receive_timestamp">LogEntry.receiveTimestamp</a>
+     * for how Cloud Logging populates this output-only receive timestamp.
      *
      * @deprecated This method is no longer recommended to setup the receive time timestamp.
-     *     <p>Use {@link setReceiveTimestamp(Instant)} instead.
+     *     <p>Use {@link #setReceiveTimestamp(Instant)} instead.
      */
     @CanIgnoreReturnValue
     @Deprecated
@@ -251,7 +254,12 @@ public class LogEntry implements Serializable {
 
     /**
      * Sets the resource name of the trace associated with the log entry, if any. If it contains a
-     * relative resource name, the name is assumed to be relative to `//tracing.googleapis.com`.
+     * relative resource name, the name is assumed to be relative to {@code
+     * //tracing.googleapis.com}. See <a
+     * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.trace">LogEntry.trace</a>
+     * for supported trace ID formats and <a
+     * href="https://docs.cloud.google.com/trace/docs/trace-log-integration">Integrating with Cloud
+     * Logging</a> for correlating logs with Cloud Trace.
      */
     @CanIgnoreReturnValue
     public Builder setTrace(String trace) {
@@ -261,7 +269,12 @@ public class LogEntry implements Serializable {
 
     /**
      * Sets the resource name of the trace associated with the log entry, if any. If it contains a
-     * relative resource name, the name is assumed to be relative to `//tracing.googleapis.com`.
+     * relative resource name, the name is assumed to be relative to {@code
+     * //tracing.googleapis.com}. See <a
+     * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.trace">LogEntry.trace</a>
+     * for supported trace ID formats and <a
+     * href="https://docs.cloud.google.com/trace/docs/trace-log-integration">Integrating with Cloud
+     * Logging</a> for correlating logs with Cloud Trace.
      */
     @CanIgnoreReturnValue
     public Builder setTrace(Object trace) {
@@ -298,11 +311,13 @@ public class LogEntry implements Serializable {
     }
 
     /**
-     * Sets the payload for this log entry. The log entry payload can be provided as an UTF-8 string
-     * (see {@link Payload.StringPayload}), a JSON object (see {@link Payload.JsonPayload}, or a
+     * Sets the payload for this log entry. The log entry payload can be provided as a UTF-8 string
+     * (see {@link Payload.StringPayload}), a JSON object (see {@link Payload.JsonPayload}), or a
      * protobuf object (see {@link Payload.ProtoPayload}).
      *
-     * @see <a href="https://cloud.google.com/logging/docs/view/logs_index">Log Entries and Logs</a>
+     * @see <a
+     *     href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.oneof_payload">LogEntry
+     *     payload fields</a>
      */
     @CanIgnoreReturnValue
     public Builder setPayload(Payload<?> payload) {
@@ -362,10 +377,13 @@ public class LogEntry implements Serializable {
   }
 
   /**
-   * Returns the time at which the event described by the log entry occurred, in milliseconds.
+   * Returns the time at which the event described by the log entry occurred, in milliseconds. See
+   * <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.timestamp">LogEntry.timestamp</a>
+   * for event timestamp precision and retention behavior.
    *
    * @deprecated This method is no longer recommended to get the entry timestamp.
-   *     <p>Use {@link getInstantTimestamp()} instead.
+   *     <p>Use {@link #getInstantTimestamp()} instead.
    * @return timestamp in milliseconds
    */
   @Deprecated
@@ -383,10 +401,12 @@ public class LogEntry implements Serializable {
   }
 
   /**
-   * Returns the time the log entry was received by Cloud Logging, in milliseconds.
+   * Returns the time the log entry was received by Cloud Logging, in milliseconds. See <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.receive_timestamp">LogEntry.receiveTimestamp</a>
+   * for how Cloud Logging assigns this output-only timestamp.
    *
    * @deprecated This method is no longer recommended to get the received time timestamp.
-   *     <p>Use {@link getInstantReceiveTimestamp()} instead.
+   *     <p>Use {@link #getInstantReceiveTimestamp()} instead.
    * @return timestamp in milliseconds
    */
   @Deprecated
@@ -395,7 +415,9 @@ public class LogEntry implements Serializable {
   }
 
   /**
-   * Returns the time the log entry was received by Cloud Logging, in milliseconds.
+   * Returns the time the log entry was received by Cloud Logging. See <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.receive_timestamp">LogEntry.receiveTimestamp</a>
+   * for how Cloud Logging assigns this output-only timestamp.
    *
    * @return timestamp as {@link Instant}
    */
@@ -436,7 +458,12 @@ public class LogEntry implements Serializable {
 
   /**
    * Returns the resource name of the trace associated with the log entry, if any. If it contains a
-   * relative resource name, the name is assumed to be relative to `//tracing.googleapis.com`.
+   * relative resource name, the name is assumed to be relative to {@code //tracing.googleapis.com}.
+   * See <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.trace">LogEntry.trace</a>
+   * for supported trace ID formats and <a
+   * href="https://docs.cloud.google.com/trace/docs/trace-log-integration">Integrating with Cloud
+   * Logging</a> for correlating logs with Cloud Trace.
    */
   public String getTrace() {
     // For backwards compatibility return null when trace not set instead of "null".
@@ -463,11 +490,13 @@ public class LogEntry implements Serializable {
   }
 
   /**
-   * Returns the payload for this log entry. The log entry payload can be an UTF-8 string (see
-   * {@link Payload.StringPayload}), a JSON object (see {@link Payload.JsonPayload}, or a protobuf
-   * object (see {@link Payload.ProtoPayload}).
+   * Returns the payload for this log entry. The log entry payload can be a UTF-8 string (see {@link
+   * Payload.StringPayload}), a JSON object (see {@link Payload.JsonPayload}), or a protobuf object
+   * (see {@link Payload.ProtoPayload}).
    *
-   * @see <a href="https://cloud.google.com/logging/docs/view/logs_index">Log Entries and Logs</a>
+   * @see <a
+   *     href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#FIELDS.oneof_payload">LogEntry
+   *     payload fields</a>
    */
   @SuppressWarnings("unchecked")
   public <T extends Payload<?>> T getPayload() {
