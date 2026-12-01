@@ -180,6 +180,11 @@ public final class ListTasksRequest extends com.google.protobuf.GeneratedMessage
    * permission on the [Task][google.cloud.tasks.v2.Task] resource.
    * </pre>
    *
+   * <p>{@link Task.View#BASIC} omits payload bodies for both HTTP targets ({@link
+   * HttpRequest#getBody()}) and App Engine targets ({@link AppEngineHttpRequest#getBody()}).
+   * Request {@link Task.View#FULL} to include payload bodies; lacking {@code
+   * cloudtasks.tasks.fullView} fails with permanent {@code PERMISSION_DENIED}.
+   *
    * <code>.google.cloud.tasks.v2.Task.View response_view = 2;</code>
    *
    * @return The responseView.
@@ -895,6 +900,11 @@ public final class ListTasksRequest extends com.google.protobuf.GeneratedMessage
      * `cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)
      * permission on the [Task][google.cloud.tasks.v2.Task] resource.
      * </pre>
+     *
+     * <p>{@link Task.View#BASIC} omits payload bodies for both HTTP targets ({@link
+     * HttpRequest#getBody()}) and App Engine targets ({@link AppEngineHttpRequest#getBody()}). Set
+     * {@link Task.View#FULL} to retrieve payload bodies (requires {@code cloudtasks.tasks.fullView}
+     * IAM permission; unauthorized calls fail with permanent {@code PERMISSION_DENIED}).
      *
      * <code>.google.cloud.tasks.v2.Task.View response_view = 2;</code>
      *

@@ -104,6 +104,7 @@ public final class Task extends com.google.protobuf.GeneratedMessage
      * sensitive data.
      *
      * This view does not include the
+     * [body in HttpRequest][google.cloud.tasks.v2.HttpRequest.body] or the
      * [body in
      * AppEngineHttpRequest][google.cloud.tasks.v2.AppEngineHttpRequest.body].
      * Bodies are desirable to return only when needed, because they
@@ -118,11 +119,14 @@ public final class Task extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * All information is returned.
+     * All information is returned, including payload bodies
+     * ([HttpRequest.body][google.cloud.tasks.v2.HttpRequest.body] and
+     * [AppEngineHttpRequest.body][google.cloud.tasks.v2.AppEngineHttpRequest.body]).
      *
      * Authorization for [FULL][google.cloud.tasks.v2.Task.View.FULL] requires
      * `cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)
-     * permission on the [Queue][google.cloud.tasks.v2.Queue] resource.
+     * permission on the [Queue][google.cloud.tasks.v2.Queue] resource; lacking
+     * this permission fails with permanent `PERMISSION_DENIED`.
      * </pre>
      *
      * <code>FULL = 2;</code>
@@ -160,6 +164,7 @@ public final class Task extends com.google.protobuf.GeneratedMessage
      * sensitive data.
      *
      * This view does not include the
+     * [body in HttpRequest][google.cloud.tasks.v2.HttpRequest.body] or the
      * [body in
      * AppEngineHttpRequest][google.cloud.tasks.v2.AppEngineHttpRequest.body].
      * Bodies are desirable to return only when needed, because they
@@ -175,11 +180,14 @@ public final class Task extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * All information is returned.
+     * All information is returned, including payload bodies
+     * ([HttpRequest.body][google.cloud.tasks.v2.HttpRequest.body] and
+     * [AppEngineHttpRequest.body][google.cloud.tasks.v2.AppEngineHttpRequest.body]).
      *
      * Authorization for [FULL][google.cloud.tasks.v2.Task.View.FULL] requires
      * `cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)
-     * permission on the [Queue][google.cloud.tasks.v2.Queue] resource.
+     * permission on the [Queue][google.cloud.tasks.v2.Queue] resource; lacking
+     * this permission fails with permanent `PERMISSION_DENIED`.
      * </pre>
      *
      * <code>FULL = 2;</code>
@@ -351,6 +359,11 @@ public final class Task extends com.google.protobuf.GeneratedMessage
    * * `TASK_ID` can contain only letters ([A-Za-z]), numbers ([0-9]),
    * hyphens (-), or underscores (_). The maximum length is 500 characters.
    * </pre>
+   *
+   * <p>Caller-assigned task names deduplicate enqueues by returning {@code ALREADY_EXISTS}. Deleted
+   * or completed task names remain tombstoned (typically 1 hour and up to 24 hours, or up to 9 days
+   * on legacy {@code queue.yaml}/{@code queue.xml} queues), so rescheduling requires a new or
+   * server-generated task name.
    *
    * <code>string name = 1;</code>
    *
@@ -1894,6 +1907,11 @@ public final class Task extends com.google.protobuf.GeneratedMessage
      * * `TASK_ID` can contain only letters ([A-Za-z]), numbers ([0-9]),
      * hyphens (-), or underscores (_). The maximum length is 500 characters.
      * </pre>
+     *
+     * <p>Caller-assigned task names deduplicate enqueues by returning {@code ALREADY_EXISTS}.
+     * Deleted or completed task names remain tombstoned (typically 1 hour and up to 24 hours, or up
+     * to 9 days on legacy {@code queue.yaml}/{@code queue.xml} queues), so rescheduling requires a
+     * new or server-generated task name.
      *
      * <code>string name = 1;</code>
      *

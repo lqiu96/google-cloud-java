@@ -18,12 +18,22 @@ package com.google.cloud.pubsub.v1;
 
 import com.google.pubsub.v1.PubsubMessage;
 
-/** This interface can be implemented by users of {@link Subscriber} to receive messages. */
+/**
+ * This interface can be implemented by users of {@link Subscriber} to receive messages.
+ *
+ * <p>Because {@link AckReplyConsumer#ack()} is fire-and-forget and discards server acknowledgment
+ * responses, it cannot confirm exactly-once delivery settlement. Use {@link
+ * MessageReceiverWithAckResponse} when consuming from subscriptions with exactly-once delivery
+ * enabled.
+ */
 public interface MessageReceiver {
   /**
    * Called when a message is received by the subscriber. The implementation must arrange for {@link
    * AckReplyConsumer#ack()} or {@link AckReplyConsumer#nack()} to be called after processing the
-   * {@code message}.
+   * {@code message}. Leaving a message unacknowledged causes the subscriber to keep extending its
+   * ack deadline up to the configured maximum ack extension period (1 hour by default); call {@link
+   * AckReplyConsumer#nack()} explicitly on transient processing failures to release the lease
+   * immediately for redelivery.
    * <!--SNIPPET receiveMessage-->
    *
    * <pre>{@code

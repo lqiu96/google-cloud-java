@@ -101,6 +101,21 @@
  * }
  * }</pre>
  *
+ * <p>{@link Storage#signUrl(BlobInfo, long, java.util.concurrent.TimeUnit,
+ * Storage.SignUrlOption...)} defaults to V2 signing unless {@link
+ * Storage.SignUrlOption#withV4Signature()} is specified; V4 signatures enforce a maximum expiration
+ * of 7 days (604,800 seconds) and reject longer lifetimes locally before signing. Signing requires
+ * a {@link com.google.auth.ServiceAccountSigner}: when running with keyless ambient credentials
+ * (such as Compute Engine, Cloud Run, or developer CLI Application Default Credentials without a
+ * local private key file), supply a remote signer such as {@link
+ * com.google.auth.oauth2.ImpersonatedCredentials} via {@link
+ * Storage.SignUrlOption#signWith(com.google.auth.ServiceAccountSigner)} to sign through IAM
+ * Credentials {@code signBlob} (permission errors from {@code signBlob} are permanent and
+ * non-retryable). For signed {@code PUT} upload URLs, bind {@code Content-Type} and any custom
+ * extension headers (such as {@code x-goog-meta-*}) into the signature with {@link
+ * Storage.SignUrlOption#withContentType()} and {@link
+ * Storage.SignUrlOption#withExtHeaders(java.util.Map)}.
+ *
  * @see <a href="https://cloud.google.com/storage/">Google Cloud Storage</a>
  */
 package com.google.cloud.storage;

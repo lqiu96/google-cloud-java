@@ -67,6 +67,16 @@ import org.jspecify.annotations.Nullable;
  * such as threads. In the example above, try-with-resources is used, which automatically calls
  * close().
  *
+ * <p>Behavioral notes for {@code translateText}: omitting {@code mimeType} defaults to {@code
+ * "text/html"} and HTML-escapes characters such as {@code '}, {@code "}, {@code <}, and {@code &}
+ * in responses (set {@code "text/plain"} for plain text); requests with {@code glossaryConfig}
+ * require a regional {@code parent} matching the glossary's location (not {@code global}) and
+ * return glossary-applied results in {@link TranslateTextResponse#getGlossaryTranslationsList()}
+ * rather than {@link TranslateTextResponse#getTranslationsList()}; and {@code translateText} has no
+ * default retry policy (configure explicit retry settings on {@link
+ * TranslationServiceSettings.Builder#translateTextSettings()} for transient {@code UNAVAILABLE}
+ * errors, while treating {@code INVALID_ARGUMENT} and {@code PERMISSION_DENIED} as permanent).
+ *
  * <table>
  *    <caption>Methods</caption>
  *    <tr>
@@ -943,6 +953,20 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Translates input text and returns translated text.
    *
+   * <p>This convenience overload omits {@code mimeType}, so input is treated as {@code "text/html"}
+   * and characters such as {@code '}, {@code "}, {@code <}, and {@code &} are HTML-entity-escaped
+   * in responses. Use {@link #translateText(TranslateTextRequest)} or a {@code mimeType} overload
+   * with {@code "text/plain"} for plain text, or {@link #translateText(TranslateTextRequest)} when
+   * configuring {@code glossaryConfig} (which requires a regional {@code parent} matching the
+   * glossary's location, not {@code global}, and populates {@link
+   * TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+   * TranslateTextResponse#getTranslationsList()}).
+   *
+   * <p>{@code translateText} has no default retry policy; configure explicit retry settings via
+   * {@link TranslationServiceSettings.Builder#translateTextSettings()} to retry transient {@code
+   * UNAVAILABLE} errors. {@code INVALID_ARGUMENT} and {@code PERMISSION_DENIED} are permanent
+   * errors.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -990,6 +1014,20 @@ public class TranslationServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Translates input text and returns translated text.
+   *
+   * <p>This convenience overload omits {@code mimeType}, so input is treated as {@code "text/html"}
+   * and characters such as {@code '}, {@code "}, {@code <}, and {@code &} are HTML-entity-escaped
+   * in responses. Use {@link #translateText(TranslateTextRequest)} or a {@code mimeType} overload
+   * with {@code "text/plain"} for plain text, or {@link #translateText(TranslateTextRequest)} when
+   * configuring {@code glossaryConfig} (which requires a regional {@code parent} matching the
+   * glossary's location, not {@code global}, and populates {@link
+   * TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+   * TranslateTextResponse#getTranslationsList()}).
+   *
+   * <p>{@code translateText} has no default retry policy; configure explicit retry settings via
+   * {@link TranslationServiceSettings.Builder#translateTextSettings()} to retry transient {@code
+   * UNAVAILABLE} errors. {@code INVALID_ARGUMENT} and {@code PERMISSION_DENIED} are permanent
+   * errors.
    *
    * <p>Sample code:
    *
@@ -1039,6 +1077,13 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Translates input text and returns translated text.
    *
+   * <p>When {@code mimeType} is blank, input is treated as {@code "text/html"} and characters such
+   * as {@code '}, {@code "}, {@code <}, and {@code &} are escaped as HTML entities in responses;
+   * pass {@code "text/plain"} for plain text. {@code translateText} has no default retry policy;
+   * configure explicit retry settings via {@link
+   * TranslationServiceSettings.Builder#translateTextSettings()} for transient {@code UNAVAILABLE}
+   * errors. {@code INVALID_ARGUMENT} and {@code PERMISSION_DENIED} are permanent errors.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1080,7 +1125,9 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/global/models/general/nmt`.
    *     <p>If not provided, the default Google model (NMT) will be used
    * @param mimeType Optional. The format of the source text, for example, "text/html",
-   *     "text/plain". If left blank, the MIME type defaults to "text/html".
+   *     "text/plain". If left blank, the MIME type defaults to "text/html", which escapes
+   *     characters such as {@code '}, {@code "}, {@code <}, and {@code &} as HTML entities. Use
+   *     {@code "text/plain"} for plain text.
    * @param sourceLanguageCode Optional. The ISO-639 language code of the input text if known, for
    *     example, "en-US" or "sr-Latn". Supported language codes are listed in [Language
    *     Support](https://cloud.google.com/translate/docs/languages). If the source language isn't
@@ -1116,6 +1163,13 @@ public class TranslationServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Translates input text and returns translated text.
+   *
+   * <p>When {@code mimeType} is blank, input is treated as {@code "text/html"} and characters such
+   * as {@code '}, {@code "}, {@code <}, and {@code &} are escaped as HTML entities in responses;
+   * pass {@code "text/plain"} for plain text. {@code translateText} has no default retry policy;
+   * configure explicit retry settings via {@link
+   * TranslationServiceSettings.Builder#translateTextSettings()} for transient {@code UNAVAILABLE}
+   * errors. {@code INVALID_ARGUMENT} and {@code PERMISSION_DENIED} are permanent errors.
    *
    * <p>Sample code:
    *
@@ -1158,7 +1212,9 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/global/models/general/nmt`.
    *     <p>If not provided, the default Google model (NMT) will be used
    * @param mimeType Optional. The format of the source text, for example, "text/html",
-   *     "text/plain". If left blank, the MIME type defaults to "text/html".
+   *     "text/plain". If left blank, the MIME type defaults to "text/html", which escapes
+   *     characters such as {@code '}, {@code "}, {@code <}, and {@code &} as HTML entities. Use
+   *     {@code "text/plain"} for plain text.
    * @param sourceLanguageCode Optional. The ISO-639 language code of the input text if known, for
    *     example, "en-US" or "sr-Latn". Supported language codes are listed in [Language
    *     Support](https://cloud.google.com/translate/docs/languages). If the source language isn't
@@ -1195,6 +1251,26 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Translates input text and returns translated text.
    *
+   * <p>Behavioral notes:
+   *
+   * <ul>
+   *   <li><strong>MIME type default:</strong> When {@link TranslateTextRequest#getMimeType()} is
+   *       omitted or blank, input is treated as {@code "text/html"}, which escapes characters such
+   *       as {@code '}, {@code "}, {@code <}, and {@code &} as HTML entities in responses. Set
+   *       {@code mimeType} to {@code "text/plain"} for plain text.
+   *   <li><strong>Glossaries:</strong> Requests specifying {@link
+   *       TranslateTextRequest#getGlossaryConfig()} require a regional {@code parent} matching the
+   *       glossary's location ({@code projects/{project}/locations/{location}}, not {@code global};
+   *       otherwise {@code INVALID_ARGUMENT} is returned), and return glossary-applied results in
+   *       {@link TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+   *       TranslateTextResponse#getTranslationsList()}.
+   *   <li><strong>Retries:</strong> {@code translateText} has no default retry policy in generated
+   *       clients. Configure explicit retry settings via {@link
+   *       TranslationServiceSettings.Builder#translateTextSettings()} to retry transient {@code
+   *       UNAVAILABLE} errors; {@code INVALID_ARGUMENT} and {@code PERMISSION_DENIED} are permanent
+   *       errors.
+   * </ul>
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1230,6 +1306,15 @@ public class TranslationServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Translates input text and returns translated text.
+   *
+   * <p>Omitting {@code mimeType} defaults to {@code "text/html"} (HTML-escaping characters such as
+   * {@code '}, {@code "}, {@code <}, and {@code &}; set {@code "text/plain"} for plain text).
+   * Requests using {@code glossaryConfig} require a regional {@code parent} matching the glossary's
+   * location (not {@code global}) and return glossary-applied results in {@link
+   * TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+   * TranslateTextResponse#getTranslationsList()}. This callable has no default retry policy;
+   * transient {@code UNAVAILABLE} errors require explicit retry settings, while {@code
+   * INVALID_ARGUMENT} and {@code PERMISSION_DENIED} are permanent errors.
    *
    * <p>Sample code:
    *

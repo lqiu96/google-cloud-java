@@ -37,6 +37,28 @@
  *   Queue response = cloudTasksClient.getQueue(name);
  * }
  * }</pre>
+ *
+ * <p>Behavioral notes for {@link CloudTasksClient}:
+ *
+ * <ul>
+ *   <li><strong>Task response views:</strong> {@code getTask} and {@code listTasks} default {@code
+ *       responseView} to {@link Task.View#BASIC}, which omits payload bodies for both HTTP targets
+ *       ({@link HttpRequest#getBody()}) and App Engine targets ({@link
+ *       AppEngineHttpRequest#getBody()}). Convenience overloads {@code getTask(TaskName/String)}
+ *       and {@code listTasks(QueueName/String)} always use {@code BASIC}; pass {@link
+ *       GetTaskRequest} or {@link ListTasksRequest} with {@code setResponseView(Task.View.FULL)}
+ *       (requiring {@code cloudtasks.tasks.fullView} IAM permission) to retrieve payload bodies.
+ *   <li><strong>Task deduplication and tombstones:</strong> Caller-assigned task names deduplicate
+ *       enqueues by returning {@code ALREADY_EXISTS}. Deleted or completed task names remain
+ *       tombstoned (typically 1 hour and up to 24 hours, or up to 9 days on legacy {@code
+ *       queue.yaml}/{@code queue.xml} queues), so rescheduling requires a new or server-generated
+ *       task name.
+ *   <li><strong>Retries and permanent errors:</strong> {@code createTask} has no default retry
+ *       policy in generated clients (configure via {@link
+ *       CloudTasksSettings.Builder#createTaskSettings()}). Retrying {@code UNAVAILABLE} on a named
+ *       task may observe {@code ALREADY_EXISTS} if the first attempt succeeded before
+ *       disconnecting. {@code NOT_FOUND} and {@code PERMISSION_DENIED} are permanent errors.
+ * </ul>
  */
 @Generated("by gapic-generator-java")
 package com.google.cloud.tasks.v2;

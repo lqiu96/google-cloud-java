@@ -71,8 +71,19 @@ import javax.annotation.Nullable;
  *
  * <p>The subscriber handles the ack management, by automatically extending the ack deadline while
  * the message is being processed, to then issue the ack or nack of such message when the processing
- * is done (see {@link Builder#setMaxAckExtensionPeriod(Duration)}). <strong>Note:</strong> message
- * redelivery is still possible.
+ * is done (see {@link Builder#setMaxAckExtensionPeriodDuration(java.time.Duration)}).
+ * <strong>Note:</strong> message redelivery is still possible. Leaving a message unacknowledged
+ * causes the subscriber to continue extending its lease up to {@code maxAckExtensionPeriod} (1 hour
+ * by default); on transient processing failures, call {@code nack()} explicitly so the lease is
+ * released immediately for prompt redelivery.
+ *
+ * <p>{@link MessageReceiver} uses fire-and-forget {@link AckReplyConsumer#ack()} calls that discard
+ * server acknowledgment responses and cannot confirm exactly-once delivery settlement. For
+ * subscriptions with exactly-once delivery enabled, use {@link #newBuilder(ProjectSubscriptionName,
+ * MessageReceiverWithAckResponse)} or {@link #newBuilder(String, MessageReceiverWithAckResponse)}
+ * and check that the {@link com.google.api.core.ApiFuture} returned by {@link
+ * AckReplyConsumerWithResponse#ack()} completes with {@link AckResponse#SUCCESSFUL} before treating
+ * a message as settled.
  *
  * <p>It also provides customizable options that control:
  *
@@ -243,7 +254,11 @@ public class Subscriber extends AbstractApiService implements SubscriberInterfac
   }
 
   /**
-   * Constructs a new {@link Builder}.
+   * Constructs a new {@link Builder} using a fire-and-forget {@link MessageReceiver}.
+   *
+   * <p>Server acknowledgment responses are discarded by {@link AckReplyConsumer#ack()}. For
+   * subscriptions with exactly-once delivery enabled where settlement must be confirmed, use {@link
+   * #newBuilder(ProjectSubscriptionName, MessageReceiverWithAckResponse)} instead.
    *
    * @param subscription Cloud Pub/Sub subscription to bind the subscriber to
    * @param receiver an implementation of {@link MessageReceiver} used to process the received
@@ -253,13 +268,32 @@ public class Subscriber extends AbstractApiService implements SubscriberInterfac
     return newBuilder(subscription.toString(), receiver);
   }
 
+  /**
+   * Constructs a new {@link Builder} using a {@link MessageReceiverWithAckResponse} so callers can
+   * observe server acknowledgment results.
+   *
+   * <p>Use this overload for subscriptions with exactly-once delivery enabled. The {@link
+   * com.google.api.core.ApiFuture} returned by {@link AckReplyConsumerWithResponse#ack()} completes
+   * normally with an {@link AckResponse} status ({@link AckResponse#SUCCESSFUL} when confirmed, or
+   * a permanent failure status such as {@link AckResponse#INVALID}, {@link
+   * AckResponse#PERMISSION_DENIED}, {@link AckResponse#FAILED_PRECONDITION}, or {@link
+   * AckResponse#OTHER}).
+   *
+   * @param subscription Cloud Pub/Sub subscription to bind the subscriber to
+   * @param receiver an implementation of {@link MessageReceiverWithAckResponse} used to process the
+   *     received messages and inspect acknowledgment responses
+   */
   public static Builder newBuilder(
       ProjectSubscriptionName subscription, MessageReceiverWithAckResponse receiver) {
     return newBuilder(subscription.toString(), receiver);
   }
 
   /**
-   * Constructs a new {@link Builder}.
+   * Constructs a new {@link Builder} using a fire-and-forget {@link MessageReceiver}.
+   *
+   * <p>Server acknowledgment responses are discarded by {@link AckReplyConsumer#ack()}. For
+   * subscriptions with exactly-once delivery enabled where settlement must be confirmed, use {@link
+   * #newBuilder(String, MessageReceiverWithAckResponse)} instead.
    *
    * @param subscription Cloud Pub/Sub subscription to bind the subscriber to
    * @param receiver an implementation of {@link MessageReceiver} used to process the received
@@ -269,6 +303,21 @@ public class Subscriber extends AbstractApiService implements SubscriberInterfac
     return new Builder(subscription, receiver);
   }
 
+  /**
+   * Constructs a new {@link Builder} using a {@link MessageReceiverWithAckResponse} so callers can
+   * observe server acknowledgment results.
+   *
+   * <p>Use this overload for subscriptions with exactly-once delivery enabled. The {@link
+   * com.google.api.core.ApiFuture} returned by {@link AckReplyConsumerWithResponse#ack()} completes
+   * normally with an {@link AckResponse} status ({@link AckResponse#SUCCESSFUL} when confirmed, or
+   * a permanent failure status such as {@link AckResponse#INVALID}, {@link
+   * AckResponse#PERMISSION_DENIED}, {@link AckResponse#FAILED_PRECONDITION}, or {@link
+   * AckResponse#OTHER}).
+   *
+   * @param subscription Cloud Pub/Sub subscription to bind the subscriber to
+   * @param receiver an implementation of {@link MessageReceiverWithAckResponse} used to process the
+   *     received messages and inspect acknowledgment responses
+   */
   public static Builder newBuilder(String subscription, MessageReceiverWithAckResponse receiver) {
     return new Builder(subscription, receiver);
   }

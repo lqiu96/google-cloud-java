@@ -77,6 +77,10 @@ public final class TranslateTextResponse extends com.google.protobuf.GeneratedMe
    * [`contents`][google.cloud.translation.v3.TranslateTextRequest.contents].
    * </pre>
    *
+   * <p>Always contains standard translations without glossary substitutions. When {@code
+   * glossaryConfig} is provided in the request, read {@link #getGlossaryTranslationsList()} for
+   * glossary-applied results.
+   *
    * <code>repeated .google.cloud.translation.v3.Translation translations = 1;</code>
    */
   @java.lang.Override
@@ -164,6 +168,10 @@ public final class TranslateTextResponse extends com.google.protobuf.GeneratedMe
    * if no terms apply. This field has the same length as
    * [`contents`][google.cloud.translation.v3.TranslateTextRequest.contents].
    * </pre>
+   *
+   * <p>Read this field instead of {@link #getTranslationsList()} when {@code glossaryConfig} is set
+   * on the request. When no glossary is configured, this list is empty and callers should read
+   * {@link #getTranslationsList()}.
    *
    * <code>repeated .google.cloud.translation.v3.Translation glossary_translations = 3;</code>
    */

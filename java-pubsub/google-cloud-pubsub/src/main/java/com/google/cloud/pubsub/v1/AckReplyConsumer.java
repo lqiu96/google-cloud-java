@@ -16,17 +16,31 @@
 
 package com.google.cloud.pubsub.v1;
 
-/** Accepts a reply, sending it to the service. */
+/**
+ * Accepts a fire-and-forget reply, sending it to the service without exposing the server
+ * acknowledgment response.
+ *
+ * <p>For subscriptions with exactly-once delivery enabled where server confirmation is required
+ * before treating a message as settled, use {@link AckReplyConsumerWithResponse} via {@link
+ * MessageReceiverWithAckResponse}.
+ */
 public interface AckReplyConsumer {
   /**
    * Acknowledges that the message has been successfully processed. The service will not send the
    * message again.
+   *
+   * <p>This call is fire-and-forget and discards server acknowledgment failures; it cannot confirm
+   * settlement on exactly-once delivery subscriptions.
    */
   void ack();
 
   /**
    * Signals that the message has not been successfully processed. The service should resend the
    * message.
+   *
+   * <p>Calling {@code nack()} sends a {@code ModifyAckDeadline} request with a zero deadline so the
+   * message lease is released immediately for prompt redelivery, rather than being extended up to
+   * the subscriber's maximum ack extension period (1 hour by default).
    */
   void nack();
 }

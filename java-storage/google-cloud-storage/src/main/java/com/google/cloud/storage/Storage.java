@@ -3004,6 +3004,11 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
     /**
      * The HTTP method to be used with the signed URL. If this method is not called, defaults to
      * GET.
+     *
+     * <p>For signed {@link HttpMethod#PUT} upload URLs, bind any {@code Content-Type} header and
+     * custom extension headers (such as {@code x-goog-meta-*}) into the signed headers using {@link
+     * #withContentType()} and {@link #withExtHeaders(Map)} so callers sending those headers match
+     * the signature.
      */
     @TransportCompatibility(Transport.HTTP)
     public static SignUrlOption httpMethod(HttpMethod httpMethod) {
@@ -3014,6 +3019,11 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
      * Use it if signature should include the blob's content-type. When used, users of the signed
      * URL should include the blob's content-type with their request. If using this URL from a
      * browser, you must include a content type that matches what the browser will send.
+     *
+     * <p>The {@link BlobInfo} passed to {@link Storage#signUrl} must have a non-null content type
+     * set via {@link BlobInfo.Builder#setContentType(String)} (otherwise {@code signUrl} throws
+     * {@link IllegalArgumentException}), and callers uploading with the signed URL must send the
+     * exact matching {@code Content-Type} header.
      */
     @TransportCompatibility(Transport.HTTP)
     public static SignUrlOption withContentType() {
@@ -3033,6 +3043,10 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
      * Use it if signature should include the blob's canonicalized extended headers. When used,
      * users of the signed URL should include the canonicalized extended headers with their request.
      *
+     * <p>For V4 signed URLs, extension headers (such as custom metadata headers {@code
+     * x-goog-meta-*}) are bound into {@code X-Goog-SignedHeaders} and must be sent with matching
+     * values by callers to avoid signature mismatch errors.
+     *
      * @see <a href="https://cloud.google.com/storage/docs/xml-api/reference-headers">Request
      *     Headers</a>
      */
@@ -3051,9 +3065,10 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
     }
 
     /**
-     * Use if signature version should be V4. Note that V4 Signed URLs can't have an expiration
-     * longer than 7 days. V2 will be the default if neither this or {@code withV2Signature()} is
-     * called.
+     * Use if signature version should be V4. Note that V4 Signed URLs enforce a maximum expiration
+     * of 7 days (604,800 seconds); {@link Storage#signUrl} validates this limit locally and throws
+     * {@link IllegalArgumentException} for longer lifetimes before invoking the signer. V2 is the
+     * default if neither this nor {@code withV2Signature()} is called.
      */
     @TransportCompatibility(Transport.HTTP)
     public static SignUrlOption withV4Signature() {
@@ -3063,6 +3078,13 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
     /**
      * Provides a service account signer to sign the URL. If not provided an attempt is made to get
      * it from the environment.
+     *
+     * <p>Keyless ambient credentials (such as Compute Engine, Cloud Run, or developer CLI
+     * Application Default Credentials without a local private key file) do not implement {@link
+     * ServiceAccountSigner}. Pass a remote signer such as {@link
+     * com.google.auth.oauth2.ImpersonatedCredentials} to sign remotely through IAM Credentials
+     * {@code signBlob}. Permission errors returned by {@code signBlob} are permanent and
+     * non-retryable, failing immediately with {@link SigningException}.
      *
      * @see <a href="https://cloud.google.com/storage/docs/authentication#service_accounts">Service
      *     Accounts</a>
@@ -4786,6 +4808,28 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
    *   <li>The default credentials, if no credentials were passed to {@link StorageOptions}
    * </ol>
    *
+   * <p>Key behavioral details:
+   *
+   * <ul>
+   *   <li><strong>Signing version and expiration:</strong> Signing defaults to V2 unless {@link
+   *       SignUrlOption#withV4Signature()} is specified. V4 signatures enforce a maximum
+   *       expiration of 7 days (604,800 seconds) and reject longer lifetimes locally with {@link
+   *       IllegalArgumentException} before calling the signer.
+   *   <li><strong>Keyless ambient credentials:</strong> Ambient credentials without a local private
+   *       key file (such as Compute Engine, Cloud Run, or developer CLI Application Default
+   *       Credentials) do not implement {@link ServiceAccountSigner} and throw {@link
+   *       IllegalStateException} unless a remote signer such as {@link
+   *       com.google.auth.oauth2.ImpersonatedCredentials} is provided via {@link
+   *       SignUrlOption#signWith(ServiceAccountSigner)} or {@link StorageOptions}, which signs
+   *       remotely through IAM Credentials {@code signBlob}. Permission errors from IAM {@code
+   *       signBlob} are permanent and non-retryable, throwing {@link SigningException} immediately.
+   *   <li><strong>Signed {@code PUT} uploads:</strong> When generating a {@link HttpMethod#PUT}
+   *       upload URL, set {@link BlobInfo.Builder#setContentType(String)} together with {@link
+   *       SignUrlOption#withContentType()}, and pass any custom extension headers (such as {@code
+   *       x-goog-meta-*}) via {@link SignUrlOption#withExtHeaders(Map)}, so callers sending those
+   *       headers match the signed headers.
+   * </ul>
+   *
    * <p>Example of creating a signed URL that is valid for 1 week, using the default credentials for
    * signing the URL, the default signing method (V2), and the default URL style (path-style):
    *
@@ -4867,10 +4911,12 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
    *     used and no implementation of {@link ServiceAccountSigner} was provided to {@link
    *     StorageOptions}
    * @throws IllegalArgumentException if {@code SignUrlOption.withMd5()} option is used and {@code
-   *     blobInfo.md5()} is {@code null}
-   * @throws IllegalArgumentException if {@code SignUrlOption.withContentType()} option is used and
-   *     {@code blobInfo.contentType()} is {@code null}
-   * @throws SigningException if the attempt to sign the URL failed
+   *     blobInfo.md5()} is {@code null}, if {@code SignUrlOption.withContentType()} option is used
+   *     and {@code blobInfo.contentType()} is {@code null}, or if {@link
+   *     SignUrlOption#withV4Signature()} is used with an expiration longer than 7 days (604,800
+   *     seconds) or negative
+   * @throws SigningException if the attempt to sign the URL failed (for example, permanent
+   *     non-retryable permission errors from IAM Credentials {@code signBlob})
    * @see <a href="https://cloud.google.com/storage/docs/access-control#Signed-URLs">Signed-URLs</a>
    */
   @TransportCompatibility(Transport.HTTP)

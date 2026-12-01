@@ -39,6 +39,23 @@
  *       translationServiceClient.translateText(parent, targetLanguageCode, contents);
  * }
  * }</pre>
+ *
+ * <p>Behavioral notes for {@link TranslationServiceClient#translateText(TranslateTextRequest)}:
+ *
+ * <ul>
+ *   <li>When {@code mimeType} is omitted or blank, input text is treated as {@code "text/html"},
+ *       which escapes characters such as {@code '}, {@code "}, {@code <}, and {@code &} as HTML
+ *       entities in responses. Set {@code mimeType} to {@code "text/plain"} for plain text.
+ *   <li>Requests using {@code glossaryConfig} require a regional {@code parent} matching the
+ *       glossary's location ({@code projects/{project}/locations/{location}}, not {@code global}),
+ *       and return glossary-applied results in {@link
+ *       TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+ *       TranslateTextResponse#getTranslationsList()}.
+ *   <li>{@code translateText} has no default retry policy in generated clients. Retrying transient
+ *       {@code UNAVAILABLE} errors requires explicit retry settings via {@link
+ *       TranslationServiceSettings.Builder#translateTextSettings()}; {@code INVALID_ARGUMENT} and
+ *       {@code PERMISSION_DENIED} are permanent errors.
+ * </ul>
  */
 @Generated("by gapic-generator-java")
 package com.google.cloud.translate.v3;

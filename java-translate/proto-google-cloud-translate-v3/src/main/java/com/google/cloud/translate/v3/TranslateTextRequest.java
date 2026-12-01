@@ -177,6 +177,10 @@ public final class TranslateTextRequest extends com.google.protobuf.GeneratedMes
    * "text/plain". If left blank, the MIME type defaults to "text/html".
    * </pre>
    *
+   * <p>When treated as {@code "text/html"}, characters such as {@code '}, {@code "}, {@code <}, and
+   * {@code &} are escaped as HTML entities in translated output. Set {@code "text/plain"} for plain
+   * text.
+   *
    * <code>string mime_type = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The mimeType.
@@ -364,6 +368,10 @@ public final class TranslateTextRequest extends com.google.protobuf.GeneratedMes
    * location-id), otherwise an INVALID_ARGUMENT (400) error is returned.
    * </pre>
    *
+   * <p>When {@code glossaryConfig} is set, {@code parent} must use the glossary's regional location
+   * ({@code projects/{project}/locations/{location}}, not {@code global}), or the request fails
+   * with {@code INVALID_ARGUMENT}.
+   *
    * <code>
    * string parent = 8 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
    * </code>
@@ -540,6 +548,11 @@ public final class TranslateTextRequest extends com.google.protobuf.GeneratedMes
    * within the same region (have the same location-id) as the model, otherwise
    * an INVALID_ARGUMENT (400) error is returned.
    * </pre>
+   *
+   * <p>Requires a non-global regional {@code parent} matching the glossary's location ({@code
+   * projects/{project}/locations/{location}}). Glossary-applied results are returned in {@link
+   * TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+   * TranslateTextResponse#getTranslationsList()}.
    *
    * <code>
    * .google.cloud.translation.v3.TranslateTextGlossaryConfig glossary_config = 7 [(.google.api.field_behavior) = OPTIONAL];
@@ -1618,6 +1631,10 @@ public final class TranslateTextRequest extends com.google.protobuf.GeneratedMes
      * "text/plain". If left blank, the MIME type defaults to "text/html".
      * </pre>
      *
+     * <p>When left blank or set to {@code "text/html"}, characters such as {@code '}, {@code "},
+     * {@code <}, and {@code &} are escaped as HTML entities in responses. Set {@code "text/plain"}
+     * for plain text.
+     *
      * <code>string mime_type = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The mimeType to set.
@@ -2031,6 +2048,10 @@ public final class TranslateTextRequest extends com.google.protobuf.GeneratedMes
      * location-id), otherwise an INVALID_ARGUMENT (400) error is returned.
      * </pre>
      *
+     * <p>When {@code glossaryConfig} is set, {@code parent} must use the glossary's regional
+     * location ({@code projects/{project}/locations/{location}}, not {@code global}), or the call
+     * fails with {@code INVALID_ARGUMENT}.
+     *
      * <code>
      * string parent = 8 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
      * </code>
@@ -2375,6 +2396,11 @@ public final class TranslateTextRequest extends com.google.protobuf.GeneratedMes
      * an INVALID_ARGUMENT (400) error is returned.
      * </pre>
      *
+     * <p>Requires a non-global regional {@code parent} matching the glossary's location ({@code
+     * projects/{project}/locations/{location}}). Glossary-applied results are returned in {@link
+     * TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+     * TranslateTextResponse#getTranslationsList()}.
+     *
      * <code>
      * .google.cloud.translation.v3.TranslateTextGlossaryConfig glossary_config = 7 [(.google.api.field_behavior) = OPTIONAL];
      * </code>
@@ -2402,6 +2428,11 @@ public final class TranslateTextRequest extends com.google.protobuf.GeneratedMes
      * within the same region (have the same location-id) as the model, otherwise
      * an INVALID_ARGUMENT (400) error is returned.
      * </pre>
+     *
+     * <p>Requires a non-global regional {@code parent} matching the glossary's location ({@code
+     * projects/{project}/locations/{location}}). Glossary-applied results are returned in {@link
+     * TranslateTextResponse#getGlossaryTranslationsList()} rather than {@link
+     * TranslateTextResponse#getTranslationsList()}.
      *
      * <code>
      * .google.cloud.translation.v3.TranslateTextGlossaryConfig glossary_config = 7 [(.google.api.field_behavior) = OPTIONAL];

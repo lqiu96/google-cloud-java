@@ -81,6 +81,17 @@
  *   Schema response = schemaServiceClient.createSchema(parent, schema, schemaId);
  * }
  * }</pre>
+ *
+ * <p>For message consumption via {@link Subscriber}, {@link MessageReceiver} and {@link
+ * AckReplyConsumer#ack()} are fire-and-forget and discard server acknowledgment responses. On
+ * subscriptions with exactly-once delivery enabled, construct {@link Subscriber} with {@link
+ * MessageReceiverWithAckResponse} and await the {@link com.google.api.core.ApiFuture} returned by
+ * {@link AckReplyConsumerWithResponse#ack()}: the future completes normally with an {@link
+ * AckResponse} value, and a message is confirmed settled only on {@link AckResponse#SUCCESSFUL}
+ * (permanent failures complete immediately with {@link AckResponse#INVALID}, {@link
+ * AckResponse#PERMISSION_DENIED}, {@link AckResponse#FAILED_PRECONDITION}, or {@link
+ * AckResponse#OTHER}). Call {@code nack()} explicitly on transient processing failures to release
+ * the lease immediately rather than holding it up to the maximum ack extension period.
  */
 @Generated("by gapic-generator-java")
 package com.google.cloud.pubsub.v1;

@@ -74,6 +74,19 @@ import org.jspecify.annotations.Nullable;
  * <p>Note: close() needs to be called on the CloudTasksClient object to clean up resources such as
  * threads. In the example above, try-with-resources is used, which automatically calls close().
  *
+ * <p>Behavioral notes: {@code getTask} and {@code listTasks} default to {@link Task.View#BASIC},
+ * which omits payload bodies for both HTTP targets ({@link HttpRequest#getBody()}) and App Engine
+ * targets ({@link AppEngineHttpRequest#getBody()}); convenience overloads taking only a task or
+ * queue name always request {@code BASIC}, so use {@link GetTaskRequest} / {@link ListTasksRequest}
+ * with {@code setResponseView(Task.View.FULL)} (requiring {@code cloudtasks.tasks.fullView} IAM
+ * permission) to retrieve payload bodies. Caller-assigned task names deduplicate enqueues with
+ * {@code ALREADY_EXISTS} and remain tombstoned after deletion or completion (typically 1 hour and
+ * up to 24 hours, or up to 9 days on legacy queues), requiring a new or server-generated task name
+ * when rescheduling. {@code createTask} has no default retry policy in generated clients (retrying
+ * {@code UNAVAILABLE} on a named task may observe {@code ALREADY_EXISTS} if the first attempt
+ * persisted before disconnecting), while {@code NOT_FOUND} and {@code PERMISSION_DENIED} are
+ * permanent errors.
+ *
  * <table>
  *    <caption>Methods</caption>
  *    <tr>
@@ -2284,7 +2297,13 @@ public class CloudTasksClient implements BackgroundResource {
    * <p>By default, only the [BASIC][google.cloud.tasks.v2.Task.View.BASIC] view is retrieved due to
    * performance considerations;
    * [response_view][google.cloud.tasks.v2.ListTasksRequest.response_view] controls the subset of
-   * information which is returned.
+   * information which is returned. The {@link Task.View#BASIC} view omits payload bodies for both
+   * HTTP targets ({@link HttpRequest#getBody()}) and App Engine targets ({@link
+   * AppEngineHttpRequest#getBody()}). This convenience overload always requests {@code BASIC}; to
+   * retrieve payload bodies, call {@link #listTasks(ListTasksRequest)} with {@link
+   * ListTasksRequest.Builder#setResponseView(Task.View)} set to {@link Task.View#FULL} (requires
+   * {@code cloudtasks.tasks.fullView} IAM permission; lacking it fails with permanent {@code
+   * PERMISSION_DENIED}).
    *
    * <p>The tasks may be returned in any order. The ordering may change at any time.
    *
@@ -2321,7 +2340,13 @@ public class CloudTasksClient implements BackgroundResource {
    * <p>By default, only the [BASIC][google.cloud.tasks.v2.Task.View.BASIC] view is retrieved due to
    * performance considerations;
    * [response_view][google.cloud.tasks.v2.ListTasksRequest.response_view] controls the subset of
-   * information which is returned.
+   * information which is returned. The {@link Task.View#BASIC} view omits payload bodies for both
+   * HTTP targets ({@link HttpRequest#getBody()}) and App Engine targets ({@link
+   * AppEngineHttpRequest#getBody()}). This convenience overload always requests {@code BASIC}; to
+   * retrieve payload bodies, call {@link #listTasks(ListTasksRequest)} with {@link
+   * ListTasksRequest.Builder#setResponseView(Task.View)} set to {@link Task.View#FULL} (requires
+   * {@code cloudtasks.tasks.fullView} IAM permission; lacking it fails with permanent {@code
+   * PERMISSION_DENIED}).
    *
    * <p>The tasks may be returned in any order. The ordering may change at any time.
    *
@@ -2357,7 +2382,12 @@ public class CloudTasksClient implements BackgroundResource {
    * <p>By default, only the [BASIC][google.cloud.tasks.v2.Task.View.BASIC] view is retrieved due to
    * performance considerations;
    * [response_view][google.cloud.tasks.v2.ListTasksRequest.response_view] controls the subset of
-   * information which is returned.
+   * information which is returned. {@link Task.View#BASIC} omits payload bodies for both HTTP
+   * targets ({@link HttpRequest#getBody()}) and App Engine targets ({@link
+   * AppEngineHttpRequest#getBody()}). Set {@link
+   * ListTasksRequest.Builder#setResponseView(Task.View)} to {@link Task.View#FULL} (requiring
+   * {@code cloudtasks.tasks.fullView} IAM permission) to retrieve payload bodies; {@code
+   * PERMISSION_DENIED} is a permanent error and is not retried.
    *
    * <p>The tasks may be returned in any order. The ordering may change at any time.
    *
@@ -2477,7 +2507,15 @@ public class CloudTasksClient implements BackgroundResource {
    * Gets a task.
    *
    * <p>After a task is successfully executed or has exhausted its retry attempts, the task is
-   * deleted. A `GetTask` request for a deleted task returns a `NOT_FOUND` error.
+   * deleted. A `GetTask` request for a deleted task returns a permanent, non-retryable `NOT_FOUND`
+   * error.
+   *
+   * <p>This convenience overload always requests the default {@link Task.View#BASIC} view, which
+   * omits payload bodies for both HTTP targets ({@link HttpRequest#getBody()}) and App Engine
+   * targets ({@link AppEngineHttpRequest#getBody()}). To retrieve payload bodies, call {@link
+   * #getTask(GetTaskRequest)} with {@link GetTaskRequest.Builder#setResponseView(Task.View)} set to
+   * {@link Task.View#FULL} (requires {@code cloudtasks.tasks.fullView} IAM permission; lacking it
+   * fails with permanent {@code PERMISSION_DENIED}).
    *
    * <p>Sample code:
    *
@@ -2508,7 +2546,15 @@ public class CloudTasksClient implements BackgroundResource {
    * Gets a task.
    *
    * <p>After a task is successfully executed or has exhausted its retry attempts, the task is
-   * deleted. A `GetTask` request for a deleted task returns a `NOT_FOUND` error.
+   * deleted. A `GetTask` request for a deleted task returns a permanent, non-retryable `NOT_FOUND`
+   * error.
+   *
+   * <p>This convenience overload always requests the default {@link Task.View#BASIC} view, which
+   * omits payload bodies for both HTTP targets ({@link HttpRequest#getBody()}) and App Engine
+   * targets ({@link AppEngineHttpRequest#getBody()}). To retrieve payload bodies, call {@link
+   * #getTask(GetTaskRequest)} with {@link GetTaskRequest.Builder#setResponseView(Task.View)} set to
+   * {@link Task.View#FULL} (requires {@code cloudtasks.tasks.fullView} IAM permission; lacking it
+   * fails with permanent {@code PERMISSION_DENIED}).
    *
    * <p>Sample code:
    *
@@ -2538,7 +2584,15 @@ public class CloudTasksClient implements BackgroundResource {
    * Gets a task.
    *
    * <p>After a task is successfully executed or has exhausted its retry attempts, the task is
-   * deleted. A `GetTask` request for a deleted task returns a `NOT_FOUND` error.
+   * deleted. A `GetTask` request for a deleted task returns a permanent, non-retryable `NOT_FOUND`
+   * error.
+   *
+   * <p>When {@code responseView} is omitted, it defaults to {@link Task.View#BASIC}, which omits
+   * payload bodies for both HTTP targets ({@link HttpRequest#getBody()}) and App Engine targets
+   * ({@link AppEngineHttpRequest#getBody()}). Set {@link
+   * GetTaskRequest.Builder#setResponseView(Task.View)} to {@link Task.View#FULL} (requiring {@code
+   * cloudtasks.tasks.fullView} IAM permission) to retrieve payload bodies. {@code NOT_FOUND} and
+   * {@code PERMISSION_DENIED} are permanent errors and are not retried.
    *
    * <p>Sample code:
    *
@@ -2569,7 +2623,13 @@ public class CloudTasksClient implements BackgroundResource {
    * Gets a task.
    *
    * <p>After a task is successfully executed or has exhausted its retry attempts, the task is
-   * deleted. A `GetTask` request for a deleted task returns a `NOT_FOUND` error.
+   * deleted. A `GetTask` request for a deleted task returns a permanent, non-retryable `NOT_FOUND`
+   * error.
+   *
+   * <p>Defaults to {@link Task.View#BASIC}, which omits both {@link HttpRequest#getBody()} and
+   * {@link AppEngineHttpRequest#getBody()}; request {@link Task.View#FULL} (requiring {@code
+   * cloudtasks.tasks.fullView} IAM permission) to retrieve payload bodies. {@code NOT_FOUND} and
+   * {@code PERMISSION_DENIED} are permanent errors.
    *
    * <p>Sample code:
    *
@@ -2602,6 +2662,21 @@ public class CloudTasksClient implements BackgroundResource {
    *
    * <ul>
    *   <li>The maximum task size is 100KB.
+   * </ul>
+   *
+   * <p>Behavioral notes:
+   *
+   * <ul>
+   *   <li><strong>Deduplication and tombstones:</strong> Assigning an explicit task {@code name}
+   *       deduplicates enqueues by returning {@code ALREADY_EXISTS}. Deleted or completed task
+   *       names remain tombstoned (typically 1 hour and up to 24 hours, or up to 9 days on legacy
+   *       {@code queue.yaml}/{@code queue.xml} queues), so rescheduling requires a new or
+   *       server-generated task name.
+   *   <li><strong>Retries:</strong> {@code createTask} has no default retry policy in generated
+   *       clients (configure explicit retry settings via {@link
+   *       CloudTasksSettings.Builder#createTaskSettings()} for transient {@code UNAVAILABLE}
+   *       errors). Retrying {@code UNAVAILABLE} on a caller-named task may observe {@code
+   *       ALREADY_EXISTS} if the first attempt succeeded before disconnecting.
    * </ul>
    *
    * <p>Sample code:
@@ -2665,6 +2740,21 @@ public class CloudTasksClient implements BackgroundResource {
    *   <li>The maximum task size is 100KB.
    * </ul>
    *
+   * <p>Behavioral notes:
+   *
+   * <ul>
+   *   <li><strong>Deduplication and tombstones:</strong> Assigning an explicit task {@code name}
+   *       deduplicates enqueues by returning {@code ALREADY_EXISTS}. Deleted or completed task
+   *       names remain tombstoned (typically 1 hour and up to 24 hours, or up to 9 days on legacy
+   *       {@code queue.yaml}/{@code queue.xml} queues), so rescheduling requires a new or
+   *       server-generated task name.
+   *   <li><strong>Retries:</strong> {@code createTask} has no default retry policy in generated
+   *       clients (configure explicit retry settings via {@link
+   *       CloudTasksSettings.Builder#createTaskSettings()} for transient {@code UNAVAILABLE}
+   *       errors). Retrying {@code UNAVAILABLE} on a caller-named task may observe {@code
+   *       ALREADY_EXISTS} if the first attempt succeeded before disconnecting.
+   * </ul>
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2723,6 +2813,21 @@ public class CloudTasksClient implements BackgroundResource {
    *   <li>The maximum task size is 100KB.
    * </ul>
    *
+   * <p>Behavioral notes:
+   *
+   * <ul>
+   *   <li><strong>Deduplication and tombstones:</strong> Assigning an explicit task {@code name}
+   *       deduplicates enqueues by returning {@code ALREADY_EXISTS}. Deleted or completed task
+   *       names remain tombstoned (typically 1 hour and up to 24 hours, or up to 9 days on legacy
+   *       {@code queue.yaml}/{@code queue.xml} queues), so rescheduling requires a new or
+   *       server-generated task name.
+   *   <li><strong>Retries:</strong> {@code createTask} has no default retry policy in generated
+   *       clients (configure explicit retry settings via {@link
+   *       CloudTasksSettings.Builder#createTaskSettings()} for transient {@code UNAVAILABLE}
+   *       errors). Retrying {@code UNAVAILABLE} on a caller-named task may observe {@code
+   *       ALREADY_EXISTS} if the first attempt succeeded before disconnecting.
+   * </ul>
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2757,6 +2862,12 @@ public class CloudTasksClient implements BackgroundResource {
    * <ul>
    *   <li>The maximum task size is 100KB.
    * </ul>
+   *
+   * <p>Caller-assigned task names deduplicate enqueues with {@code ALREADY_EXISTS} and remain
+   * tombstoned after deletion or completion (typically 1 hour and up to 24 hours, or up to 9 days
+   * on legacy queues), requiring a new or server-generated task name when rescheduling. This
+   * callable has no default retry policy; retrying {@code UNAVAILABLE} on a named task may observe
+   * {@code ALREADY_EXISTS} if the first attempt succeeded before disconnecting.
    *
    * <p>Sample code:
    *
@@ -2971,6 +3082,10 @@ public class CloudTasksClient implements BackgroundResource {
    * <p>A task can be deleted if it is scheduled or dispatched. A task cannot be deleted if it has
    * executed successfully or permanently failed.
    *
+   * <p>Deleted task names remain tombstoned (typically 1 hour and up to 24 hours, or up to 9 days
+   * on legacy {@code queue.yaml}/{@code queue.xml} queues), so recreating a task with the same name
+   * fails with {@code ALREADY_EXISTS}; rescheduling requires a new or server-generated task name.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3002,6 +3117,10 @@ public class CloudTasksClient implements BackgroundResource {
    * <p>A task can be deleted if it is scheduled or dispatched. A task cannot be deleted if it has
    * executed successfully or permanently failed.
    *
+   * <p>Deleted task names remain tombstoned (typically 1 hour and up to 24 hours, or up to 9 days
+   * on legacy {@code queue.yaml}/{@code queue.xml} queues), so recreating a task with the same name
+   * fails with {@code ALREADY_EXISTS}; rescheduling requires a new or server-generated task name.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3031,6 +3150,10 @@ public class CloudTasksClient implements BackgroundResource {
    *
    * <p>A task can be deleted if it is scheduled or dispatched. A task cannot be deleted if it has
    * executed successfully or permanently failed.
+   *
+   * <p>Deleted task names remain tombstoned (typically 1 hour and up to 24 hours, or up to 9 days
+   * on legacy {@code queue.yaml}/{@code queue.xml} queues), so recreating a task with the same name
+   * fails with {@code ALREADY_EXISTS}; rescheduling requires a new or server-generated task name.
    *
    * <p>Sample code:
    *
