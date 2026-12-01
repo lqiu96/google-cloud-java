@@ -111,10 +111,11 @@
  * com.google.auth.oauth2.ImpersonatedCredentials} via {@link
  * Storage.SignUrlOption#signWith(com.google.auth.ServiceAccountSigner)} to sign through IAM
  * Credentials {@code signBlob} (permission errors from {@code signBlob} are permanent and
- * non-retryable). For signed {@code PUT} upload URLs, bind {@code Content-Type} and any custom
- * extension headers (such as {@code x-goog-meta-*}) into the signature with {@link
- * Storage.SignUrlOption#withContentType()} and {@link
- * Storage.SignUrlOption#withExtHeaders(java.util.Map)}.
+ * non-retryable). For V4 signed {@code PUT} upload URLs, pass {@code "Content-Type"} alongside any
+ * custom extension headers (such as {@code x-goog-meta-*}) in {@link
+ * Storage.SignUrlOption#withExtHeaders(java.util.Map)} so they are bound into {@code
+ * X-Goog-SignedHeaders} ({@link Storage.SignUrlOption#withContentType()} applies only to V2
+ * signatures).
  *
  * @see <a href="https://cloud.google.com/storage/">Google Cloud Storage</a>
  */

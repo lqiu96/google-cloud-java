@@ -3005,10 +3005,10 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
      * The HTTP method to be used with the signed URL. If this method is not called, defaults to
      * GET.
      *
-     * <p>For signed {@link HttpMethod#PUT} upload URLs, bind any {@code Content-Type} header and
-     * custom extension headers (such as {@code x-goog-meta-*}) into the signed headers using {@link
-     * #withContentType()} and {@link #withExtHeaders(Map)} so callers sending those headers match
-     * the signature.
+     * <p>For V4 signed {@link HttpMethod#PUT} upload URLs, bind {@code Content-Type} and any custom
+     * extension headers (such as {@code x-goog-meta-*}) into {@code X-Goog-SignedHeaders} by
+     * including them in {@link #withExtHeaders(Map)} so callers sending those headers match the
+     * signature. ({@link #withContentType()} applies only to V2 signatures.)
      */
     @TransportCompatibility(Transport.HTTP)
     public static SignUrlOption httpMethod(HttpMethod httpMethod) {
@@ -3022,8 +3022,9 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
      *
      * <p>The {@link BlobInfo} passed to {@link Storage#signUrl} must have a non-null content type
      * set via {@link BlobInfo.Builder#setContentType(String)} (otherwise {@code signUrl} throws
-     * {@link IllegalArgumentException}), and callers uploading with the signed URL must send the
-     * exact matching {@code Content-Type} header.
+     * {@link IllegalArgumentException}). Note that this option applies only to V2 signatures; for
+     * V4 signed URLs ({@link #withV4Signature()}), pass {@code "Content-Type"} inside {@link
+     * #withExtHeaders(Map)} so {@code content-type} is included in {@code X-Goog-SignedHeaders}.
      */
     @TransportCompatibility(Transport.HTTP)
     public static SignUrlOption withContentType() {
@@ -3043,9 +3044,10 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
      * Use it if signature should include the blob's canonicalized extended headers. When used,
      * users of the signed URL should include the canonicalized extended headers with their request.
      *
-     * <p>For V4 signed URLs, extension headers (such as custom metadata headers {@code
-     * x-goog-meta-*}) are bound into {@code X-Goog-SignedHeaders} and must be sent with matching
-     * values by callers to avoid signature mismatch errors.
+     * <p>For V4 signed URLs, headers passed here (including {@code Content-Type} for signed {@link
+     * HttpMethod#PUT} uploads and custom metadata headers such as {@code x-goog-meta-*}) are bound
+     * into {@code X-Goog-SignedHeaders} and must be sent with matching values by callers to avoid
+     * signature mismatch errors.
      *
      * @see <a href="https://cloud.google.com/storage/docs/xml-api/reference-headers">Request
      *     Headers</a>
@@ -4823,11 +4825,12 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
    *       SignUrlOption#signWith(ServiceAccountSigner)} or {@link StorageOptions}, which signs
    *       remotely through IAM Credentials {@code signBlob}. Permission errors from IAM {@code
    *       signBlob} are permanent and non-retryable, throwing {@link SigningException} immediately.
-   *   <li><strong>Signed {@code PUT} uploads:</strong> When generating a {@link HttpMethod#PUT}
-   *       upload URL, set {@link BlobInfo.Builder#setContentType(String)} together with {@link
-   *       SignUrlOption#withContentType()}, and pass any custom extension headers (such as {@code
-   *       x-goog-meta-*}) via {@link SignUrlOption#withExtHeaders(Map)}, so callers sending those
-   *       headers match the signed headers.
+   *   <li><strong>Signed {@code PUT} uploads:</strong> For V4 {@link HttpMethod#PUT} upload URLs,
+   *       pass {@code "Content-Type"} and any custom extension headers (such as {@code
+   *       x-goog-meta-*}) via {@link SignUrlOption#withExtHeaders(Map)} so they are bound into
+   *       {@code X-Goog-SignedHeaders} and match the headers sent by upload callers. ({@link
+   *       SignUrlOption#withContentType()} applies only to V2 signatures and does not add {@code
+   *       content-type} to V4 {@code X-Goog-SignedHeaders}.)
    * </ul>
    *
    * <p>Example of creating a signed URL that is valid for 1 week, using the default credentials for
