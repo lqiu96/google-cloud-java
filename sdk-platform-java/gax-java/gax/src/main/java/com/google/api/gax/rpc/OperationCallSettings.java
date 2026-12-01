@@ -43,19 +43,17 @@ import org.jspecify.annotations.NullMarked;
  * <p>A long-running operation has three independent retry layers:
  *
  * <ol>
- *   <li>{@link #getInitialCallSettings()} governs retries and timeouts for the initial RPC that
- *       starts the operation.
+ *   <li>{@code initialCallSettings} governs retries and timeouts for the initial RPC that starts
+ *       the operation.
  *   <li>The underlying polling RPC settings on {@link LongRunningClient} (for example, {@code
  *       OperationsStubSettings.getOperationSettings()} on services using {@code
  *       google.longrunning.Operations}) govern transient transport retries of each individual poll
  *       RPC.
- *   <li>{@link #getPollingAlgorithm()} (typically {@link
+ *   <li>{@code pollingAlgorithm} (typically {@link
  *       com.google.api.gax.longrunning.OperationTimedPollAlgorithm}) governs intervals between
  *       polls and the overall client-side wait budget.
  * </ol>
  *
- * @see OperationCallable
- * @see com.google.api.gax.longrunning.OperationTimedPollAlgorithm
  * @see <a
  *     href="https://docs.cloud.google.com/java/docs/long-running-operations#how_to_configure_lro_values">How
  *     to configure LRO values</a>
@@ -68,10 +66,18 @@ public final class OperationCallSettings<RequestT, ResponseT, MetadataT> {
   private final ApiFunction<OperationSnapshot, ResponseT> responseTransformer;
   private final ApiFunction<OperationSnapshot, MetadataT> metadataTransformer;
 
+  /**
+   * Returns the call settings used only for the initial RPC that starts the operation. Polling
+   * intervals and overall wait budgets are configured separately via {@code pollingAlgorithm}.
+   */
   public final UnaryCallSettings<RequestT, OperationSnapshot> getInitialCallSettings() {
     return initialCallSettings;
   }
 
+  /**
+   * Returns the polling algorithm that controls intervals between polls and the overall client-side
+   * wait budget after the initial RPC returns an incomplete operation.
+   */
   public final TimedRetryAlgorithm getPollingAlgorithm() {
     return pollingAlgorithm;
   }
@@ -121,10 +127,10 @@ public final class OperationCallSettings<RequestT, ResponseT, MetadataT> {
     }
 
     /**
-     * Sets the polling schedule used after the initial RPC returns an incomplete operation. See
-     * {@link OperationCallSettings} for how this interacts with initial-call settings and
-     * underlying poll-RPC retry settings. Typically configured with {@link
-     * com.google.api.gax.longrunning.OperationTimedPollAlgorithm#create(com.google.api.gax.retrying.RetrySettings)}.
+     * Sets the polling algorithm that controls intervals between polls and the overall client-side
+     * wait budget after the initial RPC returns an incomplete operation (typically configured with
+     * {@link com.google.api.gax.longrunning.OperationTimedPollAlgorithm}). Transient transport
+     * retries of individual poll RPCs are configured separately on {@link LongRunningClient}.
      */
     public Builder<RequestT, ResponseT, MetadataT> setPollingAlgorithm(
         TimedRetryAlgorithm pollingAlgorithm) {

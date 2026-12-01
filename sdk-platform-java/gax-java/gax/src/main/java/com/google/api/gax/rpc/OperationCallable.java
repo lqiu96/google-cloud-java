@@ -44,7 +44,6 @@ import org.jspecify.annotations.Nullable;
  * {@link OperationCallSettings.Builder} which are exposed through the client settings class.
  *
  * @see OperationCallSettings
- * @see OperationFuture
  * @see <a href="https://docs.cloud.google.com/java/docs/long-running-operations">Manage
  *     long-running operations</a>
  */
@@ -128,7 +127,7 @@ public abstract class OperationCallable<RequestT, ResponseT, MetadataT> {
 
   /**
    * Sends a best-effort asynchronous cancellation request to the server for the operation with name
-   * {@code operationName}. Unlike {@link OperationFuture#cancel(boolean)} (which only stops local
+   * {@code operationName}. Unlike {@code OperationFuture.cancel(boolean)} (which only stops local
    * polling), this issues a server cancellation RPC. Cancellation support is service-specific, and
    * some APIs may return {@code UNIMPLEMENTED}.
    *
@@ -144,7 +143,7 @@ public abstract class OperationCallable<RequestT, ResponseT, MetadataT> {
 
   /**
    * Sends a best-effort asynchronous cancellation request to the server for the operation with name
-   * {@code operationName}. Same as {@link #cancel(String, ApiCallContext)} with a null context.
+   * {@code operationName}. Same as {@link #cancel(String, ApiCallContext)}, with a null context.
    *
    * @param operationName The name of the operation to cancel.
    * @return a future that completes when the server accepts the cancellation request.

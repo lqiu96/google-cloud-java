@@ -43,17 +43,28 @@ import org.jspecify.annotations.NullMarked;
 
 /**
  * Timed polling algorithm for long-running operations that uses jittered exponential backoff
- * between operation poll RPCs.
+ * between poll RPCs based on a {@link RetrySettings} configuration.
  *
- * <p>When polling exceeds {@link RetrySettings#getTotalTimeoutDuration()} or {@link
- * RetrySettings#getMaxAttempts()}, {@link #shouldRetry(TimedAttemptSettings)} logs a warning and
- * throws {@link CancellationException}, stopping client-side polling without cancelling the remote
- * operation on the server.
+ * <p>Polling intervals and wait limits use {@code initialRetryDelayDuration}, {@code
+ * retryDelayMultiplier}, {@code maxRetryDelayDuration}, {@code totalTimeoutDuration}, and {@code
+ * maxAttempts} (a {@code maxAttempts} of {@code 0} allows unlimited polls until {@code
+ * totalTimeoutDuration} when total timeout is positive). Leaving {@code initialRpcTimeoutDuration}
+ * at {@code Duration.ZERO} defers per-poll RPC timeouts to the underlying polling stub settings,
+ * while a positive value (scaled by {@code rpcTimeoutMultiplier} up to {@code
+ * maxRpcTimeoutDuration}) sets the per-poll RPC timeout unless the caller already supplied a
+ * shorter timeout on the call context.
+ *
+ * <p>When polling exceeds {@code totalTimeoutDuration} or {@code maxAttempts}, {@code shouldRetry}
+ * logs a warning and throws {@code CancellationException}, stopping client-side polling without
+ * cancelling the remote operation on the server.
  *
  * @see OperationFuture
  * @see com.google.api.gax.rpc.OperationCallSettings
  * @see <a href="https://docs.cloud.google.com/java/docs/long-running-operations#lro_timeouts">LRO
  *     timeouts</a>
+ * @see <a
+ *     href="https://docs.cloud.google.com/java/docs/long-running-operations#how_to_configure_lro_values">How
+ *     to configure LRO values</a>
  */
 @NullMarked
 public class OperationTimedPollAlgorithm extends ExponentialRetryAlgorithm {
@@ -68,39 +79,17 @@ public class OperationTimedPollAlgorithm extends ExponentialRetryAlgorithm {
   /**
    * Creates a polling algorithm using the default {@link NanoClock} for time computations.
    *
-   * <p>How {@code globalSettings} fields apply to polling:
-   *
-   * <ul>
-   *   <li><b>Polling schedule:</b> Uses {@code initialRetryDelayDuration}, {@code
-   *       retryDelayMultiplier}, {@code maxRetryDelayDuration}, {@code totalTimeoutDuration}, and
-   *       {@code maxAttempts} (a {@code maxAttempts} of {@code 0} allows unlimited polls until
-   *       {@code totalTimeoutDuration} when total timeout is positive).
-   *   <li><b>Per-poll RPC timeout:</b> Leaving {@code initialRpcTimeoutDuration} at {@link
-   *       java.time.Duration#ZERO} defers per-poll RPC timeouts to the underlying polling stub
-   *       settings. A positive value (scaled by {@code rpcTimeoutMultiplier} up to {@code
-   *       maxRpcTimeoutDuration}) sets the per-poll RPC timeout unless the caller already supplied
-   *       a shorter timeout on the call context.
-   *   <li><b>Timeout behavior:</b> Reaching {@code totalTimeoutDuration} or {@code maxAttempts}
-   *       stops polling and throws {@link CancellationException} without cancelling the remote
-   *       operation on the server.
-   * </ul>
-   *
-   * @param globalSettings the polling settings
+   * @param globalSettings polling schedule, timeout, and optional per-poll RPC timeout settings
    * @return timed poll algorithm
-   * @see <a
-   *     href="https://docs.cloud.google.com/java/docs/long-running-operations#how_to_configure_lro_values">How
-   *     to configure LRO values</a>
    */
   public static OperationTimedPollAlgorithm create(RetrySettings globalSettings) {
     return new OperationTimedPollAlgorithm(globalSettings, NanoClock.getDefaultClock());
   }
 
   /**
-   * Creates a polling algorithm using a custom {@link ApiClock}. See {@link #create(RetrySettings)}
-   * for how {@code globalSettings} fields govern polling delays, per-poll RPC timeouts, and
-   * cancellation behavior.
+   * Creates a polling algorithm using a custom {@link ApiClock} for time computations.
    *
-   * @param globalSettings the polling settings
+   * @param globalSettings polling schedule, timeout, and optional per-poll RPC timeout settings
    * @param clock clock to use for time computations
    * @return timed poll algorithm
    */
@@ -120,7 +109,7 @@ public class OperationTimedPollAlgorithm extends ExponentialRetryAlgorithm {
    * @param nextAttemptSettings attempt settings, which will be used for the next attempt, if
    *     accepted
    * @return {@code true} if more attempts should be made; never returns {@code false} (throws
-   *     {@link CancellationException} instead)
+   *     {@code CancellationException} instead)
    * @throws CancellationException if polling has exceeded {@code totalTimeoutDuration} or {@code
    *     maxAttempts}
    */

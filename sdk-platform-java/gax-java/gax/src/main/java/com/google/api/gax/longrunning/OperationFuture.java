@@ -35,31 +35,25 @@ import java.util.concurrent.ExecutionException;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Thread-safe {@link ApiFuture} representing an asynchronous Google API long-running operation
- * polled periodically by a {@link com.google.api.gax.retrying.TimedRetryAlgorithm} (typically
- * {@link OperationTimedPollAlgorithm}).
+ * An {@link ApiFuture} that tracks polling of a Google API long-running operation using a {@link
+ * com.google.api.gax.retrying.TimedRetryAlgorithm} (typically {@link OperationTimedPollAlgorithm}).
+ * Implementations are expected to be thread-safe.
  *
- * <ul>
- *   <li><b>Waiting for results:</b> {@link #get()} blocks until the remote operation finishes and
- *       wraps server or transport failures in {@link ExecutionException} (usually with an {@link
- *       com.google.api.gax.rpc.ApiException} cause). Attach non-blocking listeners with {@link
- *       com.google.api.core.ApiFutures#addCallback}.
- *   <li><b>Polling timeouts:</b> If client-side polling exceeds its configured total timeout or max
- *       attempts, {@link #get()} throws {@link java.util.concurrent.CancellationException} while
- *       the remote operation keeps running on the server. See <a
- *       href="https://docs.cloud.google.com/java/docs/long-running-operations#lro_timeouts">LRO
- *       timeouts</a>.
- *   <li><b>Cancellation:</b> Calling {@link #cancel(boolean)} or letting {@link #get(long,
- *       java.util.concurrent.TimeUnit)} time out only stops local polling or waiting. To request
- *       server-side cancellation, call {@link
- *       com.google.api.gax.rpc.OperationCallable#cancel(String,
- *       com.google.api.gax.rpc.ApiCallContext)} or {@code cancelOperation} on the service's {@code
- *       OperationsClient}.
- * </ul>
+ * <p>Calling {@code get()} blocks until the remote operation finishes and wraps server or transport
+ * failures in {@code ExecutionException} (usually with an {@code ApiException} cause). For
+ * non-blocking completion handling, attach a callback with {@code ApiFutures.addCallback}. If
+ * client-side polling exceeds its configured total timeout or max attempts, {@code get()} throws
+ * {@code CancellationException} while the remote operation continues running on the server (see <a
+ * href="https://docs.cloud.google.com/java/docs/long-running-operations#lro_timeouts">LRO
+ * timeouts</a>).
  *
- * @see OperationTimedPollAlgorithm
+ * <p>Calling {@code cancel(boolean)} or letting {@code get(long, TimeUnit)} time out only stops
+ * local polling or waiting and does not cancel the remote operation. To request server-side
+ * cancellation, call {@link com.google.api.gax.rpc.OperationCallable#cancel(String,
+ * com.google.api.gax.rpc.ApiCallContext)} or {@code cancelOperation} on the service's {@code
+ * OperationsClient}.
+ *
  * @see com.google.api.gax.rpc.OperationCallSettings
- * @see com.google.api.gax.rpc.OperationCallable
  * @see <a href="https://docs.cloud.google.com/java/docs/long-running-operations">Manage
  *     long-running operations</a>
  * @see <a href="https://google.aip.dev/151">AIP-151: Long-running operations</a>
@@ -72,16 +66,17 @@ public interface OperationFuture<ResponseT, MetadataT> extends ApiFuture<Respons
    * the long-running work finishes.
    *
    * <p>The returned name can be persisted and passed to {@link
-   * com.google.api.gax.rpc.OperationCallable#resumeFutureCall} or {@link
-   * com.google.api.gax.rpc.OperationCallable#cancel(String)}.
+   * com.google.api.gax.rpc.OperationCallable#resumeFutureCall(String,
+   * com.google.api.gax.rpc.ApiCallContext)} or {@link
+   * com.google.api.gax.rpc.OperationCallable#cancel(String,
+   * com.google.api.gax.rpc.ApiCallContext)}.
    */
   String getName() throws InterruptedException, ExecutionException;
 
   /**
    * Returns the {@link OperationSnapshot} future for the initial RPC that started this operation
-   * (or the first poll RPC when resumed via {@link
-   * com.google.api.gax.rpc.OperationCallable#resumeFutureCall}). Completes as soon as that RPC
-   * returns, even while the remote operation is still running.
+   * (or the first poll RPC when resumed via {@code OperationCallable.resumeFutureCall}). Completes
+   * as soon as that RPC returns, even while the remote operation is still running.
    */
   ApiFuture<OperationSnapshot> getInitialFuture();
 
