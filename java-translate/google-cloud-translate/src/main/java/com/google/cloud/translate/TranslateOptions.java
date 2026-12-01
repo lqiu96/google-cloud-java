@@ -124,7 +124,7 @@ public class TranslateOptions extends ServiceOptions<Translate, TranslateOptions
      * Sets the code for the default target language. If not set, English ({@code en}) is used.
      * Calls to {@link Translate#translate(List, TranslateOption...)} and {@link
      * Translate#translate(String, TranslateOption...)} will use this value unless an option from
-     * {@link TranslateOption#targetLanguage(String)} is explicitly provided.
+     * {@link Translate.TranslateOption#targetLanguage(String)} is explicitly provided.
      *
      * @return the builder
      */
