@@ -35,27 +35,60 @@ import java.util.concurrent.ExecutionException;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * An ApiFuture which tracks polling of a service. The polling is done periodically, based on the
- * {@link com.google.api.gax.retrying.TimedRetryAlgorithm}.
+ * Thread-safe {@link ApiFuture} representing an asynchronous Google API long-running operation
+ * polled periodically by a {@link com.google.api.gax.retrying.TimedRetryAlgorithm} (typically
+ * {@link OperationTimedPollAlgorithm}).
  *
- * <p>Implementations are expected to be thread-safe.
+ * <ul>
+ *   <li><b>Waiting for results:</b> {@link #get()} blocks until the remote operation finishes and
+ *       wraps server or transport failures in {@link ExecutionException} (usually with an {@link
+ *       com.google.api.gax.rpc.ApiException} cause). Attach non-blocking listeners with {@link
+ *       com.google.api.core.ApiFutures#addCallback}.
+ *   <li><b>Polling timeouts:</b> If client-side polling exceeds its configured total timeout or max
+ *       attempts, {@link #get()} throws {@link java.util.concurrent.CancellationException} while
+ *       the remote operation keeps running on the server. See <a
+ *       href="https://docs.cloud.google.com/java/docs/long-running-operations#lro_timeouts">LRO
+ *       timeouts</a>.
+ *   <li><b>Cancellation:</b> Calling {@link #cancel(boolean)} or letting {@link #get(long,
+ *       java.util.concurrent.TimeUnit)} time out only stops local polling or waiting. To request
+ *       server-side cancellation, call {@link
+ *       com.google.api.gax.rpc.OperationCallable#cancel(String,
+ *       com.google.api.gax.rpc.ApiCallContext)} or {@code cancelOperation} on the service's {@code
+ *       OperationsClient}.
+ * </ul>
+ *
+ * @see OperationTimedPollAlgorithm
+ * @see com.google.api.gax.rpc.OperationCallSettings
+ * @see com.google.api.gax.rpc.OperationCallable
+ * @see <a href="https://docs.cloud.google.com/java/docs/long-running-operations">Manage
+ *     long-running operations</a>
+ * @see <a href="https://google.aip.dev/151">AIP-151: Long-running operations</a>
  */
 @NullMarked
 public interface OperationFuture<ResponseT, MetadataT> extends ApiFuture<ResponseT> {
   /**
-   * Returns the value of the name of the operation from the initial operation object returned from
-   * the initial call to start the operation. Blocks if the initial call to start the operation
-   * hasn't returned yet.
+   * Returns the resource name of the operation from the initial RPC response (or the first poll
+   * response for a resumed operation). Blocks only until that initial response arrives, not until
+   * the long-running work finishes.
+   *
+   * <p>The returned name can be persisted and passed to {@link
+   * com.google.api.gax.rpc.OperationCallable#resumeFutureCall} or {@link
+   * com.google.api.gax.rpc.OperationCallable#cancel(String)}.
    */
   String getName() throws InterruptedException, ExecutionException;
 
   /**
-   * Returns the {@link OperationSnapshot} future of the initial request which started this {@code
-   * OperationFuture}.
+   * Returns the {@link OperationSnapshot} future for the initial RPC that started this operation
+   * (or the first poll RPC when resumed via {@link
+   * com.google.api.gax.rpc.OperationCallable#resumeFutureCall}). Completes as soon as that RPC
+   * returns, even while the remote operation is still running.
    */
   ApiFuture<OperationSnapshot> getInitialFuture();
 
-  /** Returns the {@link RetryingFuture} which continues to poll {@link OperationSnapshot}. */
+  /**
+   * Returns the {@link RetryingFuture} that polls {@link OperationSnapshot} until the remote
+   * operation completes or polling stops.
+   */
   RetryingFuture<OperationSnapshot> getPollingFuture();
 
   /**
@@ -70,7 +103,7 @@ public interface OperationFuture<ResponseT, MetadataT> extends ApiFuture<Respons
    *
    * <p>Note, some APIs may return {@code null} in metadata response message. In such cases this
    * method may return a non-null future whose {@code get()} method will return {@code null}. This
-   * behavior is API specific an should be considered a valid case, which indicates that the recent
+   * behavior is API specific and should be considered a valid case, which indicates that the recent
    * poll request has completed, but no specific metadata was provided by the server (i.e. most
    * probably providing metadata for an intermediate result is not supported by the server).
    *
@@ -86,7 +119,7 @@ public interface OperationFuture<ResponseT, MetadataT> extends ApiFuture<Respons
    * non-failing future, representing the metadata from the last poll request (which failed the
    * operation future).
    *
-   * <p>If this operation future was cancelled, this method returns a canceled metatata future as
+   * <p>If this operation future was cancelled, this method returns a canceled metadata future as
    * well.
    *
    * <p>In general this method behaves similarly to {@link RetryingFuture#peekAttemptResult()}.
@@ -106,7 +139,7 @@ public interface OperationFuture<ResponseT, MetadataT> extends ApiFuture<Respons
    *
    * <p>Note, some APIs may return {@code null} in metadata response message. In such cases this
    * method may return a non-null future whose {@code get()} method will return {@code null}. This
-   * behavior is API specific an should be considered a valid case, which indicates that the recent
+   * behavior is API specific and should be considered a valid case, which indicates that the recent
    * poll request has completed, but no specific metadata was provided by the server. (i.e. most
    * probably providing metadata for an intermediate result is not supported by the server).
    *
@@ -121,7 +154,7 @@ public interface OperationFuture<ResponseT, MetadataT> extends ApiFuture<Respons
    * non-failing future, representing the metadata from the last poll request (which failed the
    * operation future).
    *
-   * <p>If this operation future was cancelled, this method returns a canceled metatata future as
+   * <p>If this operation future was cancelled, this method returns a canceled metadata future as
    * well.
    *
    * <p>In general this method behaves similarly to {@link RetryingFuture#getAttemptResult()}.
