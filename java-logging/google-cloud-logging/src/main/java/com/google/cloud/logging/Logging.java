@@ -28,27 +28,25 @@ import com.google.common.collect.ImmutableMap;
 import java.util.Map;
 
 /**
- * <h2>Log entry query filters, ordering, and pagination</h2>
+ * <h2>Asynchronous buffering, flushing on exit, and synchronous writes</h2>
  *
  * <pre>
- * Cloud Logging client libraries restrict log entry list queries to the past 24 hours by
- * default whenever the filter string does not already contain the substring `timestamp`
- * (case-insensitive). Include an explicit `timestamp` predicate in the filter when querying
- * historical entries older than 24 hours or when passing a manual page token across requests.
+ * Cloud Logging client libraries buffer asynchronous log writes in memory and dispatch them
+ * in background batches. Unflushed entries are lost when a short-lived process exits unless
+ * the logger, handler, or client is flushed or closed before shutdown.
  *
- * Log entry list queries return results in ascending timestamp order by default and paginate
- * across `next_page_token` (including possible empty intermediate pages while a token is
- * present). Request descending order (`timestamp desc`) explicitly when newest entries are
- * needed first, and consume every page until pagination finishes. Non-retryable RPC status
- * codes such as `PERMISSION_DENIED` fail immediately without retry.
+ * Asynchronous writes return before the `WriteLogEntries` RPC completes and report delivery
+ * failures asynchronously rather than returning them to the caller. Use the synchronous write
+ * path for entries that must reach the backend before the call returns and must surface
+ * non-retryable RPC errors such as `PERMISSION_DENIED` immediately without retry.
  *
- * - In `com.google.cloud.logging.Logging`, `listLogEntries` appends a rolling 24-hour
- *   `timestamp` filter whenever `EntryListOption.filter` omits `"timestamp"` (case-insensitive)
- *   and returns ascending order unless `EntryListOption.sortOrder(SortingField.TIMESTAMP,
- *   SortingOrder.DESCENDING)` is passed.
- * - Iterate all pages with `Page.iterateAll()` or step page-by-page with `Page.getValues()`
- *   and `Page.getNextPage()` while `Page.hasNextPage()` is `true` (never calling `iterateAll()`
- *   inside a `getNextPage()` loop); `Page.getValues()` alone returns only the first page.
+ * - In `com.google.cloud.logging.Logging`, `write` defaults to `Synchronicity.ASYNC` with
+ *   background GAX batching, printing failures to `System.err` and dropping buffered entries
+ *   on JVM exit unless `flush()` or `close()` completes before shutdown.
+ * - Switching to `setWriteSynchronicity(Synchronicity.SYNC)` makes `write` wait until the
+ *   `WriteLogEntries` RPC completes and throw `LoggingException` immediately on non-retryable
+ *   failures such as `PERMISSION_DENIED` (note that GAX batching still applies unless
+ *   disabled in `LoggingOptions.Builder.setBatchingSettings`).
  * </pre>
  */
 public interface Logging extends AutoCloseable, Service<LoggingOptions> {
@@ -220,9 +218,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
     /**
      * Returns an option to sort log entries. If not specified, log entries are sorted in ascending
      * (most-recent last) order with respect to the {@link LogEntry#getTimestamp()} value.
-     *
-     * Pass EntryListOption.sortOrder(SortingField.TIMESTAMP, SortingOrder.DESCENDING) to list newest log entries first instead of the default ascending order.
-     * See "Log entry query filters, ordering, and pagination" in {@link Logging}.
      */
     public static EntryListOption sortOrder(SortingField field, SortingOrder order) {
       return new EntryListOption(
@@ -234,9 +229,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
      *
      * @see <a href= "https://cloud.google.com/logging/docs/view/advanced_filters">Advanced Logs
      *     Filters</a>
-     *
-     * Pass an explicit timestamp predicate in the filter expression when querying entries older than 24 hours; otherwise listLogEntries appends a rolling 24-hour cutoff.
-     * See "Log entry query filters, ordering, and pagination" in {@link Logging}.
      */
     public static EntryListOption filter(String filter) {
       return new EntryListOption(EntryListOption.OptionType.FILTER, filter);
@@ -325,7 +317,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
     }
   }
 
-  /** Sets synchronicity {@link Synchronicity} of logging writes, defaults to asynchronous. */
+  /**
+   * Sets synchronicity {@link Synchronicity} of logging writes, defaults to asynchronous.
+   *
+   * Switches write delivery between Synchronicity.ASYNC (default buffered) and Synchronicity.SYNC (blocks until RPC completion and throws LoggingException on error).
+   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
+   */
   void setWriteSynchronicity(Synchronicity synchronicity);
 
   /** Retrieves current set synchronicity {@link Synchronicity} of logging writes. */
@@ -341,6 +338,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>TODO: Enable this by default once functionality to trigger rpc is available in generated
    * code.
+   *
+   * Controls the minimum severity that triggers an automatic flush() after write() (defaults to Severity.NONE).
+   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
    */
   void setFlushSeverity(Severity flushSeverity);
 
@@ -1112,6 +1112,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * Logs are also flushed if enabled, at or above flush severity, see {@link #setFlushSeverity}.
    * Logging frameworks require support for an explicit flush. See usage in the java.util.logging
    * handler{@link LoggingHandler}.
+   *
+   * Waits for pending asynchronous writes to complete before process exit (note that prior async failures are logged to System.err and removed from pending writes).
+   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
    */
   void flush();
 
@@ -1134,6 +1137,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * logging.write(entries, WriteOption.logName(logName),
    *     WriteOption.resource(MonitoredResource.newBuilder("global").build()));
    * }</pre>
+   *
+   * Defaults to Synchronicity.ASYNC with background batching (dropping buffered entries on exit without flush()/close() and printing failures to System.err); under Synchronicity.SYNC it blocks until delivery completes and throws LoggingException immediately on failure.
+   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
    */
   void write(Iterable<LogEntry> logEntries, WriteOption... options);
 
@@ -1159,9 +1165,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * }</pre>
    *
    * @throws LoggingException upon failure
-   *
-   * Injects a rolling 24-hour timestamp cutoff unless EntryListOption.filter contains "timestamp" (case-insensitive), defaults to ascending order unless EntryListOption.sortOrder(SortingField.TIMESTAMP, SortingOrder.DESCENDING) is passed, and returns a Page whose iterateAll() or getNextPage() loop traverses all pages.
-   * See "Log entry query filters, ordering, and pagination" in {@link Logging}.
    */
   Page<LogEntry> listLogEntries(EntryListOption... options);
 

@@ -64,27 +64,25 @@
  *
  * @see <a href="https://cloud.google.com/logging/">Cloud Logging</a>
  *
- * <h2>Log entry query filters, ordering, and pagination</h2>
+ * <h2>Asynchronous buffering, flushing on exit, and synchronous writes</h2>
  *
  * <pre>
- * Cloud Logging client libraries restrict log entry list queries to the past 24 hours by
- * default whenever the filter string does not already contain the substring `timestamp`
- * (case-insensitive). Include an explicit `timestamp` predicate in the filter when querying
- * historical entries older than 24 hours or when passing a manual page token across requests.
+ * Cloud Logging client libraries buffer asynchronous log writes in memory and dispatch them
+ * in background batches. Unflushed entries are lost when a short-lived process exits unless
+ * the logger, handler, or client is flushed or closed before shutdown.
  *
- * Log entry list queries return results in ascending timestamp order by default and paginate
- * across `next_page_token` (including possible empty intermediate pages while a token is
- * present). Request descending order (`timestamp desc`) explicitly when newest entries are
- * needed first, and consume every page until pagination finishes. Non-retryable RPC status
- * codes such as `PERMISSION_DENIED` fail immediately without retry.
+ * Asynchronous writes return before the `WriteLogEntries` RPC completes and report delivery
+ * failures asynchronously rather than returning them to the caller. Use the synchronous write
+ * path for entries that must reach the backend before the call returns and must surface
+ * non-retryable RPC errors such as `PERMISSION_DENIED` immediately without retry.
  *
- * - In `com.google.cloud.logging.Logging`, `listLogEntries` appends a rolling 24-hour
- *   `timestamp` filter whenever `EntryListOption.filter` omits `"timestamp"` (case-insensitive)
- *   and returns ascending order unless `EntryListOption.sortOrder(SortingField.TIMESTAMP,
- *   SortingOrder.DESCENDING)` is passed.
- * - Iterate all pages with `Page.iterateAll()` or step page-by-page with `Page.getValues()`
- *   and `Page.getNextPage()` while `Page.hasNextPage()` is `true` (never calling `iterateAll()`
- *   inside a `getNextPage()` loop); `Page.getValues()` alone returns only the first page.
+ * - In `com.google.cloud.logging.Logging`, `write` defaults to `Synchronicity.ASYNC` with
+ *   background GAX batching, printing failures to `System.err` and dropping buffered entries
+ *   on JVM exit unless `flush()` or `close()` completes before shutdown.
+ * - Switching to `setWriteSynchronicity(Synchronicity.SYNC)` makes `write` wait until the
+ *   `WriteLogEntries` RPC completes and throw `LoggingException` immediately on non-retryable
+ *   failures such as `PERMISSION_DENIED` (note that GAX batching still applies unless
+ *   disabled in `LoggingOptions.Builder.setBatchingSettings`).
  * </pre>
  */
 package com.google.cloud.logging;

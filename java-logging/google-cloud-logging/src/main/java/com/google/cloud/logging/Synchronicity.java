@@ -20,6 +20,9 @@ package com.google.cloud.logging;
  * Used to specify the behavior of write calls to the Cloud Logging service. Specifying SYNC will
  * make synchronous calls; specifying ASYNC will make asynchronous calls. The default behavior is
  * ASYNC.
+ *
+ * ASYNC (the default on Logging) buffers writes in the background and logs failures to System.err; SYNC blocks until WriteLogEntries completes and throws LoggingException on error.
+ * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
  */
 public enum Synchronicity {
   SYNC,
