@@ -82,6 +82,18 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Jeff Ching
  * @since 0.21.0
+ *
+ * <h2>OIDC ID token acquisition, refresh, and verification</h2>
+ *
+ * <pre>
+ * Google OpenID Connect (OIDC) ID tokens authenticate callers to audience-validated targets such as Cloud Run or IAP. Service accounts and Compute Engine metadata mint tokens for a requested target audience, whereas CLI user credentials (`authorized_user`) cannot mint arbitrary-audience ID tokens directly and require service account impersonation via the IAM Credentials API (`generateIdToken`).
+ *
+ * ID token credentials fetch tokens lazily on first refresh or request and cache them until near expiry; when a target service rejects a token with HTTP 401 (`invalid_token`), refresh the credential and retry once. Server-side verification must check the cryptographic signature against Google's matching public certificate endpoint as well as expiration (`exp`), expected `aud`, and a trusted Google issuer (`https://accounts.google.com` or `accounts.google.com`).
+ *
+ * - `UserCredentials` implements `IdTokenProvider` but silently ignores `targetAudience` (issuing tokens with the OAuth client ID as `aud`); detect `UserCredentials` and wrap it in `ImpersonatedCredentials` before passing it to `IdTokenCredentials`. For Compute Engine metadata, pass `IdTokenProvider.Option.FORMAT_FULL` when full instance claims are required.
+ * - `IdTokenCredentials.getIdToken()` returns `null` until `refreshIfExpired()` or `getRequestMetadata(URI)` runs; use `HttpCredentialsAdapter` with `google-http-java-client` so requests attach fresh cached tokens and automatically call `refresh()` and retry on HTTP 401 `invalid_token` responses.
+ * - `TokenVerifier` fetches Google's `RS256` JWKS from `https://www.googleapis.com/oauth2/v3/certs` by default; `setAudience` and `setIssuer` are optional and skipped unless explicitly configured (`setIssuer` validates the token's `iss` claim such as `https://accounts.google.com`, while `setCertificatesLocation` overrides the JWKS URL).
+ * </pre>
  */
 @NullMarked
 public class TokenVerifier {

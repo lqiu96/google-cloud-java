@@ -215,6 +215,9 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
    *     UserCredentials.
    * @throws IOException if the attempt to get an IdToken failed
    * @return IdToken object which includes the raw id_token, expiration and audience
+   *
+   * Ignores targetAudience and returns an ID token whose aud claim is the OAuth client ID; wrap UserCredentials in ImpersonatedCredentials for audience-scoped targets.
+   * See "OIDC ID token acquisition, refresh, and verification" in IdTokenCredentials and TokenVerifier.
    */
   @Override
   public IdToken idTokenWithAudience(String targetAudience, List<Option> options)

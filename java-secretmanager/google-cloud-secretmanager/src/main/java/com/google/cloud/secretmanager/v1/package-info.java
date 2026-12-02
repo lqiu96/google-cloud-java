@@ -47,17 +47,6 @@
  *   Secret response = secretManagerServiceClient.createSecret(parent, secretId, secret);
  * }
  * }</pre>
- *
- * <h2>Per-call headers, timeouts, and call contexts</h2>
- *
- * <pre>
- * Per-request dynamic headers (such as tenant correlation headers and response field masks) and per-request timeouts must be attached on a fresh call context or per-call option for each RPC rather than mutating shared client settings or reusing a parent call context across concurrent calls.
- *
- * Client-level header providers are static or evaluated once during client startup, and mutating or merging headers onto a reused call context causes cross-tenant leakage or duplicate header values across requests and retries. Keep transient errors such as UNAVAILABLE retryable within the call's timeout budget with identical single-value headers while failing fast on permanent NOT_FOUND and PERMISSION_DENIED errors.
- *
- * - `HeaderProvider.getHeaders()` is cached once at client startup (never evaluated per RPC) and generated flattened client methods do not accept `ApiCallContext`; attach per-call overrides via `client.accessSecretVersionCallable().call(request, GrpcCallContext.createDefault().withExtraHeaders(...).withTimeoutDuration(...))`.
- * - `ApiCallContext` is immutable: `withTimeoutDuration` only tightens an existing timeout (clear with `null` first to lengthen) and bypasses `RetrySettings` `totalTimeoutDuration` clamping per attempt, while `merge()` appends `extraHeaders` instead of replacing; keep `StatusCode.Code.UNAVAILABLE` retryable without retrying `NOT_FOUND` or `PERMISSION_DENIED`.
- * </pre>
  */
 @Generated("by gapic-generator-java")
 package com.google.cloud.secretmanager.v1;

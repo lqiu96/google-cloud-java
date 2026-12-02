@@ -52,9 +52,6 @@ import org.jspecify.annotations.Nullable;
  * <p>Implementations need to be immutable because default instances are stored in callable objects.
  *
  * <p>This is transport specific and each transport has an implementation with its own options.
- *
- * Immutable per-call override passed to *Callable().call(req, ctx); withTimeoutDuration only tightens existing timeouts and merge() appends extraHeaders.
- * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
  */
 @InternalExtensionOnly
 public interface ApiCallContext extends RetryingContext {
@@ -80,12 +77,7 @@ public interface ApiCallContext extends RetryingContext {
   /** Returns a new ApiCallContext with the given Endpoint Context. */
   ApiCallContext withEndpointContext(EndpointContext endpointContext);
 
-  /**
-   * This method is obsolete. Use {@link #withTimeoutDuration(java.time.Duration)} instead.
-   *
-   * Only tightens an existing timeout (clear with null first to lengthen) and bypasses RetrySettings totalTimeoutDuration clamping per attempt.
-   * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
-   */
+  /** This method is obsolete. Use {@link #withTimeoutDuration(java.time.Duration)} instead. */
   @ObsoleteApi("Use withTimeoutDuration(java.time.Duration) instead")
   ApiCallContext withTimeout(org.threeten.bp.@Nullable Duration timeout);
 
@@ -100,9 +92,6 @@ public interface ApiCallContext extends RetryingContext {
    *
    * <p>If a method has default {@link com.google.api.gax.retrying.RetrySettings}, the max attempts
    * and/or total timeout is still respected when scheduling each RPC attempt.
-   *
-   * Only tightens an existing timeout (clear with null first to lengthen) and bypasses RetrySettings totalTimeoutDuration clamping per attempt.
-   * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
    */
   ApiCallContext withTimeoutDuration(java.time.@Nullable Duration timeout);
 
@@ -283,12 +272,7 @@ public interface ApiCallContext extends RetryingContext {
    */
   ApiCallContext merge(ApiCallContext inputCallContext);
 
-  /**
-   * Return a new ApiCallContext with the extraHeaders merged into the present instance.
-   *
-   * Attaches per-call headers on a new immutable context without mutating shared client settings.
-   * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
-   */
+  /** Return a new ApiCallContext with the extraHeaders merged into the present instance. */
   @BetaApi("The surface for extra headers is not stable yet and may change in the future.")
   ApiCallContext withExtraHeaders(Map<String, List<String>> extraHeaders);
 
