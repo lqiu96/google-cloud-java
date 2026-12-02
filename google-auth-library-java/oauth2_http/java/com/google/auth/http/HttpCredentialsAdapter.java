@@ -52,8 +52,8 @@ import org.jspecify.annotations.NullMarked;
 /**
  * A wrapper for using Credentials with the Google API Client Libraries for Java with Http.
  *
- * Attaches cached credential headers lazily and calls refresh() then retries once on HTTP 401 invalid_token responses.
- * See "OIDC ID token acquisition, refresh, and verification" in IdTokenCredentials and TokenVerifier.
+ * Fetches and caches credential headers lazily and automatically calls refresh() then retries once on HTTP 401 invalid_token responses.
+ * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
  */
 @NullMarked
 public class HttpCredentialsAdapter

@@ -499,9 +499,6 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *     If no options are set, the defaults are "&amp;format=standard&amp;licenses=false"
    * @throws IOException if the attempt to get an IdToken failed
    * @return IdToken object which includes the raw id_token, JsonWebSignature
-   *
-   * Defaults to format=standard unless IdTokenProvider.Option.FORMAT_FULL is included in options.
-   * See "OIDC ID token acquisition, refresh, and verification" in IdTokenCredentials and TokenVerifier.
    */
   @Override
   public IdToken idTokenWithAudience(

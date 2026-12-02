@@ -1038,6 +1038,10 @@ public class ServiceAccountCredentials extends GoogleCredentials
         .build();
   }
 
+  /**
+   * Exchanges OAuth 2.0 access tokens when scoped with useJwtAccessWithScope disabled; otherwise mints self-signed JWTs locally (leaving getAccessToken() null).
+   * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
+   */
   @Override
   public void getRequestMetadata(
       final URI uri, Executor executor, final RequestMetadataCallback callback) {
@@ -1060,7 +1064,12 @@ public class ServiceAccountCredentials extends GoogleCredentials
     }
   }
 
-  /** Provide the request metadata by putting an access JWT directly in the metadata. */
+  /**
+   * Provide the request metadata by putting an access JWT directly in the metadata.
+   *
+   * Exchanges OAuth 2.0 access tokens when scoped with useJwtAccessWithScope disabled; otherwise mints self-signed JWTs locally (leaving getAccessToken() null).
+   * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
+   */
   @Override
   public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
     if (createScopedRequired() && uri == null) {
