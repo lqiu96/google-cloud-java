@@ -39,6 +39,8 @@ import org.jspecify.annotations.NullMarked;
 /**
  * A settings class to configure an {@link OperationCallable} for calls to initiate, resume, and
  * cancel a long-running operation.
+ *
+ * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
  */
 @NullMarked
 public final class OperationCallSettings<RequestT, ResponseT, MetadataT> {

@@ -599,6 +599,17 @@ import org.jspecify.annotations.Nullable;
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
+ *
+ * <h2>Long-running operation resumption and cancellation</h2>
+ *
+ * <pre>
+ * Long-running operations return an operation resource name immediately from the initial RPC while work continues asynchronously on Google Cloud. A worker can persist that operation name and resume progress polling in a new process or client instance without starting a duplicate operation.
+ *
+ * Client-side wait timeouts and local future or context cancellations stop local waiting or polling only; the remote operation continues executing and billing on Google Cloud. Stopping remote work requires an explicit CancelOperation RPC, and FAILED_PRECONDITION (already completed) or UNIMPLEMENTED (cancellation unsupported) responses are terminal errors that must not be retried.
+ *
+ * - `OperationFuture.cancel(boolean)` and `OperationFuture.get(timeout, unit)` stop local tracking or waiting only and never cancel server-side execution; polling expiration throws `CancellationException` while the remote operation keeps running.
+ * - Resume a persisted operation across restarts with `batchRecognizeOperationCallable().resumeFutureCall(name)` without starting a new job, and request server cancellation via `getOperationsClient().cancelOperation(name)` or `batchRecognizeOperationCallable().cancel(name)`, treating `FailedPreconditionException` and `UnimplementedException` as terminal non-retryable responses.
+ * </pre>
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -2085,6 +2096,9 @@ public class SpeechClient implements BackgroundResource {
    *   BatchRecognizeResponse response = future.get();
    * }
    * }</pre>
+   *
+   * Provides resumeFutureCall(name) for cross-restart resumption and cancel(name) for remote cancellation.
+   * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
    */
   public final OperationCallable<BatchRecognizeRequest, BatchRecognizeResponse, OperationMetadata>
       batchRecognizeOperationCallable() {

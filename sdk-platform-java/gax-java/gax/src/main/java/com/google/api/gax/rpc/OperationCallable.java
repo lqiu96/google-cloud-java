@@ -42,6 +42,9 @@ import org.jspecify.annotations.Nullable;
  * <p>It is considered advanced usage for a user to create an OperationCallable themselves. This
  * class is intended to be created by a generated client class, and configured by instances of
  * OperationCallSettings.Builder which are exposed through the client settings class.
+ *
+ * Use resumeFutureCall(name) to resume a persisted operation across restarts and cancel(name) to request remote server cancellation.
+ * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
  */
 @NullMarked
 public abstract class OperationCallable<RequestT, ResponseT, MetadataT> {
