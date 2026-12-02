@@ -66,32 +66,31 @@
  * }
  * }</pre>
  *
- * <h2>BigQuery Storage Write API PENDING streams, offsets, and commit validation</h2>
+ * <h2>BigQuery Storage Read API empty sessions, progress heartbeats, and offset resumption</h2>
  *
  * <pre>
- * BigQuery Storage Write API `PENDING` streams buffer appended rows invisibly until the
- * stream is finalized and committed. Closing a write stream client releases only local
- * connection resources and does not finalize or commit a `PENDING` stream. Call
- * `FinalizeWriteStream` before calling `BatchCommitWriteStreams`, and always inspect the
- * commit response: `BatchCommitWriteStreams` returns a normal OK status even when per-stream
- * commit errors occur, leaving `commit_time` unset and populating `stream_errors`.
+ * BigQuery Storage Read API sessions may return zero streams in `ReadSession.streams` when the
+ * target table is empty or a `row_restriction` filter matches no rows. Check that the stream
+ * list is non-empty before indexing into it and return an empty result when no streams are
+ * present.
  *
- * Supply explicit monotonic row offsets (`0, len(batch_0), ...`) when appending to user-created
- * `PENDING` streams so retried batches cannot produce duplicate rows. When a transient
- * disconnect occurs after the server already persisted a batch, retrying that batch at the same
- * offset returns `ALREADY_EXISTS` with `StorageError.OFFSET_ALREADY_EXISTS`, indicating those
- * rows are already stored and the caller can advance to subsequent batches. Permanent errors
- * such as `PERMISSION_DENIED` are not retryable and fail immediately.
+ * While reading a stream with `ReadRows`, the server may emit empty progress responses
+ * (`row_count == 0` with no serialized row payload); ignore them and continue reading until the
+ * stream completes rather than stopping early. If a transient disconnect (`UNAVAILABLE` or
+ * retryable transport reset) interrupts `ReadRows` mid-stream, resume the same stream from the
+ * exact count of rows already processed (`offset`) so remaining rows are fetched without
+ * duplicates. Permanent errors such as `PERMISSION_DENIED` and `NOT_FOUND` are not retryable
+ * and fail immediately.
  *
- * - In `com.google.cloud.bigquery.storage.v1`, `StreamWriter.close()` only drains and closes
- *   the local connection and never calls `BigQueryWriteClient.finalizeWriteStream` or
- *   `batchCommitWriteStreams`. `BatchCommitWriteStreamsResponse` does not throw on per-stream
- *   commit failures; check `getStreamErrorsCount() > 0` and `!hasCommitTime()`.
- * - In-stream request retries on `StreamWriter` are disabled by default (configure
- *   `StreamWriter.Builder.setRetrySettings` or retry transient `UNAVAILABLE` failures in caller
- *   code; `PERMISSION_DENIED` is non-retryable). Use `StreamWriter.append(ProtoRows, long offset)`
- *   with monotonic offsets; duplicate-offset retries complete the `ApiFuture` exceptionally with
- *   `Exceptions.OffsetAlreadyExists` (carrying `ALREADY_EXISTS`).
+ * - In `com.google.cloud.bigquery.storage.v1`, prefer `BigQueryReadClient` (with
+ *   `BigQueryReadSettings`) over `BaseBigQueryReadClient`: `BigQueryReadClient.readRowsCallable()`
+ *   configures `ReadRowsResumptionStrategy` to track `rowCount` and automatically resume
+ *   mid-stream `UNAVAILABLE` disconnects from the next offset, whereas `BaseBigQueryReadClient`
+ *   aborts without resuming.
+ * - Check `session.getStreamsCount() == 0` before calling `session.getStreams(0)`, and skip
+ *   empty progress responses (`response.getRowCount() == 0` or `!response.hasAvroRows()`)
+ *   instead of breaking out of the `ServerStream` loop; `PERMISSION_DENIED` and `NOT_FOUND` on
+ *   `createReadSession` fail immediately without retry.
  * </pre>
  */
 @Generated("by gapic-generator-java")

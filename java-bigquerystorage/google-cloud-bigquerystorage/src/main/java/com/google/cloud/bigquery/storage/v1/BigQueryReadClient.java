@@ -95,6 +95,33 @@ import java.util.concurrent.TimeUnit;
  *     BigQueryReadClient.create(BigQueryReadSettings);
  * </code>
  * </pre>
+ *
+ * <h2>BigQuery Storage Read API empty sessions, progress heartbeats, and offset resumption</h2>
+ *
+ * <pre>
+ * BigQuery Storage Read API sessions may return zero streams in `ReadSession.streams` when the
+ * target table is empty or a `row_restriction` filter matches no rows. Check that the stream
+ * list is non-empty before indexing into it and return an empty result when no streams are
+ * present.
+ *
+ * While reading a stream with `ReadRows`, the server may emit empty progress responses
+ * (`row_count == 0` with no serialized row payload); ignore them and continue reading until the
+ * stream completes rather than stopping early. If a transient disconnect (`UNAVAILABLE` or
+ * retryable transport reset) interrupts `ReadRows` mid-stream, resume the same stream from the
+ * exact count of rows already processed (`offset`) so remaining rows are fetched without
+ * duplicates. Permanent errors such as `PERMISSION_DENIED` and `NOT_FOUND` are not retryable
+ * and fail immediately.
+ *
+ * - In `com.google.cloud.bigquery.storage.v1`, prefer `BigQueryReadClient` (with
+ *   `BigQueryReadSettings`) over `BaseBigQueryReadClient`: `BigQueryReadClient.readRowsCallable()`
+ *   configures `ReadRowsResumptionStrategy` to track `rowCount` and automatically resume
+ *   mid-stream `UNAVAILABLE` disconnects from the next offset, whereas `BaseBigQueryReadClient`
+ *   aborts without resuming.
+ * - Check `session.getStreamsCount() == 0` before calling `session.getStreams(0)`, and skip
+ *   empty progress responses (`response.getRowCount() == 0` or `!response.hasAvroRows()`)
+ *   instead of breaking out of the `ServerStream` loop; `PERMISSION_DENIED` and `NOT_FOUND` on
+ *   `createReadSession` fail immediately without retry.
+ * </pre>
  */
 @BetaApi
 public class BigQueryReadClient implements BackgroundResource {
@@ -192,6 +219,9 @@ public class BigQueryReadClient implements BackgroundResource {
    *     current system max limit of 1,000.
    *     <p>Streams must be read starting from offset 0.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Returns a ReadSession with getStreamsCount() == 0 when no rows match; PERMISSION_DENIED and NOT_FOUND fail immediately without retry.
+   * See "BigQuery Storage Read API empty sessions, progress heartbeats, and offset resumption" in {@link BigQueryReadClient}.
    */
   public final ReadSession createReadSession(
       String parent, ReadSession readSession, int maxStreamCount) {
@@ -234,6 +264,9 @@ public class BigQueryReadClient implements BackgroundResource {
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Returns a ReadSession with getStreamsCount() == 0 when no rows match; PERMISSION_DENIED and NOT_FOUND fail immediately without retry.
+   * See "BigQuery Storage Read API empty sessions, progress heartbeats, and offset resumption" in {@link BigQueryReadClient}.
    */
   public final ReadSession createReadSession(CreateReadSessionRequest request) {
     Span createReadSession = null;
@@ -332,6 +365,9 @@ public class BigQueryReadClient implements BackgroundResource {
    *   }
    * }
    * </code></pre>
+   *
+   * Resumes mid-stream UNAVAILABLE disconnects from the last processed offset via ReadRowsResumptionStrategy; continue past empty rowCount == 0 progress responses.
+   * See "BigQuery Storage Read API empty sessions, progress heartbeats, and offset resumption" in {@link BigQueryReadClient}.
    */
   public final ServerStreamingCallable<ReadRowsRequest, ReadRowsResponse> readRowsCallable() {
     Span readRowsCallable = null;

@@ -99,9 +99,6 @@ public final class Exceptions {
    * Offset already exists. This indicates that the append request attempted to write data to an
    * offset before the current end of the stream. This is an expected exception when ExactOnce is
    * enforced. You can safely ignore it, and keep appending until there is new data to append.
-   *
-   * Raised on the ApiFuture when a retried append specifies an offset already persisted by the server.
-   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public static final class OffsetAlreadyExists extends StorageException {
     protected OffsetAlreadyExists(

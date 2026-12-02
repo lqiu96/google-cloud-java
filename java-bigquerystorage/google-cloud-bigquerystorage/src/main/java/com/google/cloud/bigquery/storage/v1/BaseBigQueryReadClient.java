@@ -152,6 +152,9 @@ import org.jspecify.annotations.Nullable;
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
+ *
+ * Generated base client without ReadRowsResumptionStrategy; prefer BigQueryReadClient for automatic mid-stream ReadRows offset resumption.
+ * See "BigQuery Storage Read API empty sessions, progress heartbeats, and offset resumption" in {@link BigQueryReadClient}.
  */
 @NullMarked
 @Generated("by gapic-generator-java")

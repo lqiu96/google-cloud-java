@@ -60,6 +60,9 @@ import java.util.List;
  * BigQueryReadSettings BigQueryReadSettings = BigQueryReadSettingsBuilder.build();
  * </code>
  * </pre>
+ *
+ * Settings for BigQueryReadClient (which includes ReadRows offset resumption, unlike BaseBigQueryReadSettings).
+ * See "BigQuery Storage Read API empty sessions, progress heartbeats, and offset resumption" in {@link BigQueryReadClient}.
  */
 @BetaApi
 public class BigQueryReadSettings extends ClientSettings<BigQueryReadSettings> {
