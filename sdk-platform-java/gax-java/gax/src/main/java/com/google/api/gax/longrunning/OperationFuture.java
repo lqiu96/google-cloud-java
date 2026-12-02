@@ -39,9 +39,6 @@ import org.jspecify.annotations.NullMarked;
  * {@link com.google.api.gax.retrying.TimedRetryAlgorithm}.
  *
  * <p>Implementations are expected to be thread-safe.
- *
- * cancel(boolean) and get(timeout, unit) stop local tracking or waiting only and never cancel the remote operation; polling timeouts throw CancellationException.
- * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
  */
 @NullMarked
 public interface OperationFuture<ResponseT, MetadataT> extends ApiFuture<ResponseT> {

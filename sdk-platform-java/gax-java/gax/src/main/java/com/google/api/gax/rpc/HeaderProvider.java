@@ -32,7 +32,12 @@ package com.google.api.gax.rpc;
 import java.util.Map;
 import org.jspecify.annotations.NullMarked;
 
-/** Provider of headers to put on http requests. */
+/**
+ * Provider of headers to put on http requests.
+ *
+ * HeaderProvider.getHeaders() is evaluated and cached during client startup, not per RPC; use ApiCallContext.withExtraHeaders for dynamic per-call headers.
+ * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
+ */
 @NullMarked
 public interface HeaderProvider {
 

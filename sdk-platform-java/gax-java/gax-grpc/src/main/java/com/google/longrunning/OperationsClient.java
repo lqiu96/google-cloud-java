@@ -109,9 +109,6 @@ import org.jspecify.annotations.Nullable;
  *     OperationsClient.create(operationsSettings);
  * </code>
  * </pre>
- *
- * Use cancelOperation(name) to send a remote cancellation request; FailedPreconditionException and UnimplementedException are terminal responses.
- * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
  */
 @NullMarked
 public class OperationsClient implements BackgroundResource {
@@ -370,9 +367,6 @@ public class OperationsClient implements BackgroundResource {
    *
    * @param name The name of the operation resource to be cancelled.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   *
-   * Sends CancelOperation to the server; do not retry FailedPreconditionException (already completed) or UnimplementedException.
-   * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
    */
   public final void cancelOperation(String name) {
 
@@ -404,9 +398,6 @@ public class OperationsClient implements BackgroundResource {
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   *
-   * Sends CancelOperation to the server; do not retry FailedPreconditionException (already completed) or UnimplementedException.
-   * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
    */
   private final void cancelOperation(CancelOperationRequest request) {
     cancelOperationCallable().call(request);

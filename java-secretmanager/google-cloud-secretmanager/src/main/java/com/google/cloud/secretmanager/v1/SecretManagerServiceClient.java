@@ -457,6 +457,17 @@ import org.jspecify.annotations.Nullable;
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
+ *
+ * <h2>Per-call headers, timeouts, and call contexts</h2>
+ *
+ * <pre>
+ * Per-request dynamic headers (such as tenant correlation headers and response field masks) and per-request timeouts must be attached on a fresh call context or per-call option for each RPC rather than mutating shared client settings or reusing a parent call context across concurrent calls.
+ *
+ * Client-level header providers are static or evaluated once during client startup, and mutating or merging headers onto a reused call context causes cross-tenant leakage or duplicate header values across requests and retries. Keep transient errors such as UNAVAILABLE retryable within the call's timeout budget with identical single-value headers while failing fast on permanent NOT_FOUND and PERMISSION_DENIED errors.
+ *
+ * - `HeaderProvider.getHeaders()` is cached once at client startup (never evaluated per RPC) and generated flattened client methods do not accept `ApiCallContext`; attach per-call overrides via `client.accessSecretVersionCallable().call(request, GrpcCallContext.createDefault().withExtraHeaders(...).withTimeoutDuration(...))`.
+ * - `ApiCallContext` is immutable: `withTimeoutDuration` only tightens an existing timeout (clear with `null` first to lengthen) and bypasses `RetrySettings` `totalTimeoutDuration` clamping per attempt, while `merge()` appends `extraHeaders` instead of replacing; keep `StatusCode.Code.UNAVAILABLE` retryable without retrying `NOT_FOUND` or `PERMISSION_DENIED`.
+ * </pre>
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -1855,6 +1866,9 @@ public class SecretManagerServiceClient implements BackgroundResource {
    *   AccessSecretVersionResponse response = future.get();
    * }
    * }</pre>
+   *
+   * Accepts a per-call GrpcCallContext for dynamic extra headers and per-request timeouts.
+   * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
    */
   public final UnaryCallable<AccessSecretVersionRequest, AccessSecretVersionResponse>
       accessSecretVersionCallable() {

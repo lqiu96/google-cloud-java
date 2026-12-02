@@ -74,6 +74,9 @@ import org.jspecify.annotations.Nullable;
  * GrpcCallContext itself or the underlying data. Methods of the form {@code withX}, such as {@link
  * #withTransportChannel}, return copies of the object, but with one field changed. The immutability
  * and thread safety of the arguments solely depends on the arguments themselves.
+ *
+ * Use GrpcCallContext.createDefault().withExtraHeaders(...).withTimeoutDuration(...) with client.<method>Callable().call(request, ctx) for dynamic per-call headers and deadlines.
+ * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
  */
 @NullMarked
 @BetaApi("Reference ApiCallContext instead - this class is likely to experience breaking changes")
@@ -268,13 +271,22 @@ public final class GrpcCallContext implements ApiCallContext {
         transportChannel);
   }
 
-  /** This method is obsolete. Use {@link #withTimeoutDuration(java.time.Duration)} instead. */
+  /**
+   * This method is obsolete. Use {@link #withTimeoutDuration(java.time.Duration)} instead.
+   *
+   * Sets a per-attempt RPC timeout on a new immutable GrpcCallContext without modifying client defaults.
+   * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
+   */
   @Override
   @ObsoleteApi("Use withTimeoutDuration(java.time.Duration) instead")
   public GrpcCallContext withTimeout(org.threeten.bp.@Nullable Duration timeout) {
     return withTimeoutDuration(toJavaTimeDuration(timeout));
   }
 
+  /**
+   * Sets a per-attempt RPC timeout on a new immutable GrpcCallContext without modifying client defaults.
+   * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
+   */
   @Override
   public GrpcCallContext withTimeoutDuration(java.time.@Nullable Duration timeout) {
     // Default RetrySettings use 0 for RPC timeout. Treat that as disabled timeouts.
@@ -406,6 +418,10 @@ public final class GrpcCallContext implements ApiCallContext {
         transportChannel);
   }
 
+  /**
+   * Returns a new immutable GrpcCallContext with extra per-call headers; merge() appends values rather than replacing.
+   * See "Per-call headers, timeouts, and call contexts" in SecretManagerServiceClient and package documentation.
+   */
   @BetaApi("The surface for extra headers is not stable yet and may change in the future.")
   @Override
   public GrpcCallContext withExtraHeaders(Map<String, List<String>> extraHeaders) {

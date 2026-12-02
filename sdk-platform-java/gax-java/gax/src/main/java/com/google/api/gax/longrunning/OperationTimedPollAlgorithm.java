@@ -45,9 +45,6 @@ import org.jspecify.annotations.NullMarked;
  * Operation timed polling algorithm, which uses exponential backoff factor for determining when the
  * next polling operation should be executed. If the polling exceeds the total timeout this
  * algorithm cancels polling.
- *
- * Polling expiration throws CancellationException without cancelling the remote operation on the server.
- * See "Long-running operation resumption and cancellation" in SpeechClient and package documentation.
  */
 @NullMarked
 public class OperationTimedPollAlgorithm extends ExponentialRetryAlgorithm {
