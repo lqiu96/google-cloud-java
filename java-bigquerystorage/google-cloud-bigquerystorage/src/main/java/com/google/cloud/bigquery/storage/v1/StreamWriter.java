@@ -67,6 +67,34 @@ import org.apache.arrow.vector.types.pojo.Schema;
  * A BigQuery Stream Writer that can be used to write data into BigQuery Table.
  *
  * <p>TODO: Support batching.
+ *
+ * <h2>BigQuery Storage Write API PENDING streams, offsets, and commit validation</h2>
+ *
+ * <pre>
+ * BigQuery Storage Write API `PENDING` streams buffer appended rows invisibly until the
+ * stream is finalized and committed. Closing a write stream client releases only local
+ * connection resources and does not finalize or commit a `PENDING` stream. Call
+ * `FinalizeWriteStream` before calling `BatchCommitWriteStreams`, and always inspect the
+ * commit response: `BatchCommitWriteStreams` returns a normal OK status even when per-stream
+ * commit errors occur, leaving `commit_time` unset and populating `stream_errors`.
+ *
+ * Supply explicit monotonic row offsets (`0, len(batch_0), ...`) when appending to user-created
+ * `PENDING` streams so retried batches cannot produce duplicate rows. When a transient
+ * disconnect occurs after the server already persisted a batch, retrying that batch at the same
+ * offset returns `ALREADY_EXISTS` with `StorageError.OFFSET_ALREADY_EXISTS`, indicating those
+ * rows are already stored and the caller can advance to subsequent batches. Permanent errors
+ * such as `PERMISSION_DENIED` are not retryable and fail immediately.
+ *
+ * - In `com.google.cloud.bigquery.storage.v1`, `StreamWriter.close()` only drains and closes
+ *   the local connection and never calls `BigQueryWriteClient.finalizeWriteStream` or
+ *   `batchCommitWriteStreams`. `BatchCommitWriteStreamsResponse` does not throw on per-stream
+ *   commit failures; check `getStreamErrorsCount() > 0` and `!hasCommitTime()`.
+ * - In-stream request retries on `StreamWriter` are disabled by default (configure
+ *   `StreamWriter.Builder.setRetrySettings` or retry transient `UNAVAILABLE` failures in caller
+ *   code; `PERMISSION_DENIED` is non-retryable). Use `StreamWriter.append(ProtoRows, long offset)`
+ *   with monotonic offsets; duplicate-offset retries complete the `ApiFuture` exceptionally with
+ *   `Exceptions.OffsetAlreadyExists` (carrying `ALREADY_EXISTS`).
+ * </pre>
  */
 public class StreamWriter implements AutoCloseable {
   private static final Logger log = Logger.getLogger(StreamWriter.class.getName());
@@ -472,6 +500,9 @@ public class StreamWriter implements AutoCloseable {
    *     <p>Since the serialized Arrow record batch doesn't contain schema, to use this method, the
    *     StreamWriter must have been created with Arrow schema.
    * @return the append response wrapped in a future.
+   *
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public ApiFuture<AppendRowsResponse> append(ArrowRecordBatch recordBatch) {
     return append(recordBatch, -1);
@@ -482,6 +513,9 @@ public class StreamWriter implements AutoCloseable {
    *
    * @param rows the rows in serialized format to write to BigQuery.
    * @return the append response wrapped in a future.
+   *
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public ApiFuture<AppendRowsResponse> append(ProtoRows rows) {
     return append(rows, -1);
@@ -512,6 +546,9 @@ public class StreamWriter implements AutoCloseable {
    * @param rows the rows in serialized format to write to BigQuery.
    * @param offset the offset of the first row. Provide -1 to write at the current end of stream.
    * @return the append response wrapped in a future.
+   *
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public ApiFuture<AppendRowsResponse> append(ProtoRows rows, long offset) {
     return append(AppendRowsData.of(rows), offset);
@@ -546,11 +583,18 @@ public class StreamWriter implements AutoCloseable {
    * @param recordBatch the ArrowRecordBatch in serialized format to write to BigQuery.
    * @param offset the offset of the first row. Provide -1 to write at the current end of stream.
    * @return the append response wrapped in a future.
+   *
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public ApiFuture<AppendRowsResponse> append(ArrowRecordBatch recordBatch, long offset) {
     return append(recordBatch, offset, -1);
   }
 
+  /**
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
+   */
   private ApiFuture<AppendRowsResponse> append(
       ArrowRecordBatch recordBatch, long offset, long recordBatchRowCount) {
     return append(AppendRowsData.of(recordBatch, recordBatchRowCount), offset);
@@ -565,6 +609,9 @@ public class StreamWriter implements AutoCloseable {
    *     StreamWriter must have been created with Arrow schema. The ArrowRecordBatch will be closed
    *     after it is serialized.
    * @return the append response wrapped in a future.
+   *
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public ApiFuture<AppendRowsResponse> append(
       org.apache.arrow.vector.ipc.message.ArrowRecordBatch recordBatch) {
@@ -579,6 +626,9 @@ public class StreamWriter implements AutoCloseable {
    * @param offset the offset of the first row. Provide -1 to write at the current end of stream.
    *     <p>The ArrowRecordBatch will be closed after it is serialized.
    * @return the append response wrapped in a future.
+   *
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public ApiFuture<AppendRowsResponse> append(
       org.apache.arrow.vector.ipc.message.ArrowRecordBatch recordBatch, long offset) {
@@ -605,6 +655,10 @@ public class StreamWriter implements AutoCloseable {
     }
   }
 
+  /**
+   * Pass an explicit monotonic offset on PENDING streams so retries do not duplicate rows; already-persisted offsets fail the ApiFuture with Exceptions.OffsetAlreadyExists.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
+   */
   private ApiFuture<AppendRowsResponse> append(AppendRowsData rows, long offset) {
     String requestUniqueId = generateRequestUniqueId();
     requestProfilerHook.startOperation(
@@ -740,7 +794,12 @@ public class StreamWriter implements AutoCloseable {
     return userClosed.get();
   }
 
-  /** Close the stream writer. Shut down all resources. */
+  /**
+   * Close the stream writer. Shut down all resources.
+   *
+   * Releases local connection resources only and does not finalize or commit a PENDING stream.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
+   */
   @Override
   public void close() {
     userClosed.set(true);
@@ -1117,6 +1176,9 @@ public class StreamWriter implements AutoCloseable {
      *
      * @param retrySettings
      * @return
+     *
+     * In-stream request retries are disabled by default; configure RetrySettings or handle transient UNAVAILABLE retries in caller code (PERMISSION_DENIED is never retried).
+     * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {
       this.retrySettings = retrySettings;

@@ -613,6 +613,9 @@ public class BigQueryWriteClient implements BackgroundResource {
    * @param name Required. Name of the stream to finalize, in the form of
    *     `projects/{project}/datasets/{dataset}/tables/{table}/streams/{stream}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Must be called on a PENDING stream before batchCommitWriteStreams.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public final FinalizeWriteStreamResponse finalizeWriteStream(@Nullable WriteStreamName name) {
     FinalizeWriteStreamRequest request =
@@ -644,6 +647,9 @@ public class BigQueryWriteClient implements BackgroundResource {
    * @param name Required. Name of the stream to finalize, in the form of
    *     `projects/{project}/datasets/{dataset}/tables/{table}/streams/{stream}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Must be called on a PENDING stream before batchCommitWriteStreams.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public final FinalizeWriteStreamResponse finalizeWriteStream(String name) {
     FinalizeWriteStreamRequest request =
@@ -676,6 +682,9 @@ public class BigQueryWriteClient implements BackgroundResource {
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Must be called on a PENDING stream before batchCommitWriteStreams.
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public final FinalizeWriteStreamResponse finalizeWriteStream(FinalizeWriteStreamRequest request) {
     return finalizeWriteStreamCallable().call(request);
@@ -737,6 +746,9 @@ public class BigQueryWriteClient implements BackgroundResource {
    * @param parent Required. Parent table that all the streams should belong to, in the form of
    *     `projects/{project}/datasets/{dataset}/tables/{table}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Returns normally even on per-stream commit failure; check getStreamErrorsCount() == 0 and hasCommitTime().
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public final BatchCommitWriteStreamsResponse batchCommitWriteStreams(@Nullable TableName parent) {
     BatchCommitWriteStreamsRequest request =
@@ -771,6 +783,9 @@ public class BigQueryWriteClient implements BackgroundResource {
    * @param parent Required. Parent table that all the streams should belong to, in the form of
    *     `projects/{project}/datasets/{dataset}/tables/{table}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Returns normally even on per-stream commit failure; check getStreamErrorsCount() == 0 and hasCommitTime().
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public final BatchCommitWriteStreamsResponse batchCommitWriteStreams(String parent) {
     BatchCommitWriteStreamsRequest request =
@@ -806,6 +821,9 @@ public class BigQueryWriteClient implements BackgroundResource {
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *
+   * Returns normally even on per-stream commit failure; check getStreamErrorsCount() == 0 and hasCommitTime().
+   * See "BigQuery Storage Write API PENDING streams, offsets, and commit validation" in {@link StreamWriter}.
    */
   public final BatchCommitWriteStreamsResponse batchCommitWriteStreams(
       BatchCommitWriteStreamsRequest request) {

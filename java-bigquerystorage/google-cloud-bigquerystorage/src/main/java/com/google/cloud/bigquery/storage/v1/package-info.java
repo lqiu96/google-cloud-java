@@ -65,6 +65,34 @@
  *   WriteStream response = bigQueryWriteClient.createWriteStream(parent, writeStream);
  * }
  * }</pre>
+ *
+ * <h2>BigQuery Storage Write API PENDING streams, offsets, and commit validation</h2>
+ *
+ * <pre>
+ * BigQuery Storage Write API `PENDING` streams buffer appended rows invisibly until the
+ * stream is finalized and committed. Closing a write stream client releases only local
+ * connection resources and does not finalize or commit a `PENDING` stream. Call
+ * `FinalizeWriteStream` before calling `BatchCommitWriteStreams`, and always inspect the
+ * commit response: `BatchCommitWriteStreams` returns a normal OK status even when per-stream
+ * commit errors occur, leaving `commit_time` unset and populating `stream_errors`.
+ *
+ * Supply explicit monotonic row offsets (`0, len(batch_0), ...`) when appending to user-created
+ * `PENDING` streams so retried batches cannot produce duplicate rows. When a transient
+ * disconnect occurs after the server already persisted a batch, retrying that batch at the same
+ * offset returns `ALREADY_EXISTS` with `StorageError.OFFSET_ALREADY_EXISTS`, indicating those
+ * rows are already stored and the caller can advance to subsequent batches. Permanent errors
+ * such as `PERMISSION_DENIED` are not retryable and fail immediately.
+ *
+ * - In `com.google.cloud.bigquery.storage.v1`, `StreamWriter.close()` only drains and closes
+ *   the local connection and never calls `BigQueryWriteClient.finalizeWriteStream` or
+ *   `batchCommitWriteStreams`. `BatchCommitWriteStreamsResponse` does not throw on per-stream
+ *   commit failures; check `getStreamErrorsCount() > 0` and `!hasCommitTime()`.
+ * - In-stream request retries on `StreamWriter` are disabled by default (configure
+ *   `StreamWriter.Builder.setRetrySettings` or retry transient `UNAVAILABLE` failures in caller
+ *   code; `PERMISSION_DENIED` is non-retryable). Use `StreamWriter.append(ProtoRows, long offset)`
+ *   with monotonic offsets; duplicate-offset retries complete the `ApiFuture` exceptionally with
+ *   `Exceptions.OffsetAlreadyExists` (carrying `ALREADY_EXISTS`).
+ * </pre>
  */
 @Generated("by gapic-generator-java")
 package com.google.cloud.bigquery.storage.v1;

@@ -27,28 +27,6 @@ import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableMap;
 import java.util.Map;
 
-/**
- * <h2>Asynchronous buffering, flushing on exit, and synchronous writes</h2>
- *
- * <pre>
- * Cloud Logging client libraries buffer asynchronous log writes in memory and dispatch them
- * in background batches. Unflushed entries are lost when a short-lived process exits unless
- * the logger, handler, or client is flushed or closed before shutdown.
- *
- * Asynchronous writes return before the `WriteLogEntries` RPC completes and report delivery
- * failures asynchronously rather than returning them to the caller. Use the synchronous write
- * path for entries that must reach the backend before the call returns and must surface
- * non-retryable RPC errors such as `PERMISSION_DENIED` immediately without retry.
- *
- * - In `com.google.cloud.logging.Logging`, `write` defaults to `Synchronicity.ASYNC` with
- *   background GAX batching, printing failures to `System.err` and dropping buffered entries
- *   on JVM exit unless `flush()` or `close()` completes before shutdown.
- * - Switching to `setWriteSynchronicity(Synchronicity.SYNC)` makes `write` wait until the
- *   `WriteLogEntries` RPC completes and throw `LoggingException` immediately on non-retryable
- *   failures such as `PERMISSION_DENIED` (note that GAX batching still applies unless
- *   disabled in `LoggingOptions.Builder.setBatchingSettings`).
- * </pre>
- */
 public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
   /**
@@ -317,12 +295,7 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
     }
   }
 
-  /**
-   * Sets synchronicity {@link Synchronicity} of logging writes, defaults to asynchronous.
-   *
-   * Switches write delivery between Synchronicity.ASYNC (default buffered) and Synchronicity.SYNC (blocks until RPC completion and throws LoggingException on error).
-   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
-   */
+  /** Sets synchronicity {@link Synchronicity} of logging writes, defaults to asynchronous. */
   void setWriteSynchronicity(Synchronicity synchronicity);
 
   /** Retrieves current set synchronicity {@link Synchronicity} of logging writes. */
@@ -338,9 +311,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>TODO: Enable this by default once functionality to trigger rpc is available in generated
    * code.
-   *
-   * Controls the minimum severity that triggers an automatic flush() after write() (defaults to Severity.NONE).
-   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
    */
   void setFlushSeverity(Severity flushSeverity);
 
@@ -1112,9 +1082,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * Logs are also flushed if enabled, at or above flush severity, see {@link #setFlushSeverity}.
    * Logging frameworks require support for an explicit flush. See usage in the java.util.logging
    * handler{@link LoggingHandler}.
-   *
-   * Waits for pending asynchronous writes to complete before process exit (note that prior async failures are logged to System.err and removed from pending writes).
-   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
    */
   void flush();
 
@@ -1137,9 +1104,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * logging.write(entries, WriteOption.logName(logName),
    *     WriteOption.resource(MonitoredResource.newBuilder("global").build()));
    * }</pre>
-   *
-   * Defaults to Synchronicity.ASYNC with background batching (dropping buffered entries on exit without flush()/close() and printing failures to System.err); under Synchronicity.SYNC it blocks until delivery completes and throws LoggingException immediately on failure.
-   * See "Asynchronous buffering, flushing on exit, and synchronous writes" in {@link Logging}.
    */
   void write(Iterable<LogEntry> logEntries, WriteOption... options);
 
