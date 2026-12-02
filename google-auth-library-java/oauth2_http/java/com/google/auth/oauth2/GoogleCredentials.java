@@ -57,21 +57,7 @@ import java.util.Objects;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Base type for credentials for authorizing calls to Google APIs using OAuth2.
- *
- * <h2>Credential scoping, token caching, and refresh lifecycle</h2>
- *
- * <pre>
- * OAuth 2.0 scoping behavior varies across Google Cloud credential types: service account keys require explicit OAuth 2.0 scopes (with self-signed JWT access disabled) when targeting regional or Private Service Connect endpoints that reject self-signed JWTs, whereas developer CLI login credentials (`authorized_user`) already carry fixed scopes and must not be forced through service-account-only scoping paths.
- *
- * Credentials fetch access tokens lazily and cache them until near expiry, so share one credential instance across requests rather than reading uninitialized tokens on startup or recreating credentials per call. When an endpoint returns HTTP 401 (`invalid_token`), force a token refresh and retry once. For externally supplied bearer tokens, attach a refresh callback when available and reject expired static tokens locally without sending an expired `Authorization` header.
- *
- * - `GoogleCredentials.createScopedRequired()` reports whether runtime scoping is needed: `ServiceAccountCredentials` requires scopes for OAuth 2.0 access tokens, whereas `UserCredentials` carries fixed scopes (`createScopedRequired() == false`) and returns `this` unchanged from `createScoped(...)`. On `ServiceAccountCredentials`, configuring scopes with `useJwtAccessWithScope` disabled (`false`, the default) causes `getRequestMetadata(URI)` to exchange OAuth 2.0 access tokens instead of self-signed JWTs.
- * - `OAuth2Credentials.getAccessToken()` returns `null` until `refreshIfExpired()` or `getRequestMetadata(URI)` runs; share one credential instance and use `HttpCredentialsAdapter` with `google-http-java-client` so tokens are fetched lazily, cached, and refreshed once on HTTP 401 `invalid_token` responses.
- * - `OAuth2Credentials.create(AccessToken)` holds a non-refreshable static token that throws `IllegalStateException` locally once expired; use `OAuth2CredentialsWithRefresh` with an `OAuth2RefreshHandler` when a refresh callback is available.
- * </pre>
- */
+/** Base type for credentials for authorizing calls to Google APIs using OAuth2. */
 @NullMarked
 public class GoogleCredentials extends OAuth2Credentials implements QuotaProjectIdProvider {
 
@@ -574,9 +560,6 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    *
    * @param scopes Collection of scopes to request.
    * @return GoogleCredentials with requested scopes.
-   *
-   * Check createScopedRequired() before scoping; UserCredentials has fixed scopes and returns this unchanged.
-   * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
    */
   public GoogleCredentials createScoped(Collection<String> scopes) {
     return this;
@@ -589,9 +572,6 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * @param scopes Collection of scopes to request.
    * @param defaultScopes Collection of default scopes to request.
    * @return GoogleCredentials with requested scopes.
-   *
-   * Check createScopedRequired() before scoping; UserCredentials has fixed scopes and returns this unchanged.
-   * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
    */
   public GoogleCredentials createScoped(
       Collection<String> scopes, Collection<String> defaultScopes) {
@@ -604,9 +584,6 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    *
    * @param scopes Collection of scopes to request.
    * @return GoogleCredentials with requested scopes.
-   *
-   * Check createScopedRequired() before scoping; UserCredentials has fixed scopes and returns this unchanged.
-   * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
    */
   public GoogleCredentials createScoped(String... scopes) {
     return createScoped(ImmutableList.copyOf(scopes));

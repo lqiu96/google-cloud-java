@@ -63,5 +63,28 @@
  * }</pre>
  *
  * @see <a href="https://cloud.google.com/logging/">Cloud Logging</a>
+ *
+ * <h2>Log entry query filters, ordering, and pagination</h2>
+ *
+ * <pre>
+ * Cloud Logging client libraries restrict log entry list queries to the past 24 hours by
+ * default whenever the filter string does not already contain the substring `timestamp`
+ * (case-insensitive). Include an explicit `timestamp` predicate in the filter when querying
+ * historical entries older than 24 hours or when passing a manual page token across requests.
+ *
+ * Log entry list queries return results in ascending timestamp order by default and paginate
+ * across `next_page_token` (including possible empty intermediate pages while a token is
+ * present). Request descending order (`timestamp desc`) explicitly when newest entries are
+ * needed first, and consume every page until pagination finishes. Non-retryable RPC status
+ * codes such as `PERMISSION_DENIED` fail immediately without retry.
+ *
+ * - In `com.google.cloud.logging.Logging`, `listLogEntries` appends a rolling 24-hour
+ *   `timestamp` filter whenever `EntryListOption.filter` omits `"timestamp"` (case-insensitive)
+ *   and returns ascending order unless `EntryListOption.sortOrder(SortingField.TIMESTAMP,
+ *   SortingOrder.DESCENDING)` is passed.
+ * - Iterate all pages with `Page.iterateAll()` or step page-by-page with `Page.getValues()`
+ *   and `Page.getNextPage()` while `Page.hasNextPage()` is `true` (never calling `iterateAll()`
+ *   inside a `getNextPage()` loop); `Page.getValues()` alone returns only the first page.
+ * </pre>
  */
 package com.google.cloud.logging;

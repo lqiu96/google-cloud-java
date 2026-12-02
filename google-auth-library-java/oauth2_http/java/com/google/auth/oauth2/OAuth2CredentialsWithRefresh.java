@@ -41,9 +41,6 @@ import org.jspecify.annotations.NullMarked;
  * A refreshable alternative to {@link OAuth2Credentials}.
  *
  * <p>To enable automatic token refreshes, you must provide an {@link OAuth2RefreshHandler}.
- *
- * Refreshes expired external AccessToken instances using the supplied OAuth2RefreshHandler and caches refreshed tokens across calls.
- * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
  */
 @NullMarked
 public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {

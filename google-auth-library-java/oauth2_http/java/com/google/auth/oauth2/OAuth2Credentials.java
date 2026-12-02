@@ -68,21 +68,7 @@ import java.util.concurrent.Executor;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Base type for Credentials using OAuth2.
- *
- * <h2>Credential scoping, token caching, and refresh lifecycle</h2>
- *
- * <pre>
- * OAuth 2.0 scoping behavior varies across Google Cloud credential types: service account keys require explicit OAuth 2.0 scopes (with self-signed JWT access disabled) when targeting regional or Private Service Connect endpoints that reject self-signed JWTs, whereas developer CLI login credentials (`authorized_user`) already carry fixed scopes and must not be forced through service-account-only scoping paths.
- *
- * Credentials fetch access tokens lazily and cache them until near expiry, so share one credential instance across requests rather than reading uninitialized tokens on startup or recreating credentials per call. When an endpoint returns HTTP 401 (`invalid_token`), force a token refresh and retry once. For externally supplied bearer tokens, attach a refresh callback when available and reject expired static tokens locally without sending an expired `Authorization` header.
- *
- * - `GoogleCredentials.createScopedRequired()` reports whether runtime scoping is needed: `ServiceAccountCredentials` requires scopes for OAuth 2.0 access tokens, whereas `UserCredentials` carries fixed scopes (`createScopedRequired() == false`) and returns `this` unchanged from `createScoped(...)`. On `ServiceAccountCredentials`, configuring scopes with `useJwtAccessWithScope` disabled (`false`, the default) causes `getRequestMetadata(URI)` to exchange OAuth 2.0 access tokens instead of self-signed JWTs.
- * - `OAuth2Credentials.getAccessToken()` returns `null` until `refreshIfExpired()` or `getRequestMetadata(URI)` runs; share one credential instance and use `HttpCredentialsAdapter` with `google-http-java-client` so tokens are fetched lazily, cached, and refreshed once on HTTP 401 `invalid_token` responses.
- * - `OAuth2Credentials.create(AccessToken)` holds a non-refreshable static token that throws `IllegalStateException` locally once expired; use `OAuth2CredentialsWithRefresh` with an `OAuth2RefreshHandler` when a refresh callback is available.
- * </pre>
- */
+/** Base type for Credentials using OAuth2. */
 @NullMarked
 public class OAuth2Credentials extends Credentials {
 
@@ -109,9 +95,6 @@ public class OAuth2Credentials extends Credentials {
    *
    * @param accessToken the access token
    * @return the credentials instance
-   *
-   * Creates non-refreshable static credentials that throw IllegalStateException locally once expired; use OAuth2CredentialsWithRefresh for refresh callbacks.
-   * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
    */
   public static OAuth2Credentials create(AccessToken accessToken) {
     return OAuth2Credentials.newBuilder().setAccessToken(accessToken).build();
@@ -165,9 +148,6 @@ public class OAuth2Credentials extends Credentials {
    * <p>If not set, you should call {@link #refresh()} to fetch and cache an access token.
    *
    * @return The cached access token.
-   *
-   * Returns null until refreshIfExpired() or getRequestMetadata(URI) runs; prefer refreshIfExpired() over refresh() to reuse valid cached tokens.
-   * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
    */
   public final @Nullable AccessToken getAccessToken() {
     OAuthValue localState = value;

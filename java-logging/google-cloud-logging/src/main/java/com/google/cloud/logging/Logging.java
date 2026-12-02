@@ -27,6 +27,30 @@ import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableMap;
 import java.util.Map;
 
+/**
+ * <h2>Log entry query filters, ordering, and pagination</h2>
+ *
+ * <pre>
+ * Cloud Logging client libraries restrict log entry list queries to the past 24 hours by
+ * default whenever the filter string does not already contain the substring `timestamp`
+ * (case-insensitive). Include an explicit `timestamp` predicate in the filter when querying
+ * historical entries older than 24 hours or when passing a manual page token across requests.
+ *
+ * Log entry list queries return results in ascending timestamp order by default and paginate
+ * across `next_page_token` (including possible empty intermediate pages while a token is
+ * present). Request descending order (`timestamp desc`) explicitly when newest entries are
+ * needed first, and consume every page until pagination finishes. Non-retryable RPC status
+ * codes such as `PERMISSION_DENIED` fail immediately without retry.
+ *
+ * - In `com.google.cloud.logging.Logging`, `listLogEntries` appends a rolling 24-hour
+ *   `timestamp` filter whenever `EntryListOption.filter` omits `"timestamp"` (case-insensitive)
+ *   and returns ascending order unless `EntryListOption.sortOrder(SortingField.TIMESTAMP,
+ *   SortingOrder.DESCENDING)` is passed.
+ * - Iterate all pages with `Page.iterateAll()` or step page-by-page with `Page.getValues()`
+ *   and `Page.getNextPage()` while `Page.hasNextPage()` is `true` (never calling `iterateAll()`
+ *   inside a `getNextPage()` loop); `Page.getValues()` alone returns only the first page.
+ * </pre>
+ */
 public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
   /**
@@ -196,6 +220,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
     /**
      * Returns an option to sort log entries. If not specified, log entries are sorted in ascending
      * (most-recent last) order with respect to the {@link LogEntry#getTimestamp()} value.
+     *
+     * Pass EntryListOption.sortOrder(SortingField.TIMESTAMP, SortingOrder.DESCENDING) to list newest log entries first instead of the default ascending order.
+     * See "Log entry query filters, ordering, and pagination" in {@link Logging}.
      */
     public static EntryListOption sortOrder(SortingField field, SortingOrder order) {
       return new EntryListOption(
@@ -207,6 +234,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
      *
      * @see <a href= "https://cloud.google.com/logging/docs/view/advanced_filters">Advanced Logs
      *     Filters</a>
+     *
+     * Pass an explicit timestamp predicate in the filter expression when querying entries older than 24 hours; otherwise listLogEntries appends a rolling 24-hour cutoff.
+     * See "Log entry query filters, ordering, and pagination" in {@link Logging}.
      */
     public static EntryListOption filter(String filter) {
       return new EntryListOption(EntryListOption.OptionType.FILTER, filter);
@@ -1129,6 +1159,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * }</pre>
    *
    * @throws LoggingException upon failure
+   *
+   * Injects a rolling 24-hour timestamp cutoff unless EntryListOption.filter contains "timestamp" (case-insensitive), defaults to ascending order unless EntryListOption.sortOrder(SortingField.TIMESTAMP, SortingOrder.DESCENDING) is passed, and returns a Page whose iterateAll() or getNextPage() loop traverses all pages.
+   * See "Log entry query filters, ordering, and pagination" in {@link Logging}.
    */
   Page<LogEntry> listLogEntries(EntryListOption... options);
 

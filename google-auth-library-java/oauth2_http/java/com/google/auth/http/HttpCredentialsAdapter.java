@@ -49,12 +49,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.NullMarked;
 
-/**
- * A wrapper for using Credentials with the Google API Client Libraries for Java with Http.
- *
- * Fetches and caches credential headers lazily and automatically calls refresh() then retries once on HTTP 401 invalid_token responses.
- * See "Credential scoping, token caching, and refresh lifecycle" in GoogleCredentials and OAuth2Credentials.
- */
+/** A wrapper for using Credentials with the Google API Client Libraries for Java with Http. */
 @NullMarked
 public class HttpCredentialsAdapter
     implements HttpRequestInitializer, HttpUnsuccessfulResponseHandler {
