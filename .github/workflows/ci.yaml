@@ -35,6 +35,8 @@ jobs:
     outputs:
       src: ${{ steps.filter.outputs.src }}
       ci: ${{ steps.filter.outputs.ci }}
+      pom: ${{ steps.filter.outputs.pom == 'true' || steps.filter.outputs.ci == 'true' }}
+      lint: ${{ steps.filter.outputs.java == 'true' || steps.filter.outputs.ci == 'true' }}
       # runnable is true if there are changes outside the .github/workflows directory OR if ci.yaml itself (or kokoro scripts) is modified.
       runnable: ${{ fromJSON(steps.filter.outputs.all_count) > fromJSON(steps.filter.outputs.workflows_count) || fromJSON(steps.filter.outputs.ci_count) > 0 }}
     steps:
@@ -57,6 +59,11 @@ jobs:
             - '!(google-auth-library-java|grpc-gcp-java|java-bigquery|java-bigquery-jdbc|java-bigquerystorage|java-bigtable|java-cloud-bom|java-datastore|java-firestore|java-logging|java-logging-logback|java-pubsub|java-showcase|java-spanner|java-storage)/**/*.java'
             - '!(google-auth-library-java|grpc-gcp-java|java-bigquery|java-bigquery-jdbc|java-bigquerystorage|java-bigtable|java-cloud-bom|java-datastore|java-firestore|java-logging|java-logging-logback|java-pubsub|java-showcase|java-spanner|java-storage)/**/pom.xml'
             - 'pom.xml'
+          pom:
+            - 'pom.xml'
+            - '**/pom.xml'
+          java:
+            - '!(java-bigquery-jdbc|java-firestore|java-pubsub|java-shared-config|java-spanner-jdbc|java-storage-nio)/**/*.java'
           ci:
             - '.github/workflows/ci.yaml'
             - '.kokoro/**'
@@ -236,6 +243,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' && needs.changes.outputs.packages != '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -260,6 +268,7 @@ jobs:
     timeout-minutes: 90
     name: "split-units"
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' && needs.changes.outputs.packages != '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -310,6 +319,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' && needs.changes.outputs.packages != '' }}
     strategy:
       matrix:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}
@@ -331,6 +341,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' && needs.changes.outputs.packages != '' }}
     strategy:
       matrix:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}
@@ -360,7 +371,7 @@ jobs:
         run: echo "Success!"
   windows:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: ${{ needs.generated-libraries-filter.outputs.src == 'true' || needs.generated-libraries-filter.outputs.ci == 'true' }}
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -381,7 +392,7 @@ jobs:
         JOB_NAME: windows-units
   lint:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: ${{ needs.generated-libraries-filter.outputs.lint == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -403,7 +414,7 @@ jobs:
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
   enforcer:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: ${{ needs.generated-libraries-filter.outputs.pom == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -443,7 +454,7 @@ jobs:
     - run: mvn -B -ntp enforcer:enforce@enforce-banned-duplicate-classes -T 1C
   gapic-libraries-bom:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: ${{ needs.generated-libraries-filter.outputs.pom == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
