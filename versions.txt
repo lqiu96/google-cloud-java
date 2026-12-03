@@ -1,7 +1,7 @@
 # Format:
 # module:released-version:current-version
 
-google-cloud-java:1.97.0:1.97.0
+google-cloud-java:1.97.1:1.97.1
 google-cloud-pom-parent:1.97.0:1.97.0
 google-cloud-accessapproval:2.104.0:2.104.0
 grpc-google-cloud-accessapproval-v1:2.104.0:2.104.0
@@ -392,13 +392,13 @@ proto-google-cloud-redis-v1beta1:2.106.0:2.106.0
 google-cloud-resourcemanager:1.105.0:1.105.0
 grpc-google-cloud-resourcemanager-v3:1.105.0:1.105.0
 proto-google-cloud-resourcemanager-v3:1.105.0:1.105.0
-google-cloud-retail:2.105.0:2.105.0
-grpc-google-cloud-retail-v2:2.105.0:2.105.0
-proto-google-cloud-retail-v2:2.105.0:2.105.0
-proto-google-cloud-retail-v2alpha:2.105.0:2.105.0
-proto-google-cloud-retail-v2beta:2.105.0:2.105.0
-grpc-google-cloud-retail-v2alpha:2.105.0:2.105.0
-grpc-google-cloud-retail-v2beta:2.105.0:2.105.0
+google-cloud-retail:2.105.1:2.105.1
+grpc-google-cloud-retail-v2:2.105.1:2.105.1
+proto-google-cloud-retail-v2:2.105.1:2.105.1
+proto-google-cloud-retail-v2alpha:2.105.1:2.105.1
+proto-google-cloud-retail-v2beta:2.105.1:2.105.1
+grpc-google-cloud-retail-v2alpha:2.105.1:2.105.1
+grpc-google-cloud-retail-v2beta:2.105.1:2.105.1
 google-cloud-run:0.103.0:0.103.0
 proto-google-cloud-run-v2:0.103.0:0.103.0
 grpc-google-cloud-run-v2:0.103.0:0.103.0
