@@ -35,6 +35,7 @@ jobs:
       pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
+      bom: ${{ steps.filter.outputs.bom }}
     steps:
     - uses: dorny/paths-filter@d1c1ffe0248fe513906c8e24db8ea791d46f8590 # v3.0.3
       id: filter
@@ -46,6 +47,15 @@ jobs:
             - 'sdk-platform-java/**'
             - 'google-auth-library-java/**'
             - 'java-shared-config/**'
+          bom:
+            - 'java-cloud-bom/**'
+            - '.github/workflows/java-cloud-bom-ci.yaml'
+            - 'sdk-platform-java/pom.xml'
+            - 'sdk-platform-java/**/pom.xml'
+            - 'google-auth-library-java/pom.xml'
+            - 'google-auth-library-java/**/pom.xml'
+            - 'java-shared-config/pom.xml'
+            - 'java-shared-config/**/pom.xml'
   dependencies:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
@@ -76,7 +86,7 @@ jobs:
 
   bom-content-test:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' }}
+    if: ${{ (needs.filter.outputs.bom == 'true' || (needs.filter.outputs.library == 'true' && github.head_ref == 'release-please--branches--main')) && github.repository_owner == 'googleapis' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
