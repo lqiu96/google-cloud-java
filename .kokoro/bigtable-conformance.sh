@@ -23,6 +23,9 @@ cd ${scriptDir}/..
 # include common functions
 source ${scriptDir}/common.sh
 
+# Use GCP Maven Mirror (with Maven Central fallback)
+setup_maven_mirror
+
 # Print out Maven & Java version
 mvn -version
 echo ${JOB_TYPE}
@@ -33,7 +36,8 @@ install_modules "java-monitoring/google-cloud-monitoring-bom,java-monitoring/goo
 pushd java-bigtable
 # attempt to install 3 times with exponential backoff (starting with 10 seconds)
 retry_with_backoff 3 10 \
-  mvn install -U -B -V -ntp \
+  mvn install -B -V -ntp \
+    -P=-clirr-compatibility-check \
     -DskipTests=true \
     -Dclirr.skip=true \
     -Denforcer.skip=true \
@@ -49,7 +53,7 @@ set +e
 # Build the proxy
 pushd .
 cd java-bigtable/test-proxy
-mvn clean install -U -DskipTests -Dcheckstyle.skip=true
+mvn clean install -B -ntp -P=-clirr-compatibility-check -DskipTests -Dcheckstyle.skip=true
 popd
 
 declare -a configs=("default" "enable_all")
@@ -89,7 +93,9 @@ do
   fi
 done
 
-# fix output location of logs
-bash .kokoro/coerce_logs.sh
+# fix output location of logs (Kokoro/Sponge only)
+if [[ -n "${KOKORO_JOB_NAME:-}" ]]; then
+  bash .kokoro/coerce_logs.sh
+fi
 
 exit ${RETURN_CODE}

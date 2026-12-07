@@ -51,8 +51,10 @@ function finalize_build() {
     exit_code=$?
   fi
 
-  # fix output location of logs
-  bash .kokoro/coerce_logs.sh || echo "Warning: coerce_logs.sh failed with exit code $?" >&2
+  # fix output location of logs (Kokoro/Sponge only)
+  if [[ -n "${KOKORO_JOB_NAME:-}" ]]; then
+    bash .kokoro/coerce_logs.sh || echo "Warning: coerce_logs.sh failed with exit code $?" >&2
+  fi
 
   if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
     chmod +x "${KOKORO_GFILE_DIR}/linux_amd64/flakybot" &&
@@ -141,6 +143,7 @@ case ${JOB_TYPE} in
         mvn install \
           -B -ntp \
           -Pquick-build \
+          -P=-clirr-compatibility-check \
           -Dorg.slf4j.simpleLogger.showDateTime=true \
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
           -Dmaven.wagon.http.retryHandler.count=5 \
@@ -242,7 +245,7 @@ case ${JOB_TYPE} in
           -Dmaven.wagon.http.retryHandler.count=5 \
           ${SUREFIRE_JVM_OPT}
       else
-        mvn verify -Penable-integration-tests -Pquick-build \
+        mvn verify -Penable-integration-tests -Pquick-build -P=-clirr-compatibility-check \
           --also-make \
           ${INTEGRATION_TEST_ARGS} \
           -B -ntp -fae \
@@ -318,96 +321,78 @@ case ${JOB_TYPE} in
     fi
     ;;
   lint)
-    if [[ -n "${BUILD_SUBDIR}" ]]
-    then
-      echo "Compiling and building all modules for ${BUILD_SUBDIR}"
-      install_modules "${BUILD_SUBDIR}"
-      echo "Running in subdir: ${BUILD_SUBDIR}"
-      pushd "${BUILD_SUBDIR}"
-    fi
-
     MODULE_FILTER=""
 
     if [ -n "${BUILD_SUBDIR}" ] && ( [ -z "${BASE_SHA}" ] || [ -z "${HEAD_SHA}" ] ); then
         echo "BASE_SHA or HEAD_SHA is empty, but BUILD_SUBDIR is set. Running full lint check on ${BUILD_SUBDIR}."
-        MODULE_FILTER=""
+        parse_submodules "${BUILD_SUBDIR}"
+        MODULE_FILTER="-pl ${submodules}"
     elif [ -n "${BASE_SHA}" ] && [ -n "${HEAD_SHA}" ]; then
-        # Optimize the build by identifying ONLY the Maven modules that contain changed Java source files.
-        # Format those specific modules instead of the entire codebase, reducing format check time.
-        # The --relative flag is when building in the submodule as only files modified in the module
-        # should be accounted for.
-        changed_file_list=$(git diff --name-only "${BASE_SHA}...${HEAD_SHA}" --relative)
-        echo "${changed_file_list}"
-
-        has_code_change="false"
-
-        while IFS= read -r changed_file; do
-            # Checks if the line is not empty AND if it matches a .java file
-            if [ -n "${changed_file}" ] && [[ "${changed_file}" == *.java ]]; then
-                echo "Matched: ${changed_file}"
-                has_code_change="true"
-                break
-            fi
-        done <<< "${changed_file_list}"
-
-        if [ "${has_code_change}" == "false" ]; then
-            echo "No java modules affected. Skipping linter check."
-            exit 0
+        # On a GitHub Actions PR merge commit, HEAD^1 is the base branch tip and HEAD^2
+        # is HEAD_SHA. Two-dot HEAD^1..HEAD works on both full and shallow (depth 2) clones.
+        head_commit=$(git rev-parse --verify --quiet "${HEAD_SHA}^{commit}" 2>/dev/null || true)
+        head_parent2=$(git rev-parse --verify --quiet HEAD^2 2>/dev/null || true)
+        if [[ -n "${GITHUB_ACTIONS:-}" && -n "${GITHUB_BASE_REF:-}" && -n "${head_commit}" && "${head_parent2}" == "${head_commit}" ]]; then
+            diff_range="HEAD^1..HEAD"
+        elif git merge-base "${BASE_SHA}" "${HEAD_SHA}" >/dev/null 2>&1; then
+            diff_range="${BASE_SHA}...${HEAD_SHA}"
+        elif git rev-parse --verify --quiet "${BASE_SHA}^{commit}" >/dev/null 2>&1; then
+            diff_range="${BASE_SHA}..HEAD"
+        elif git rev-parse --verify --quiet HEAD^1 >/dev/null 2>&1; then
+            diff_range="HEAD^1..HEAD"
+        else
+            echo "Cannot compute git diff between BASE_SHA=${BASE_SHA} and HEAD_SHA=${HEAD_SHA}." >&2
+            exit 1
         fi
 
-        # Compute list of changed Maven modules from changed Java files.
-        # We walk each changed .java file up to its nearest pom.xml to find the correct module.
-        # e.g., if "java-asset/google-cloud-asset/src/main/java/Foo.java" is changed,
-        # it traverses upward until finding "java-asset/google-cloud-asset/pom.xml" and adds that module.
+        if [[ -n "${BUILD_SUBDIR}" ]]; then
+            changed_file_list=$(git diff --name-only "${diff_range}" -- "${BUILD_SUBDIR}")
+        else
+            changed_file_list=$(git diff --name-only "${diff_range}")
+        fi
+        echo "${changed_file_list}"
+
         changed_modules=()
         while IFS= read -r changed_file; do
-            if [ -n "${changed_file}" ] && [[ "${changed_file}" == *.java ]]; then
-                dir=$(dirname "${changed_file}")
-                while [ "${dir}" != "." ] && [ ! -f "${dir}/pom.xml" ]; do
-                    dir=$(dirname "${dir}")
-                done
-                if [ -f "${dir}/pom.xml" ] && [ "${dir}" != "." ]; then
-                    # Filter out directories not participating in the default formatting reactor:
-                    # - samples are handwritten by developers
-                    # - benchmarks are handwritten by developers
-                    # - proto-*/grpc-* are generated code and should use the compiler format
-                    # - monolithic java-grafeas, proto-data-manager-*, proto-admin-*, and proto-ad-manager-* contain protoc-generated code
-                    # - *-bom/parents are POM-only and contain no Java source
-                    if [[ "${dir}" != *"samples"* ]] && \
-                       [[ "${dir}" != *"java-showcase"* ]] && \
-                       [[ "$(basename "${dir}")" != *"benchmark"* ]] && \
-                       [[ "$(basename "${dir}")" != "proto-google-"* ]] && \
-                       [[ "$(basename "${dir}")" != "proto-data-manager-"* ]] && \
-                       [[ "$(basename "${dir}")" != "proto-admin-"* ]] && \
-                       [[ "$(basename "${dir}")" != "proto-ad-manager-"* ]] && \
-                       [[ "$(basename "${dir}")" != "grpc-google-"* ]] && \
-                       [[ "$(basename "${dir}")" != "java-grafeas" ]] && \
-                       [[ "$(basename "${dir}")" != *"-bom" ]] && \
-                       [[ "$(basename "${dir}")" != "google-cloud-pom-parent" ]] && \
-                       [[ "$(basename "${dir}")" != "dependency-analyzer" ]] && \
-                       [[ "$(basename "${dir}")" != "dependency-convergence-check" ]] && \
-                       [[ "$(basename "${dir}")" != "unmanaged-dependency-check" ]] && \
-                       [[ "$(basename "${dir}")" != *"test-proxy"* ]] && \
-                       [[ "$(basename "${dir}")" != "google-cloud-jar-parent" ]]; then
+            [[ -z "${changed_file}" || "${changed_file}" != *.java ]] && continue
 
-                        changed_modules+=("${dir}")
-                    fi
-                fi
-            fi
+            case "${changed_file}" in
+                *samples* | *java-showcase* | *test-proxy*)
+                    continue
+                    ;;
+            esac
+
+            dir=$(dirname "${changed_file}")
+            while [ "${dir}" != "." ] && [ ! -f "${dir}/pom.xml" ]; do
+                dir=$(dirname "${dir}")
+            done
+
+            [ -f "${dir}/pom.xml" ] && [ "${dir}" != "." ] || continue
+
+            # Skip modules not participating in the default formatting reactor:
+            case "${dir##*/}" in
+                *benchmark* | proto-google-* | proto-data-manager-* | proto-admin-* | \
+                proto-ad-manager-* | grpc-google-* | java-grafeas | *-bom | \
+                google-cloud-pom-parent | google-cloud-jar-parent | \
+                dependency-analyzer | dependency-convergence-check | unmanaged-dependency-check)
+                    continue
+                    ;;
+                *)
+                    changed_modules+=("${dir}")
+                    ;;
+            esac
         done <<< "${changed_file_list}"
 
         echo "Changed Modules: ${changed_modules[*]}"
 
-        # Deduplicate the modules using sort -u to pass a concise list of unique modules
-        # via the Maven `-pl` argument.
-        if [ ${#changed_modules[@]} -gt 0 ]; then
-            unique_modules=$(printf '%s\n' "${changed_modules[@]}" | sort -u | paste -sd ',' -)
-            MODULE_FILTER="-pl ${unique_modules}"
-            echo "Formatting only changed modules: ${unique_modules}"
-        else
+        if [ ${#changed_modules[@]} -eq 0 ]; then
             echo "No formatting-eligible Java modules affected. Skipping linter check."
             exit 0
         fi
+
+        unique_modules=$(printf '%s\n' "${changed_modules[@]}" | sort -u | paste -sd ',' -)
+        MODULE_FILTER="-pl ${unique_modules}"
+        echo "Formatting only changed modules: ${unique_modules}"
     else
         echo "BASE_SHA or HEAD_SHA is empty. Cannot continue linting."
         exit 1
@@ -420,18 +405,8 @@ case ${JOB_TYPE} in
       -T 1C \
       ${MODULE_FILTER} \
       -Dlint \
-      com.spotify.fmt:fmt-maven-plugin:check
-    mvn -B -ntp \
-      -T 1C \
-      ${MODULE_FILTER} \
-      -Dlint \
+      com.spotify.fmt:fmt-maven-plugin:check \
       checkstyle:check@checkstyle
-
-    if [[ -n "${BUILD_SUBDIR}" ]]
-    then
-      echo "restoring directory"
-      popd
-    fi
     ;;
   clirr)
     if [[ -n "${BUILD_SUBDIR}" ]]
@@ -455,7 +430,13 @@ case ${JOB_TYPE} in
       popd
     fi
     ;;
-  *) ;;
+  samples)
+    echo "JOB_TYPE=samples is a no-op; skipping."
+    ;;
+  *)
+    echo "Unknown JOB_TYPE: ${JOB_TYPE}" >&2
+    exit 1
+    ;;
 
 esac
 

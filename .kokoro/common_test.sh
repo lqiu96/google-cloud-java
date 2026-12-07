@@ -659,12 +659,21 @@ function test_build_upstream_deps_list {
     exit 1
   fi
 
+  # 5. google-auth-library-java: only depends on api-common-java in this monorepo.
+  local auth_deps
+  auth_deps=$(build_upstream_deps_list "google-auth-library-java")
+  if [[ "${auth_deps}" != "sdk-platform-java/api-common-java" ]]; then
+    echo "build_upstream_deps_list for google-auth-library-java should be sdk-platform-java/api-common-java: got ${auth_deps}"
+    exit 1
+  fi
+
   popd >/dev/null
 }
 
-# Test that install_modules preserves its exact existing behavior (including
-# target submodules and grpc-gcp-java) and install_upstream_deps passes
-# -P=-clirr-compatibility-check without target submodules or grpc-gcp-java.
+# Test that install_modules disables clirr-compatibility-check, omits unconditional
+# grpc-gcp-java (including it only for Spanner modules via get_upstream_modules),
+# trims upstream deps for google-auth-library-java, and that install_upstream_deps
+# omits -U while disabling clirr-compatibility-check.
 function test_install_modules_and_upstream_deps {
   pushd "${scriptDir}/.." >/dev/null
 
@@ -677,19 +686,67 @@ function test_install_modules_and_upstream_deps {
     install_modules "java-bigtable" >/dev/null
   )
   if ! grep -q '^MVN_ARG:.*java-bigtable/google-cloud-bigtable' <<< "${captured_args}"; then
-    echo "install_modules should still include java-bigtable submodules"
+    echo "install_modules should include java-bigtable submodules"
     exit 1
   fi
-  if ! grep -q '^MVN_ARG:.*grpc-gcp-java' <<< "${captured_args}"; then
-    echo "install_modules should still include grpc-gcp-java for backward compatibility"
+  if grep -q '^MVN_ARG:.*grpc-gcp-java' <<< "${captured_args}"; then
+    echo "install_modules for java-bigtable should not include grpc-gcp-java"
     exit 1
   fi
   if ! grep -q '^MVN_ARG:--also-make$' <<< "${captured_args}"; then
     echo "install_modules should pass --also-make"
     exit 1
   fi
-  if grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${captured_args}"; then
-    echo "install_modules should preserve existing flags without -P=-clirr-compatibility-check"
+  if ! grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${captured_args}"; then
+    echo "install_modules should pass -P=-clirr-compatibility-check"
+    exit 1
+  fi
+
+  local spanner_args
+  spanner_args=$(
+    function mvn() {
+      printf 'MVN_ARG:%s\n' "$@" >&3
+    }
+    exec 3>&1
+    install_modules "java-spanner" >/dev/null
+  )
+  if ! grep -q '^MVN_ARG:.*grpc-gcp-java' <<< "${spanner_args}"; then
+    echo "install_modules for java-spanner should include grpc-gcp-java"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${spanner_args}"; then
+    echo "install_modules for java-spanner should pass -P=-clirr-compatibility-check"
+    exit 1
+  fi
+
+  local auth_args
+  auth_args=$(
+    function mvn() {
+      printf 'MVN_ARG:%s\n' "$@" >&3
+    }
+    exec 3>&1
+    install_modules "google-auth-library-java" >/dev/null
+  )
+  if ! grep -q '^MVN_ARG:.*google-auth-library-java/oauth2_http' <<< "${auth_args}" || \
+     ! grep -q '^MVN_ARG:.*sdk-platform-java/api-common-java' <<< "${auth_args}"; then
+    echo "install_modules for google-auth-library-java missing auth submodules or api-common-java"
+    exit 1
+  fi
+  if grep -qE '^MVN_ARG:.*(java-monitoring|java-kms|java-iam|gax-java|grpc-gcp-java)' <<< "${auth_args}"; then
+    echo "install_modules for google-auth-library-java should not include unrelated core deps"
+    exit 1
+  fi
+
+  local full_args
+  full_args=$(
+    function mvn() {
+      printf 'MVN_ARG:%s\n' "$@" >&3
+    }
+    exec 3>&1
+    install_modules "" >/dev/null
+  )
+  if ! grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${full_args}"; then
+    echo "install_modules (full reactor) should pass -P=-clirr-compatibility-check"
     exit 1
   fi
 
@@ -709,6 +766,10 @@ function test_install_modules_and_upstream_deps {
     echo "install_upstream_deps for java-bigtable should not include grpc-gcp-java"
     exit 1
   fi
+  if grep -q '^MVN_ARG:-U$' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should not pass -U"
+    exit 1
+  fi
   if ! grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${upstream_args}"; then
     echo "install_upstream_deps should pass -P=-clirr-compatibility-check"
     exit 1
@@ -723,6 +784,49 @@ function test_install_modules_and_upstream_deps {
   fi
 
   popd >/dev/null
+}
+
+# Test generate_graalvm_modules_list assigns matched MAVEN_MODULES entries
+# rather than leaking an unrelated loop variable.
+function test_generate_graalvm_modules_list {
+  pushd "${scriptDir}/.." >/dev/null
+  TEST_MODIFIED_FILES="java-asset/google-cloud-asset/src/main/java/Foo.java
+java-translate/google-cloud-translate/src/main/java/Bar.java"
+  TEST_ALL_MODULES="false" MAVEN_MODULES="java-asset,java-kms,java-translate" \
+    generate_graalvm_modules_list >/dev/null
+  if [[ "${module_list}" != "java-asset,java-translate" ]]; then
+    echo "generate_graalvm_modules_list failed: expected java-asset,java-translate, got '${module_list}'"
+    exit 1
+  fi
+  popd >/dev/null
+  unset TEST_MODIFIED_FILES
+}
+
+# Test update_all_poms_dependency iterates over every matching pom.xml in POMS.
+function test_update_all_poms_dependency {
+  local tmp_dir
+  tmp_dir=$(mktemp -d)
+  mkdir -p "${tmp_dir}/mod-a" "${tmp_dir}/mod-b"
+  cp "${scriptDir}/../java-showcase/gapic-showcase/pom.xml" "${tmp_dir}/mod-a/pom.xml"
+  cp "${scriptDir}/../java-showcase/gapic-showcase/pom.xml" "${tmp_dir}/mod-b/pom.xml"
+
+  (
+    cd "${tmp_dir}"
+    git init -q
+    git config user.email "test@example.com"
+    git config user.name "Test"
+    git add .
+    git commit -q -m "init"
+    update_all_poms_dependency "${tmp_dir}" truth "88.77.66" >/dev/null
+  )
+
+  if ! grep -q '88\.77\.66' "${tmp_dir}/mod-a/pom.xml" || \
+     ! grep -q '88\.77\.66' "${tmp_dir}/mod-b/pom.xml"; then
+    echo "update_all_poms_dependency failed to update all matching POMs"
+    rm -rf "${tmp_dir}"
+    exit 1
+  fi
+  rm -rf "${tmp_dir}"
 }
 
 # Test that .kokoro/build.sh runs coerce_logs.sh, flakybot, codecov.sh (on
@@ -920,6 +1024,176 @@ EOF
   ) || exit 1
 }
 
+# Test build.sh guards (KOKORO_JOB_NAME gating coerce_logs.sh, unknown JOB_TYPE
+# failing loudly while JOB_TYPE=samples remains a no-op) and lint diff/reactor
+# behavior on both full and shallow (depth 2) PR merge clones.
+function test_build_sh_lint_and_guards {
+  (
+    local tmp_root exit_code
+    tmp_root=$(mktemp -d)
+    trap 'rm -rf "${tmp_root}"' EXIT
+
+    local origin_repo="${tmp_root}/origin"
+    local full_repo="${tmp_root}/full"
+    local shallow_repo="${tmp_root}/shallow"
+    local mock_bin="${tmp_root}/mock-bin"
+    local fake_home="${tmp_root}/fake-home"
+    mkdir -p "${origin_repo}" "${mock_bin}" "${fake_home}"
+
+    cat > "${mock_bin}/mvn" <<'EOF'
+#!/bin/bash
+printf '%s\n' "$*" >> "${MOCK_MVN_LOG}"
+exit 0
+EOF
+    chmod +x "${mock_bin}/mvn"
+
+    # Build a tiny upstream git repo with base commits, a PR branch with 2 commits,
+    # a newer base commit, and a synthetic PR merge commit (refs/pull/1/merge).
+    git -C "${origin_repo}" init -q -b main
+    git -C "${origin_repo}" config user.email "test@example.com"
+    git -C "${origin_repo}" config user.name "Test"
+
+    mkdir -p \
+      "${origin_repo}/.kokoro" \
+      "${origin_repo}/single-mod/src/main/java" \
+      "${origin_repo}/multi-mod/sub-a/src/main/java" \
+      "${origin_repo}/multi-mod/proto-google-foo/src/main/java"
+    cp "${scriptDir}/build.sh" "${scriptDir}/common.sh" "${origin_repo}/.kokoro/"
+    printf '#!/bin/bash\ntouch "%s/coerce.ran"\n' "${tmp_root}" > "${origin_repo}/.kokoro/coerce_logs.sh"
+    chmod +x "${origin_repo}/.kokoro/coerce_logs.sh"
+    echo "<settings/>" > "${origin_repo}/settings.xml"
+    printf '<project><modules><module>single-mod</module><module>multi-mod</module></modules></project>\n' > "${origin_repo}/pom.xml"
+    printf '<project><artifactId>single-mod</artifactId></project>\n' > "${origin_repo}/single-mod/pom.xml"
+    printf '<project><modules><module>sub-a</module></modules></project>\n' > "${origin_repo}/multi-mod/pom.xml"
+    printf '<project><artifactId>sub-a</artifactId></project>\n' > "${origin_repo}/multi-mod/sub-a/pom.xml"
+    printf '<project><artifactId>proto-google-foo</artifactId></project>\n' > "${origin_repo}/multi-mod/proto-google-foo/pom.xml"
+    echo "class Base {}" > "${origin_repo}/single-mod/src/main/java/Base.java"
+    git -C "${origin_repo}" add .
+    git -C "${origin_repo}" commit -q -m "initial"
+
+    # Create PR branch with 2 commits touching single-mod and an excluded proto module
+    git -C "${origin_repo}" checkout -q -b pr-branch
+    echo "class Change1 {}" > "${origin_repo}/single-mod/src/main/java/Change1.java"
+    git -C "${origin_repo}" add .
+    git -C "${origin_repo}" commit -q -m "pr commit 1"
+    echo "class Proto {}" > "${origin_repo}/multi-mod/proto-google-foo/src/main/java/Proto.java"
+    git -C "${origin_repo}" add .
+    git -C "${origin_repo}" commit -q -m "pr commit 2"
+    local head_sha
+    head_sha=$(git -C "${origin_repo}" rev-parse HEAD)
+
+    # Advance main with an unrelated Java change so BASE_SHA..HEAD vs HEAD^1..HEAD is tested
+    git -C "${origin_repo}" checkout -q main
+    echo "class MainChange {}" > "${origin_repo}/multi-mod/sub-a/src/main/java/MainChange.java"
+    git -C "${origin_repo}" add .
+    git -C "${origin_repo}" commit -q -m "advance main"
+    local base_sha
+    base_sha=$(git -C "${origin_repo}" rev-parse HEAD)
+
+    # Create synthetic GitHub PR merge commit at refs/pull/1/merge
+    git -C "${origin_repo}" checkout -q --detach "${base_sha}"
+    git -C "${origin_repo}" merge -q --no-ff "${head_sha}" -m "Merge PR"
+    git -C "${origin_repo}" update-ref refs/pull/1/merge HEAD
+    git -C "${origin_repo}" checkout -q main
+
+    # 1. Full clone checked out at PR merge commit
+    git clone -q "file://${origin_repo}" "${full_repo}"
+    git -C "${full_repo}" fetch -q origin refs/pull/1/merge:refs/remotes/origin/pull/1/merge
+    git -C "${full_repo}" checkout -q FETCH_HEAD
+
+    # 2. Shallow --depth 2 clone of refs/pull/1/merge (no common merge-base locally)
+    git init -q "${shallow_repo}"
+    git -C "${shallow_repo}" remote add origin "file://${origin_repo}"
+    git -C "${shallow_repo}" fetch -q --depth=2 origin refs/pull/1/merge
+    git -C "${shallow_repo}" checkout -q FETCH_HEAD
+
+    # 2a. Verify KOKORO_JOB_NAME unset skips coerce_logs.sh and JOB_TYPE=samples exits 0
+    rm -f "${tmp_root}/coerce.ran"
+    exit_code=0
+    (
+      unset KOKORO_JOB_NAME GOOGLE_APPLICATION_CREDENTIALS BUILD_SUBDIR
+      export HOME="${fake_home}" PATH="${mock_bin}:${PATH}" JOB_TYPE="samples"
+      bash "${full_repo}/.kokoro/build.sh"
+    ) >/dev/null 2>&1 || exit_code=$?
+    if [[ "${exit_code}" -ne 0 ]] || [[ -f "${tmp_root}/coerce.ran" ]]; then
+      echo "JOB_TYPE=samples without KOKORO_JOB_NAME failed expectations (exit=${exit_code})"
+      exit 1
+    fi
+
+    # 2b. Verify unknown JOB_TYPE exits non-zero
+    exit_code=0
+    (
+      unset KOKORO_JOB_NAME GOOGLE_APPLICATION_CREDENTIALS BUILD_SUBDIR
+      export HOME="${fake_home}" PATH="${mock_bin}:${PATH}" JOB_TYPE="bogus-job-type"
+      bash "${full_repo}/.kokoro/build.sh"
+    ) >/dev/null 2>&1 || exit_code=$?
+    if [[ "${exit_code}" -eq 0 ]]; then
+      echo "Unknown JOB_TYPE should exit non-zero"
+      exit 1
+    fi
+
+    # 2c. Verify lint on BOTH full and shallow depth-2 GHA PR merge commits:
+    #     - no install_modules call
+    #     - single combined mvn invocation with -pl single-mod (not multi-mod/sub-a or proto)
+    local repo_dir
+    for repo_dir in "${full_repo}" "${shallow_repo}"; do
+      local mvn_log="${tmp_root}/mvn-$(basename "${repo_dir}").log"
+      rm -f "${mvn_log}"
+      (
+        unset KOKORO_JOB_NAME GOOGLE_APPLICATION_CREDENTIALS BUILD_SUBDIR
+        export HOME="${fake_home}" PATH="${mock_bin}:${PATH}"
+        export MOCK_MVN_LOG="${mvn_log}"
+        export GITHUB_ACTIONS="true" GITHUB_BASE_REF="main"
+        export BASE_SHA="${base_sha}" HEAD_SHA="${head_sha}" JOB_TYPE="lint"
+        bash "${repo_dir}/.kokoro/build.sh"
+      ) >/dev/null 2>&1
+      if [[ "$(wc -l < "${mvn_log}")" -ne 1 ]] || \
+         ! grep -q -- '-pl single-mod ' "${mvn_log}" || \
+         ! grep -q 'com.spotify.fmt:fmt-maven-plugin:check checkstyle:check@checkstyle' "${mvn_log}" || \
+         grep -q 'multi-mod' "${mvn_log}"; then
+        echo "lint failed on $(basename "${repo_dir}"): $(cat "${mvn_log}")"
+        exit 1
+      fi
+    done
+
+    # 2d. Verify lint with BUILD_SUBDIR=multi-mod exits 0 without running mvn when only
+    #     excluded proto-google-* changed in multi-mod.
+    local excluded_log="${tmp_root}/mvn-excluded.log"
+    rm -f "${excluded_log}"
+    (
+      unset KOKORO_JOB_NAME GOOGLE_APPLICATION_CREDENTIALS
+      export HOME="${fake_home}" PATH="${mock_bin}:${PATH}"
+      export MOCK_MVN_LOG="${excluded_log}"
+      export GITHUB_ACTIONS="true" GITHUB_BASE_REF="main"
+      export BASE_SHA="${base_sha}" HEAD_SHA="${head_sha}"
+      export BUILD_SUBDIR="multi-mod" JOB_TYPE="lint"
+      bash "${shallow_repo}/.kokoro/build.sh"
+    ) >/dev/null 2>&1
+    if [[ -f "${excluded_log}" ]]; then
+      echo "lint should skip mvn when only excluded modules changed: $(cat "${excluded_log}")"
+      exit 1
+    fi
+
+    # 2e. Verify lint with single-module BUILD_SUBDIR=single-mod still lints single-mod.
+    local subdir_log="${tmp_root}/mvn-subdir.log"
+    rm -f "${subdir_log}"
+    (
+      unset KOKORO_JOB_NAME GOOGLE_APPLICATION_CREDENTIALS
+      export HOME="${fake_home}" PATH="${mock_bin}:${PATH}"
+      export MOCK_MVN_LOG="${subdir_log}"
+      export GITHUB_ACTIONS="true" GITHUB_BASE_REF="main"
+      export BASE_SHA="${base_sha}" HEAD_SHA="${head_sha}"
+      export BUILD_SUBDIR="single-mod" JOB_TYPE="lint"
+      bash "${shallow_repo}/.kokoro/build.sh"
+    ) >/dev/null 2>&1
+    if [[ "$(wc -l < "${subdir_log}")" -ne 1 ]] || \
+       ! grep -q -- '-pl single-mod ' "${subdir_log}"; then
+      echo "lint failed for single-module BUILD_SUBDIR: $(cat "${subdir_log}")"
+      exit 1
+    fi
+  ) || exit 1
+}
+
 test_find_all_poms_with_versioned_dependency
 test_update_pom_dependency
 test_parse_pom_version
@@ -935,4 +1209,7 @@ test_cleanup_non_report_targets
 test_has_maven_project_filter
 test_build_upstream_deps_list
 test_install_modules_and_upstream_deps
+test_generate_graalvm_modules_list
+test_update_all_poms_dependency
 test_build_sh_failure_exit_path
+test_build_sh_lint_and_guards

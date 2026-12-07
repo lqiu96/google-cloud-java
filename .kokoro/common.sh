@@ -462,7 +462,7 @@ function run_integration_tests() {
   parse_all_submodules "$1"
   printf "Running integration tests for submodules:\n%s\n" "$all_submodules"
 
-  mvn verify -Penable-integration-tests -Pquick-build --projects "$all_submodules" \
+  mvn verify -Penable-integration-tests -Pquick-build -P=-clirr-compatibility-check --projects "$all_submodules" \
     ${INTEGRATION_TEST_ARGS} \
     -B -ntp -fae \
     --also-make \
@@ -530,15 +530,14 @@ function generate_graalvm_modules_list() {
       num=$((num + 1))
     done
   elif [[ ${#modified_module_list[@]} -gt 0 ]]; then
-    # MAVEN_MODULES ENV_VAR is expecting comma delimited string (similar to mvn -pl)
-    # This will get all the modules and put all the elements into an array
-    maven_modules_list=($(echo "${MAVEN_MODULES}" | tr ',' ' '))
+    # Parse comma-delimited MAVEN_MODULES into an array.
+    IFS=',' read -ra maven_modules_list <<< "${MAVEN_MODULES}"
     for maven_module in "${maven_modules_list[@]}"; do
       # Check that the modified_module_list contains a module from MAVEN_MODULES
       # Spaces are intentionally added -- Query is regex and array elements are space separated
       # It tries to match the *exact* `maven_module` text
       if [[ " ${modified_module_list[*]} " =~ " ${maven_module} " ]]; then
-        modules_assigned_list+=("${module}")
+        modules_assigned_list+=("${maven_module}")
       fi
     done
   fi
@@ -646,6 +645,11 @@ function has_maven_project_filter() {
 # parse_all_submodules).
 function build_upstream_deps_list() {
   local target_module="$1"
+  if [[ "${target_module}" == "google-auth-library-java" ]]; then
+    echo "sdk-platform-java/api-common-java"
+    return 0
+  fi
+
   local -a deps_list=("${core_always_install_deps[@]}")
 
   local upstream_modules
@@ -674,7 +678,6 @@ function install_upstream_deps() {
   retry_with_backoff 3 10 \
     mvn install --projects "${upstream_deps}" --also-make \
       -B -ntp \
-      -U \
       -Pquick-build \
       -P=-clirr-compatibility-check \
       -DtrimStackTrace=false \
@@ -693,6 +696,7 @@ function install_modules() {
       mvn install \
         -B -ntp \
         -Pquick-build \
+        -P=-clirr-compatibility-check \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
@@ -703,13 +707,39 @@ function install_modules() {
   else
     printf "Installing modules:\n%s\n" "$1"
     parse_all_submodules "$1"
-    printf "Installing submodules:\n%s\n" "$all_submodules"
+    local target_submodules="${all_submodules}"
+    printf "Installing submodules:\n%s\n" "${target_submodules}"
 
-    always_install_deps_list=(
-      # Required upstream dependency for java-spanner and java-spanner-jdbc
-      'grpc-gcp-java'
-      "${core_always_install_deps[@]}"
-    )
+    local -a always_install_deps_list=()
+    if [[ "$1" == "google-auth-library-java" ]]; then
+      always_install_deps_list=('sdk-platform-java/api-common-java')
+    else
+      always_install_deps_list=("${core_always_install_deps[@]}")
+      local -a requested_modules=()
+      local req_mod upstream_modules
+      local seen_upstreams=""
+      IFS=',' read -ra requested_modules <<< "$1"
+      for req_mod in "${requested_modules[@]}"; do
+        upstream_modules=$(get_upstream_modules "${req_mod}")
+        if [[ -n "${upstream_modules}" ]]; then
+          local upstream_mod
+          for upstream_mod in ${upstream_modules}; do
+            if [[ ",${seen_upstreams}," != *",${upstream_mod},"* ]]; then
+              seen_upstreams="${seen_upstreams:+${seen_upstreams},}${upstream_mod}"
+            fi
+          done
+        fi
+      done
+      if [[ -n "${seen_upstreams}" ]]; then
+        parse_all_submodules "${seen_upstreams}"
+        if [[ -n "${all_submodules}" ]]; then
+          always_install_deps_list+=("${all_submodules}")
+        fi
+      fi
+    fi
+    all_submodules="${target_submodules}"
+    export all_submodules
+
     # Join dependencies into comma-delimited string without subshell:
     local IFS=,
     always_install_deps="${always_install_deps_list[*]}"
@@ -735,6 +765,7 @@ function install_modules() {
       mvn install --projects "$all_submodules,$always_install_deps" --also-make \
         -B -ntp \
         -Pquick-build \
+        -P=-clirr-compatibility-check \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
@@ -780,7 +811,7 @@ function find_all_poms_with_versioned_dependency {
 function update_all_poms_dependency {
   pushd "$1" || exit 1
   find_all_poms_with_versioned_dependency "$2"
-  for pom in $POMS; do
+  for pom in "${POMS[@]}"; do
     update_pom_dependency "$(dirname "$pom")" "$2" "$3"
   done
   git diff
