@@ -12,6 +12,11 @@ on:
 
 env:
   BUILD_SUBDIR: java-cloud-bom
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   update-readme:
     if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'libraries-bom/') }}
@@ -33,7 +38,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
       with:
-        python-version: '3.9'
+        python-version: '3.12'
 
     - name: Delete existing 'update-readme-bot' branch
       run: |

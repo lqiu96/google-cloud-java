@@ -5,7 +5,11 @@ name: sdk-platform-java Nightly
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 1 * * *' # Nightly at 1am
+    - cron: '0 1 * * 1-6' # Mon-Sat 01:00 UTC: all JDKs on Linux, LTS (17/21) on macOS/Windows
+    - cron: '0 1 * * 0' # Sun 01:00 UTC: full OS x JDK matrix
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 defaults:
   run:
     shell: bash
@@ -13,9 +17,7 @@ jobs:
   nightly:
     strategy:
       fail-fast: false
-      matrix:
-        os: [ macos-15, ubuntu-26.04, windows-2025 ]
-        java: [ 11, 17, 21, 25, 27 ]
+      matrix: ${{ fromJSON((github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 0') && '{"os":["macos-15","ubuntu-26.04","windows-2025"],"java":[11,17,21,25,27]}' || '{"include":[{"os":"ubuntu-26.04","java":11},{"os":"ubuntu-26.04","java":17},{"os":"ubuntu-26.04","java":21},{"os":"ubuntu-26.04","java":25},{"os":"ubuntu-26.04","java":27},{"os":"macos-15","java":17},{"os":"macos-15","java":21},{"os":"windows-2025","java":17},{"os":"windows-2025","java":21}]}') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -27,7 +29,8 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
-          cache: maven
+          cache: ${{ matrix.os == 'ubuntu-26.04' && 'maven' || '' }}
+          cache-jdk: ${{ matrix.os == 'ubuntu-26.04' }}
       - run: mvn -version
       - name: Install all modules first
         shell: bash
@@ -41,17 +44,30 @@ jobs:
       - name: Create issue if previous step fails
         if: ${{ failure() }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.CLOUD_JAVA_BOT_GITHUB_TOKEN }}
+          ISSUE_TITLE: "Nightly build for Java ${{ matrix.java }} on ${{ matrix.os }} failed."
         run: |
-          gh issue create \
-            --title "Nightly build for Java ${{ matrix.java }} on ${{ matrix.os }} failed." \
-            --body "The build has failed : https://github.com/googleapis/google-cloud-java/actions/runs/${GITHUB_RUN_ID}"
+          existing_issue=$(gh issue list \
+            --repo "${GITHUB_REPOSITORY}" \
+            --state open \
+            --search "\"${ISSUE_TITLE}\" in:title" \
+            --json number,title \
+            --jq '[.[] | select(.title == env.ISSUE_TITLE) | .number][0] // empty' \
+            | tr -d '\r')
+          if [ -n "${existing_issue}" ]; then
+            echo "Open issue #${existing_issue} already exists for '${ISSUE_TITLE}'; skipping creation."
+          else
+            gh issue create \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "${ISSUE_TITLE}" \
+              --body "The build has failed : https://github.com/googleapis/google-cloud-java/actions/runs/${GITHUB_RUN_ID}"
+          fi
   nightly-java8: # Compile with JDK 11. Run tests with JDK 8.
     # We use macos-15-intel (x64) because Temurin JDK 8 is not available for macOS arm64 (macos-15)
     strategy:
       fail-fast: false
       matrix:
-        os: [ macos-15-intel, ubuntu-26.04, windows-2025 ]
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * 0') && '["macos-15-intel","ubuntu-26.04","windows-2025"]' || '["ubuntu-26.04"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -63,7 +79,8 @@ jobs:
         with:
           java-version: 11
           distribution: temurin
-          cache: maven
+          cache: ${{ matrix.os == 'ubuntu-26.04' && 'maven' || '' }}
+          cache-jdk: ${{ matrix.os == 'ubuntu-26.04' }}
       - run: mvn -version
       - name: Install all modules first
         shell: bash
@@ -75,7 +92,8 @@ jobs:
         with:
           java-version: 8
           distribution: temurin
-          cache: maven
+          cache-jdk: ${{ matrix.os == 'ubuntu-26.04' }}
+          overwrite-settings: false
       - run: mvn -version
       - name: Test with Java 8
         # Direct goal invocation ("surefire:test") prevents recompiling tests
@@ -85,7 +103,20 @@ jobs:
         if: ${{ failure() }}
         env:
           GITHUB_TOKEN: ${{ secrets.CLOUD_JAVA_BOT_GITHUB_TOKEN }}
+          ISSUE_TITLE: "Nightly-java8 build on ${{ matrix.os }} failed."
         run: |
-          gh issue create \
-            --title "Nightly-java8 build on ${{ matrix.os }} failed." \
-            --body "The build has failed : https://github.com/googleapis/google-cloud-java/actions/runs/${GITHUB_RUN_ID}"
+          existing_issue=$(gh issue list \
+            --repo "${GITHUB_REPOSITORY}" \
+            --state open \
+            --search "\"${ISSUE_TITLE}\" in:title" \
+            --json number,title \
+            --jq '[.[] | select(.title == env.ISSUE_TITLE) | .number][0] // empty' \
+            | tr -d '\r')
+          if [ -n "${existing_issue}" ]; then
+            echo "Open issue #${existing_issue} already exists for '${ISSUE_TITLE}'; skipping creation."
+          else
+            gh issue create \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "${ISSUE_TITLE}" \
+              --body "The build has failed : https://github.com/googleapis/google-cloud-java/actions/runs/${GITHUB_RUN_ID}"
+          fi

@@ -12,8 +12,14 @@ on:
         description: 'Git ref (tag or SHA) to check out and tag. Defaults to branch HEAD if empty.'
         required: false
         default: ''
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   build:
+    if: ${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.release.tag_name, 'libraries-bom/') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -40,7 +46,7 @@ jobs:
         for ARTIFACT_ID in "${ARTIFACT_IDS[@]}"; do
           VERSION=$(grep "^${ARTIFACT_ID}:" versions.txt | cut -d':' -f2 | tr -d '[:space:]')
           TAG_NAME="${ARTIFACT_ID}/v$VERSION"
-          if git ls-remote --tags origin | grep -q "refs/tags/$TAG_NAME"; then
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG_NAME" >/dev/null; then
             echo "Tag $TAG_NAME already exists on remote. Skipping."
             continue
           fi

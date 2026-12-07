@@ -18,9 +18,14 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-  # every morning
-  - cron: '0 1 * * *'
+  # every morning at 04:00 UTC
+  - cron: '0 4 * * *'
 name: readme
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest

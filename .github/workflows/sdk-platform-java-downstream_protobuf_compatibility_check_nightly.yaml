@@ -12,7 +12,7 @@ on:
         description: 'Comma separated list of Protobuf-Java versions (i.e. "3.25.x","4.x.y"). Leave empty to use version from pom-parent.'
         required: false
   schedule:
-    - cron: '0 1 * * *' # Nightly at 1am
+    - cron: '0 3 * * *' # Nightly at 3am UTC
 
 # This job intends to test the compatibility of Protobuf runtime version against modules in the monorepo.
 name: sdk-platform-java Downstream Protobuf Compatibility Check Nightly
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   setup:
-    if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: (github.head_ref == 'release-please--branches--main' && !endsWith(github.event.pull_request.title, 'SNAPSHOT')) || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     permissions:
@@ -55,10 +55,10 @@ jobs:
   downstream-protobuf-test:
     needs: setup
     # This job runs if any of the three conditions match:
-    # 1. PR is raised from Release-Please (PR comes from branch: release-please--branches-main)
+    # 1. PR is raised from Release-Please (PR comes from branch: release-please--branches-main) and is not a SNAPSHOT bump
     # 2. Job is invoked by the nightly job (scheduled event)
     # 3. Job is manually invoked via Github UI (workflow_dispatch event)
-    if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: (github.head_ref == 'release-please--branches--main' && !endsWith(github.event.pull_request.title, 'SNAPSHOT')) || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     permissions:
@@ -93,7 +93,7 @@ jobs:
         with:
           java-version: 8
           distribution: temurin
-          cache: maven
+          cache-jdk: true
       - run: echo "JAVA8_HOME=${JAVA_HOME}" >> $GITHUB_ENV
       # Java Client Libraries are compiled with Java 11 and target Java 8. Java 11 is required because GraalVM
       # minimum support is for Java 11.
@@ -102,6 +102,7 @@ jobs:
           java-version: 11
           distribution: temurin
           cache: maven
+          overwrite-settings: false
       - name: Install monorepo modules
         shell: bash
         run: .kokoro/build.sh
