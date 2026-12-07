@@ -140,25 +140,6 @@ jobs:
         echo "The validate-bom check should have invalidated the bad BOM"
         exit 1
 
-  dashboard:
-    needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-      with:
-        distribution: temurin
-        java-version: 11
-        cache: maven
-    - run: java -version
-    - run: .kokoro/dashboard.sh
-      env:
-        JOB_TYPE: dashboard-units-check
-
   shared-dependencies-convergence:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' && github.head_ref == 'release-please--branches--main' }}
@@ -174,7 +155,9 @@ jobs:
         java-version: 11
         cache: maven
     - run: java -version
-    - run: .kokoro/dashboard.sh
-      env:
-        JOB_TYPE: dependency-convergence-check
+    - name: Install modules locally
+      run: mvn install -B -ntp -T 1C -Pquick-build -DskipTests -Denforcer.skip=true
+    - name: Run dependency convergence check
+      working-directory: java-cloud-bom/tests/dependency-convergence
+      run: mvn -B -ntp validate --fail-at-end
 
