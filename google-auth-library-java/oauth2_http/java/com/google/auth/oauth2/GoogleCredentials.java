@@ -74,7 +74,6 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
     EXTERNAL_ACCOUNT_AUTHORIZED_USER_CREDENTIALS(
         "External Account Authorized User Credentials", "external_account_authorized_user"),
     IMPERSONATED_CREDENTIALS("Impersonated Credentials", "impersonated_service_account"),
-    APP_ENGINE_CREDENTIALS("App Engine Credentials", null),
     CLOUD_SHELL_CREDENTIALS("Cloud Shell Credentials", null),
     COMPUTE_ENGINE_CREDENTIALS("Compute Engine Credentials", null);
 
@@ -161,9 +160,9 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    *         <li>{@code gcloud auth application-default login --impersonate-service-account} for
    *             impersonated service account credentials.
    *       </ol>
-   *   <li>Google App Engine built-in credentials
    *   <li>Google Cloud Shell built-in credentials
-   *   <li>Google Compute Engine built-in credentials
+   *   <li>Google Compute Engine built-in credentials (also used on App Engine, Cloud Run, Cloud
+   *       Functions, and GKE via the metadata server)
    * </ol>
    *
    * @return the credentials instance.
@@ -192,9 +191,9 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    *         <li>{@code gcloud auth application-default login --impersonate-service-account} for
    *             impersonated service account credentials.
    *       </ol>
-   *   <li>Google App Engine built-in credentials
    *   <li>Google Cloud Shell built-in credentials
-   *   <li>Google Compute Engine built-in credentials
+   *   <li>Google Compute Engine built-in credentials (also used on App Engine, Cloud Run, Cloud
+   *       Functions, and GKE via the metadata server)
    * </ol>
    *
    * @param transportFactory HTTP transport factory, creates the transport used to get access

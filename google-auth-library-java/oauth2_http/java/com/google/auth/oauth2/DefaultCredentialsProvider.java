@@ -37,11 +37,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.security.AccessControlException;
-import java.util.Collections;
 import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -62,13 +58,7 @@ class DefaultCredentialsProvider {
 
   static final String WELL_KNOWN_CREDENTIALS_FILE = "application_default_credentials.json";
   static final String CLOUDSDK_CONFIG_DIRECTORY = "gcloud";
-  static final String APP_ENGINE_SIGNAL_CLASS = "com.google.appengine.api.utils.SystemProperty";
   static final String CLOUD_SHELL_ENV_VAR = "DEVSHELL_CLIENT_PORT";
-  static final String SKIP_APP_ENGINE_ENV_VAR = "GOOGLE_APPLICATION_CREDENTIALS_SKIP_APP_ENGINE";
-  static final String SPECIFICATION_VERSION = System.getProperty("java.specification.version");
-  static final String GAE_RUNTIME_VERSION =
-      System.getProperty("com.google.appengine.runtime.version");
-  static final String RUNTIME_JETTY_LOGGER = System.getProperty("org.eclipse.jetty.util.log.class");
   static final Logger LOGGER = Logger.getLogger(DefaultCredentialsProvider.class.getName());
   static final String NO_GCE_CHECK_ENV_VAR = "NO_GCE_CHECK";
   static final String GCE_METADATA_HOST_ENV_VAR = "GCE_METADATA_HOST";
@@ -89,7 +79,6 @@ class DefaultCredentialsProvider {
 
   // These variables should only be accessed inside a synchronized block
   private @Nullable GoogleCredentials cachedCredentials = null;
-  private boolean checkedAppEngine = false;
   private boolean checkedComputeEngine = false;
 
   DefaultCredentialsProvider() {}
@@ -106,9 +95,9 @@ class DefaultCredentialsProvider {
    *       variable
    *   <li>Credentials provided by the Google Cloud SDK {@code gcloud auth application-default
    *       login} command
-   *   <li>Google App Engine built-in credentials
    *   <li>Google Cloud Shell built-in credentials
-   *   <li>Google Compute Engine built-in credentials
+   *   <li>Google Compute Engine built-in credentials (also used on App Engine, Cloud Run, Cloud
+   *       Functions, and GKE via the metadata server)
    * </ol>
    *
    * @param transportFactory HTTP transport factory, creates the transport used to get access
@@ -203,12 +192,6 @@ class DefaultCredentialsProvider {
       warnAboutProblematicCredentials(credentials);
     }
 
-    // Then try GAE 7 standard environment
-    if (credentials == null && isOnGAEStandard7() && !skipAppEngineCredentialsCheck()) {
-      LOGGER.log(Level.FINE, "Attempting to load credentials from GAE 7 Standard");
-      credentials = tryGetAppEngineCredential();
-    }
-
     // Then try Cloud Shell.  This must be done BEFORE checking
     // Compute Engine, as Cloud Shell runs on GCE VMs.
     if (credentials == null) {
@@ -216,7 +199,7 @@ class DefaultCredentialsProvider {
       credentials = tryGetCloudShellCredentials();
     }
 
-    // Then try Compute Engine and GAE 8 standard environment
+    // Then try Compute Engine metadata server (GCE, GKE, App Engine, Cloud Run, etc.)
     if (credentials == null) {
       LOGGER.log(Level.FINE, "Attempting to load credentials from GCE");
       credentials = tryGetComputeCredentials(transportFactory);
@@ -254,38 +237,6 @@ class DefaultCredentialsProvider {
     }
   }
 
-  private boolean runningOnAppEngine() {
-    Class<?> systemPropertyClass = null;
-    try {
-      systemPropertyClass = forName(APP_ENGINE_SIGNAL_CLASS);
-    } catch (ClassNotFoundException expected) {
-      // SystemProperty will always be present on App Engine.
-      return false;
-    }
-    Exception cause;
-    Field environmentField;
-    try {
-      environmentField = systemPropertyClass.getField("environment");
-      Object environmentValue = environmentField.get(null);
-      Class<?> environmentType = environmentField.getType();
-      Method valueMethod = environmentType.getMethod("value");
-      Object environmentValueValue = valueMethod.invoke(environmentValue);
-      return (environmentValueValue != null);
-    } catch (NoSuchFieldException
-        | SecurityException
-        | IllegalArgumentException
-        | IllegalAccessException
-        | NoSuchMethodException
-        | InvocationTargetException exception) {
-      cause = exception;
-    }
-    throw new RuntimeException(
-        String.format(
-            "Unexpected error trying to determine if running on Google App Engine: %s",
-            cause.getMessage()),
-        cause);
-  }
-
   private @Nullable GoogleCredentials tryGetCloudShellCredentials() {
     String port = getEnv(CLOUD_SHELL_ENV_VAR);
     if (port != null) {
@@ -293,20 +244,6 @@ class DefaultCredentialsProvider {
     } else {
       return null;
     }
-  }
-
-  private @Nullable GoogleCredentials tryGetAppEngineCredential() throws IOException {
-    // Checking for App Engine requires a class load, so check only once
-    if (checkedAppEngine) {
-      return null;
-    }
-    boolean onAppEngine = runningOnAppEngine();
-    checkedAppEngine = true;
-    if (!onAppEngine) {
-      return null;
-    }
-    return new AppEngineCredentials(
-        Collections.<String>emptyList(), Collections.<String>emptyList());
   }
 
   private @Nullable GoogleCredentials tryGetComputeCredentials(
@@ -325,22 +262,6 @@ class DefaultCredentialsProvider {
     return null;
   }
 
-  // Skip app engine check if environment variable
-  // GOOGLE_APPLICATION_CREDENTIALS_SKIP_APP_ENGINE = 1 or true
-  private boolean skipAppEngineCredentialsCheck() {
-    boolean skip = false; // do not skip by default
-    String value = getEnv(SKIP_APP_ENGINE_ENV_VAR);
-    if (value != null) {
-      skip = value.equalsIgnoreCase("true") || value.equals("1");
-    }
-    return skip;
-  }
-
-  protected boolean isOnGAEStandard7() {
-    return GAE_RUNTIME_VERSION != null
-        && (SPECIFICATION_VERSION.equals("1.7") || RUNTIME_JETTY_LOGGER == null);
-  }
-
   String getOsName() {
     return getProperty("os.name", "").toLowerCase(Locale.US);
   }
@@ -348,10 +269,6 @@ class DefaultCredentialsProvider {
   /*
    * Start of methods to allow overriding in the test code to isolate from the environment.
    */
-
-  Class<?> forName(String className) throws ClassNotFoundException {
-    return Class.forName(className);
-  }
 
   @Nullable String getEnv(String name) {
     return System.getenv(name);
