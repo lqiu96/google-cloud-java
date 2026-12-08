@@ -7,7 +7,7 @@ on:
     branches:
       - main
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
 env:
   BUILD_SUBDIR: sdk-platform-java
 
@@ -17,6 +17,11 @@ concurrency:
 
 jobs:
   filter:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.draft == false &&
+       !(github.head_ref == 'release-please--branches--main' &&
+         endsWith(github.event.pull_request.title, 'SNAPSHOT')))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:

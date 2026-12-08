@@ -3,6 +3,7 @@ permissions:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     # Runs on PRs targeting main, but will be filtered for Release PRs
     branches:
       - 'main'
@@ -23,7 +24,13 @@ concurrency:
 
 jobs:
   setup:
-    if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+       github.head_ref == 'release-please--branches--main' &&
+       github.event.pull_request.draft == false &&
+       !endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     permissions:
@@ -55,10 +62,16 @@ jobs:
   downstream-protobuf-test:
     needs: setup
     # This job runs if any of the three conditions match:
-    # 1. PR is raised from Release-Please (PR comes from branch: release-please--branches-main)
+    # 1. PR is raised from Release-Please (PR comes from branch: release-please--branches-main, non-Draft, non-SNAPSHOT)
     # 2. Job is invoked by the nightly job (scheduled event)
     # 3. Job is manually invoked via Github UI (workflow_dispatch event)
-    if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+       github.head_ref == 'release-please--branches--main' &&
+       github.event.pull_request.draft == false &&
+       !endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     permissions:

@@ -3,6 +3,7 @@ permissions:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
     - 'sdk-platform-java/gapic-generator-java-bom/**'
     - 'sdk-platform-java/gapic-generator-java-pom-parent/**'
@@ -18,6 +19,10 @@ concurrency:
 
 jobs:
   filter:
+    if: >-
+      github.event.pull_request.draft == false &&
+      !(github.head_ref == 'release-please--branches--main' &&
+        endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:

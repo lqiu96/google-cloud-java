@@ -18,6 +18,7 @@ permissions:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 name: java-bigquery-jdbc ci
 env:
   BUILD_SUBDIR: java-bigquery-jdbc
@@ -28,6 +29,10 @@ concurrency:
 
 jobs:
   filter:
+    if: >-
+      github.event.pull_request.draft == false &&
+      !(github.head_ref == 'release-please--branches--main' &&
+        endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
