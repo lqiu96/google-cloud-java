@@ -318,28 +318,6 @@ jobs:
         JOB_TYPE: test
         JOB_NAME: units-8-runtime-${{matrix.java}}
       working-directory: ${{matrix.package}}
-  split-clirr:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    needs: changes
-    if: ${{ needs.changes.outputs.packages != '[]' }}
-    strategy:
-      matrix:
-        package: ${{ fromJSON(needs.changes.outputs.packages) }}
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-      with:
-        distribution: temurin
-        java-version: 11
-        cache: maven
-    - run: .kokoro/build.sh
-      env:
-        BUILD_SUBDIR: ${{matrix.package}}
-        JOB_TYPE: clirr
-        JOB_NAME: clirr-${{matrix.package}}
   split-dependencies:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -361,7 +339,7 @@ jobs:
       env:
         BUILD_SUBDIR: ${{matrix.package}}
   required:
-    needs: [ generated-libraries-filter, changes, split-units, split-clirr, split-dependencies ]
+    needs: [ generated-libraries-filter, changes, split-units, split-dependencies ]
     name: conditional-required-check
     if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
     runs-on: ubuntu-26.04

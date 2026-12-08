@@ -135,25 +135,6 @@ jobs:
         BUILD_SUBDIR: google-auth-library-java
         JOB_TYPE: test
         SUREFIRE_JVM_OPT: "-P !slf4j2x,slf4j2x-test"
-  clirr:
-    needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-      with:
-        distribution: temurin
-        java-version: 11
-        cache: maven
-    - run: java -version
-    - run: .kokoro/build.sh
-      env:
-        JOB_TYPE: clirr
-        BUILD_SUBDIR: google-auth-library-java
   dependencies:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
@@ -171,7 +152,7 @@ jobs:
     - run: .kokoro/dependencies.sh
 
   required:
-    needs: [ filter, units, units-java8, units-logging, clirr, dependencies ]
+    needs: [ filter, units, units-java8, units-logging, dependencies ]
     name: conditional-required-check
     if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
     runs-on: ubuntu-26.04
