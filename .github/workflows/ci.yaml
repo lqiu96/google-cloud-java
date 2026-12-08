@@ -141,6 +141,7 @@ jobs:
       pull-requests: read
     outputs:
       packages: ${{ steps.filter.outputs.changes }}
+      clirr-packages: ${{ steps.clirr-filter.outputs.changes }}
     steps:
     - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
       id: filter
@@ -242,6 +243,48 @@ jobs:
             - 'google-cloud-pom-parent/pom.xml'
             - 'java-shared-config/**/pom.xml'
             - 'pom.xml'
+    - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+      id: clirr-filter
+      with:
+        # Run split-clirr only when a split library's own production source, POM, or Clirr config changes
+        # (not on upstream sdk-platform-java/google-auth-library-java fan-out).
+        filters: |
+          grpc-gcp-java:
+            - 'grpc-gcp-java/src/main/**'
+            - 'grpc-gcp-java/pom.xml'
+          java-bigquery:
+            - 'java-bigquery/**/src/main/**'
+            - 'java-bigquery/**/pom.xml'
+            - 'java-bigquery/**/clirr-ignored-differences.xml'
+          java-bigquerystorage:
+            - 'java-bigquerystorage/**/src/main/**'
+            - 'java-bigquerystorage/**/pom.xml'
+            - 'java-bigquerystorage/**/clirr-ignored-differences.xml'
+          java-datastore:
+            - 'java-datastore/**/src/main/**'
+            - 'java-datastore/**/pom.xml'
+            - 'java-datastore/**/clirr-ignored-differences.xml'
+          java-logging-logback:
+            - 'java-logging-logback/src/main/**'
+            - 'java-logging-logback/**/src/main/**'
+            - 'java-logging-logback/**/pom.xml'
+            - 'java-logging-logback/**/clirr-ignored-differences.xml'
+          java-logging:
+            - 'java-logging/**/src/main/**'
+            - 'java-logging/**/pom.xml'
+            - 'java-logging/**/clirr-ignored-differences.xml'
+          java-spanner:
+            - 'java-spanner/**/src/main/**'
+            - 'java-spanner/**/pom.xml'
+            - 'java-spanner/**/clirr-ignored-differences.xml'
+          java-storage:
+            - 'java-storage/**/src/main/**'
+            - 'java-storage/**/pom.xml'
+            - 'java-storage/**/clirr-ignored-differences.xml'
+          java-bigtable:
+            - 'java-bigtable/**/src/main/**'
+            - 'java-bigtable/**/pom.xml'
+            - 'java-bigtable/**/clirr-ignored-differences.xml'
   split-units:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -322,10 +365,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
-    if: ${{ needs.changes.outputs.packages != '[]' }}
+    if: ${{ needs.changes.outputs.clirr-packages != '[]' }}
     strategy:
       matrix:
-        package: ${{ fromJSON(needs.changes.outputs.packages) }}
+        package: ${{ fromJSON(needs.changes.outputs.clirr-packages) }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
