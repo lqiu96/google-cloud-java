@@ -63,6 +63,7 @@ jobs:
         distribution: temurin
         java-version: ${{matrix.java}}
         cache: 'maven'
+        cache-jdk: false
     - run: java -version
     - name: Install modules locally
       # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
@@ -88,6 +89,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+        cache-jdk: false
     - run: java -version
     - name: Install modules locally
       # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
@@ -154,6 +156,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+        cache-jdk: false
     - run: java -version
     - run: .kokoro/dashboard.sh
       env:
@@ -173,6 +176,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+        cache-jdk: false
     - run: java -version
     - run: .kokoro/dashboard.sh
       env:

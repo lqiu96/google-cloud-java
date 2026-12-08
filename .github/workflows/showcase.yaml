@@ -44,6 +44,7 @@ jobs:
           java-version: 11
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - name: Install all modules using Java 11
         shell: bash
         run: .kokoro/build.sh
@@ -138,6 +139,7 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - run: mvn -version
       - name: Install Maven modules
         shell: bash
@@ -256,6 +258,7 @@ jobs:
           java-version: 17
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - name: Install Maven modules
         shell: bash
         run: .kokoro/build.sh

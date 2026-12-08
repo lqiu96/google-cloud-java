@@ -54,6 +54,7 @@ jobs:
         distribution: temurin
         java-version: 17
         cache: maven
+        cache-jdk: false
     - run: mvn -B -ntp -f java-shared-config/pom.xml install -DskipTests
   required:
     needs: [ filter, validate ]

@@ -45,6 +45,7 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - run: java -version
       - name: Unit Tests
         shell: bash
@@ -78,6 +79,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+        cache-jdk: false
     - run: java -version
     - run: .kokoro/build.sh
       env:
@@ -98,6 +100,7 @@ jobs:
         distribution: temurin
         java-version: 17
         cache: maven
+        cache-jdk: false
     - run: .kokoro/dependencies.sh
       env:
         BUILD_SUBDIR: sdk-platform-java
@@ -118,12 +121,14 @@ jobs:
           java-version: 8
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - run: echo "JAVA8_HOME=${JAVA_HOME}" >> $GITHUB_ENV
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - name: Install all modules using Java 17
         shell: bash
         run: .kokoro/build.sh
@@ -179,6 +184,7 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
+          cache-jdk: false
       # Retry bazelisk version so a Bazel binary download survives transient GitHub Releases 504s.
       - shell: bash
         run: |
@@ -219,6 +225,7 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - shell: bash
         run: |
           source .kokoro/common.sh
@@ -255,6 +262,7 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - shell: bash
         run: |
           source .kokoro/common.sh
@@ -308,6 +316,7 @@ jobs:
           java-version: 11
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - name: Install all modules using Java 11
         shell: bash
         run: .kokoro/build.sh
@@ -376,6 +385,7 @@ jobs:
         java-version: 17
         distribution: temurin
         cache: maven
+        cache-jdk: false
     - name: Install sdk-platform-modules to local Maven repository
       shell: bash
       run: .kokoro/build.sh
@@ -413,6 +423,7 @@ jobs:
         java-version: 11
         distribution: temurin
         cache: maven
+        cache-jdk: false
     - name: Install Maven modules to local Maven repository
       shell: bash
       run: .kokoro/build.sh
@@ -439,6 +450,7 @@ jobs:
         java-version: 11
         distribution: temurin
         cache: maven
+        cache-jdk: false
     - run: mvn -version
     - name: Unit Tests
       run: |
@@ -470,6 +482,7 @@ jobs:
         java-version: 17
         distribution: temurin
         cache: maven
+        cache-jdk: false
     - run: mvn -version
     - name: Unit Tests
       run: |

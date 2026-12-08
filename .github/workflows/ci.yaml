@@ -90,6 +90,7 @@ jobs:
         distribution: temurin
         java-version: ${{matrix.java}}
         cache: maven
+        cache-jdk: false
     - run: java -version
       if: ${{ needs.generated-libraries-filter.outputs.units == 'true' }}
     - run: .kokoro/build.sh
@@ -126,6 +127,7 @@ jobs:
         java-version: 11
         distribution: temurin
         cache: maven
+        cache-jdk: false
     - run: .kokoro/build.sh
       shell: bash      
       env:
@@ -261,6 +263,7 @@ jobs:
         distribution: temurin
         java-version: ${{matrix.java}}
         cache: maven
+        cache-jdk: false
     - run: .kokoro/build.sh
       env:
         BUILD_SUBDIR: ${{matrix.package}}
@@ -286,6 +289,7 @@ jobs:
         java-version: 11
         distribution: temurin
         cache: maven
+        cache-jdk: false
     - run: java -version
     - name: Install all modules using Java 11
       shell: bash
@@ -335,6 +339,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+        cache-jdk: false
     - run: .kokoro/build.sh
       env:
         BUILD_SUBDIR: ${{matrix.package}}
@@ -357,6 +362,7 @@ jobs:
         distribution: temurin
         java-version: 17
         cache: maven
+        cache-jdk: false
     - run: .kokoro/dependencies.sh
       env:
         BUILD_SUBDIR: ${{matrix.package}}
@@ -388,6 +394,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: 'maven'
+        cache-jdk: false
     - run: java -version
     - run: .kokoro/build.sh
       env:
@@ -409,6 +416,7 @@ jobs:
         distribution: temurin
         java-version: 17
         cache: maven
+        cache-jdk: false
     - run: java -version
     - run: .kokoro/build.sh
       env:
@@ -429,6 +437,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+        cache-jdk: false
     - run: java -version
     - run: mvn -B -ntp enforcer:enforce@enforce -T 1C
   ban-duplicate-classes:
@@ -448,6 +457,7 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+        cache-jdk: false
     - run: java -version
     - name: Install Maven modules to local Maven repository
       run: .kokoro/build.sh
@@ -469,6 +479,7 @@ jobs:
         java-version: 11
         distribution: temurin
         cache: maven
+        cache-jdk: false
     - name: Install Maven modules to local Maven repository
       run: .kokoro/build.sh
       env:

@@ -64,6 +64,7 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
+          cache-jdk: false
       # The workflow_dispatch event is for team members who want to manually test certain dependencies + version combos
       # The normal workflow is not from `workflow_dispatch` and will use the default upper-bounds dependencies file
       - name: Determine Inputted Dependencies List
