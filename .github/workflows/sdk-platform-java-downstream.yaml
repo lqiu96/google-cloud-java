@@ -51,6 +51,7 @@ jobs:
           java-version: 17
           distribution: temurin
           cache: maven
+          cache-jdk: false
       - run: mvn -version
       - name: Install xmllint
         timeout-minutes: 5

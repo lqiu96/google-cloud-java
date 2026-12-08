@@ -55,6 +55,7 @@ jobs:
         distribution: temurin
         java-version: 17
         cache: maven
+        cache-jdk: false
     - run: java -version
     - run: .kokoro/build.sh
       env:
