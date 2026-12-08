@@ -17,6 +17,7 @@ jobs:
       pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
+      clirr: ${{ steps.filter.outputs.clirr }}
     steps:
     - uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
       id: filter
@@ -27,6 +28,14 @@ jobs:
             - 'google-auth-library-java/**'
             - 'java-shared-config/**'
             - 'java-showcase/**'
+            - '.github/workflows/showcase.yaml'
+          clirr:
+            - 'java-showcase/**/src/main/**'
+            - 'java-showcase/**/pom.xml'
+            - 'java-showcase/**/clirr-ignored-differences.xml'
+            - 'sdk-platform-java/api-common-java/src/main/**'
+            - 'sdk-platform-java/gax-java/**/src/main/**'
+            - 'sdk-platform-java/gapic-generator-java/src/main/**'
             - '.github/workflows/showcase.yaml'
 
   showcase-java8:
@@ -242,7 +251,7 @@ jobs:
 
   showcase-clirr:
     needs: filter
-    if: ${{ (needs.filter.outputs.library == 'true') && github.base_ref != '' }} # Only execute on pull_request trigger event
+    if: ${{ (needs.filter.outputs.clirr == 'true') && github.base_ref != '' }} # Only execute on pull_request trigger event
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     steps:

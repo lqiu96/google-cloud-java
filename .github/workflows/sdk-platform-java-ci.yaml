@@ -17,6 +17,7 @@ jobs:
       pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
+      clirr: ${{ steps.filter.outputs.clirr }}
     steps:
     - uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
       id: filter
@@ -26,6 +27,19 @@ jobs:
             - 'sdk-platform-java/**'
             - 'google-auth-library-java/**'
             - 'java-shared-config/**'
+            - '.github/workflows/sdk-platform-java-ci.yaml'
+          clirr:
+            - 'sdk-platform-java/api-common-java/src/main/**'
+            - 'sdk-platform-java/api-common-java/pom.xml'
+            - 'sdk-platform-java/api-common-java/clirr-ignored-differences.xml'
+            - 'sdk-platform-java/gax-java/**/src/main/**'
+            - 'sdk-platform-java/gax-java/**/pom.xml'
+            - 'sdk-platform-java/gax-java/**/clirr-ignored-differences.xml'
+            - 'sdk-platform-java/java-core/**/src/main/**'
+            - 'sdk-platform-java/java-core/**/pom.xml'
+            - 'sdk-platform-java/java-core/**/clirr-ignored-differences.xml'
+            - 'sdk-platform-java/gapic-generator-java-pom-parent/pom.xml'
+            - 'sdk-platform-java/pom.xml'
             - '.github/workflows/sdk-platform-java-ci.yaml'
   units:
     needs: filter
@@ -66,7 +80,7 @@ jobs:
 
   clirr:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: ${{ needs.filter.outputs.clirr == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     steps:

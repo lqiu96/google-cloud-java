@@ -34,6 +34,7 @@ jobs:
       pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
+      clirr: ${{ steps.filter.outputs.clirr }}
     steps:
     - uses: dorny/paths-filter@d1c1ffe0248fe513906c8e24db8ea791d46f8590 # v3.0.3
       id: filter
@@ -51,6 +52,11 @@ jobs:
             - 'google-cloud-pom-parent/pom.xml'
             - 'java-shared-config/**/pom.xml'
             - 'pom.xml'
+          clirr:
+            - 'java-pubsub/**/src/main/**'
+            - 'java-pubsub/**/pom.xml'
+            - 'java-pubsub/**/clirr-ignored-differences.xml'
+            - '.github/workflows/java-pubsub-ci.yaml'
   units:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
@@ -165,7 +171,7 @@ jobs:
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
   clirr:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: ${{ needs.filter.outputs.clirr == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
