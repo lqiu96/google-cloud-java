@@ -129,7 +129,6 @@
           </dependency>
         </dependencies>
         <configuration>
-          <skip>${shade.skip}</skip>
           <shadedArtifactAttached>true</shadedArtifactAttached>
           <relocations>
             <relocation>
@@ -196,4 +195,25 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <!-- maven-shade-plugin 3.2.4 predates the <skip> parameter (added in 3.3.0, MSHADE-365);
+           unbind its execution under quick-build while keeping 3.2.4 for normal and release builds. -->
+      <id>quick-build</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>default</id>
+                <phase>none</phase>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
