@@ -141,7 +141,11 @@ public abstract class BaseKey implements Serializable {
     return projectId;
   }
 
-  /** Returns the key's namespace or {@code null} if not provided. */
+  /**
+   * Returns the key's namespace, or an empty string ({@code ""}) for the default namespace. See <a
+   * href="https://docs.cloud.google.com/datastore/docs/concepts/multitenancy">Datastore
+   * multitenancy</a> for namespace naming and default-namespace behavior.
+   */
   public String getNamespace() {
     return namespace;
   }

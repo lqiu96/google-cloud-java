@@ -67,7 +67,13 @@ public class AggregationResults implements Iterable<AggregationResult> {
   }
 
   /**
-   * Returns {@code ExplainMetrics} if {@code ExplainOptions} were enabled. Otherwise, returns null.
+   * Returns an {@link Optional} containing {@link ExplainMetrics} if {@link
+   * com.google.cloud.datastore.models.ExplainOptions} were enabled, or {@link Optional#empty()}
+   * otherwise. See <a
+   * href="https://docs.cloud.google.com/datastore/docs/query-explain-analyze">Analyze query
+   * execution with Query Explain</a> for enabling query explanation and <a
+   * href="https://docs.cloud.google.com/datastore/docs/reference/data/rpc/google.datastore.v1#google.datastore.v1.ExplainMetrics">ExplainMetrics</a>
+   * for the plan summary and execution statistics fields.
    */
   @BetaApi
   public Optional<ExplainMetrics> getExplainMetrics() {
