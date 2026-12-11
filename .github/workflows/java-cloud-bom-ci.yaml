@@ -34,26 +34,34 @@ jobs:
     permissions:
       pull-requests: read
     outputs:
-      library: ${{ steps.filter.outputs.library }}
+      bom: ${{ steps.filter.outputs.bom }}
+      validate_bom: ${{ steps.filter.outputs.validate_bom }}
+      dashboard: ${{ steps.filter.outputs.dashboard }}
     steps:
     - uses: dorny/paths-filter@d1c1ffe0248fe513906c8e24db8ea791d46f8590 # v3.0.3
       id: filter
       with:
         filters: |
-          library:
-            - 'java-cloud-bom/**'
+          bom:
+            - 'java-cloud-bom/**/pom.xml'
+            - 'java-cloud-bom/tests/**'
+            - 'sdk-platform-java/**/pom.xml'
+            - 'google-auth-library-java/**/pom.xml'
+            - 'java-shared-config/**/pom.xml'
+            - '.kokoro/dependencies.sh'
             - '.github/workflows/java-cloud-bom-ci.yaml'
-            - 'sdk-platform-java/**'
-            - 'google-auth-library-java/**'
-            - 'java-shared-config/**'
+          validate_bom:
+            - 'java-cloud-bom/tests/validate-bom/**'
+            - '.github/workflows/java-cloud-bom-ci.yaml'
+          dashboard:
+            - 'java-cloud-bom/dashboard/**'
+            - '.kokoro/dashboard.sh'
+            - '.github/workflows/java-cloud-bom-ci.yaml'
   dependencies:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: ${{ needs.filter.outputs.bom == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy:
-      matrix:
-        java: [17]
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -61,8 +69,8 @@ jobs:
     - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: temurin
-        java-version: ${{matrix.java}}
-        cache: 'maven'
+        java-version: 17
+        cache: maven
     - run: java -version
     - name: Install modules locally
       # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
@@ -76,7 +84,7 @@ jobs:
 
   bom-content-test:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' }}
+    if: ${{ needs.filter.outputs.bom == 'true' && github.repository_owner == 'googleapis' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -112,7 +120,7 @@ jobs:
 
   test-invalid-bom:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: ${{ needs.filter.outputs.validate_bom == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -142,7 +150,7 @@ jobs:
 
   dashboard:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: ${{ needs.filter.outputs.dashboard == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -161,7 +169,7 @@ jobs:
 
   shared-dependencies-convergence:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' && github.head_ref == 'release-please--branches--main' }}
+    if: ${{ needs.filter.outputs.bom == 'true' && github.repository_owner == 'googleapis' && github.head_ref == 'release-please--branches--main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
