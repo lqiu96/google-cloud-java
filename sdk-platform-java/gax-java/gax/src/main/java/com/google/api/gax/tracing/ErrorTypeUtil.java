@@ -47,6 +47,12 @@ import javax.net.ssl.SSLHandshakeException;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * Utility methods for extracting low-cardinality error-type classifications from {@link Throwable}
+ * instances for telemetry and observability attributes (see <a
+ * href="https://docs.cloud.google.com/java/docs/observability">Enable telemetry signals in Cloud
+ * Client Libraries for Java</a>).
+ */
 @NullMarked
 public class ErrorTypeUtil {
 
@@ -95,16 +101,17 @@ public class ErrorTypeUtil {
    *       includes {@code google.rpc.ErrorInfo} details, the reason field (e.g.,
    *       "RATE_LIMIT_EXCEEDED", "SERVICE_DISABLED") will be used. This offers the most precise
    *       error cause.
+   *   <li><b>Client-Side Network/Operational Errors:</b> Checked before server status codes so
+   *       client-side failures (such as {@code ConnectException}, {@code SocketTimeoutException},
+   *       or {@code DeadlineExceededException}) map to client error types (for example, {@code
+   *       "CLIENT_TIMEOUT"}, {@code "CLIENT_CONNECTION_ERROR"}, {@code
+   *       "CLIENT_AUTHENTICATION_ERROR"}, or {@code "CLIENT_REQUEST_ERROR"}).
    *   <li><b>Specific Server Error Code:</b> If no {@code ErrorInfo.reason} is available and it is
    *       not a client-side failure, but a server error code was received:
    *       <ul>
    *         <li>For HTTP: The HTTP status code (e.g., "403", "503").
    *         <li>For gRPC: The gRPC status code name (e.g., "PERMISSION_DENIED", "UNAVAILABLE").
    *       </ul>
-   *   <li><b>Client-Side Network/Operational Errors:</b> For errors occurring within the client
-   *       library or network stack, mapping to specific enum representations from {@link
-   *       ErrorType}. This includes checking the exception for diagnostic markers (e.g., {@code
-   *       ConnectException} or {@code SocketTimeoutException}).
    *   <li><b>Language-specific error type:</b> The class or struct name of the exception or error
    *       if available. This must be low-cardinality, meaning it returns the short name of the
    *       exception class (e.g. {@code "IllegalStateException"}) rather than its message.
@@ -116,7 +123,6 @@ public class ErrorTypeUtil {
    * @param error the Throwable from which to extract the error type string.
    * @return a low-cardinality string representing the specific error type
    */
-  // Requirement source: go/clo:product-requirements-v1
   public static String extractErrorType(Throwable error) {
 
     // 1. Unwrap standard wrapper exceptions if present

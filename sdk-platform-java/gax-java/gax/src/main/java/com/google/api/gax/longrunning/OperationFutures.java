@@ -40,6 +40,15 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Static utility methods for creating already-completed {@link OperationFuture} instances via
+ * {@link #immediateOperationFuture(com.google.api.gax.longrunning.OperationSnapshot)}, primarily
+ * for testing.
+ *
+ * <p>For working with live long-running operations, see <a
+ * href="https://docs.cloud.google.com/java/docs/long-running-operations">Manage long-running
+ * operations</a>.
+ */
 @NullMarked
 public class OperationFutures {
   private OperationFutures() {
@@ -47,11 +56,16 @@ public class OperationFutures {
   }
 
   /**
-   * Creates an already-completed {@code OperationFuture}, useful for testing.
+   * Creates an already-completed {@link OperationFuture}, primarily for unit tests.
    *
-   * <p>{@code completedSnapshot.isDone()} must return true. The snapshot's {@code getResponse()}
-   * and {@code getMetadata()} must be instances of {@code ResponseT} and {@code MetadataT},
-   * respectively.
+   * <p>{@code completedSnapshot.isDone()} must return {@code true}, and {@code
+   * completedSnapshot.getErrorCode()} must be non-null (using {@link StatusCode.Code#OK} for
+   * successful operations). The snapshot's {@code getResponse()} and {@code getMetadata()} must be
+   * instances of {@code ResponseT} and {@code MetadataT}, respectively. Calling {@link
+   * OperationFuture#getPollingFuture()} on the returned future throws {@code
+   * UnsupportedOperationException}.
+   *
+   * @throws IllegalArgumentException if {@code completedSnapshot.isDone()} is {@code false}
    */
   @SuppressWarnings("unchecked")
   public static final <ResponseT, MetadataT>

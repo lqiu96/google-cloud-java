@@ -33,8 +33,17 @@ import com.google.auto.value.AutoValue;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * Describes an API method transmitted over HTTP/JSON, including its full method name, HTTP verb,
+ * method type, request formatter, response parser, and optional long-running operation factories.
+ * Instances are typically constructed by generated service stubs via {@link
+ * com.google.api.gax.httpjson.ApiMethodDescriptor#newBuilder() newBuilder()} and passed to {@link
+ * HttpJsonCallSettings.Builder}.
+ *
+ * @param <RequestT> the request message type
+ * @param <ResponseT> the response message type
+ */
 @AutoValue
-/* Method descriptor for messages to be transmitted over HTTP. */
 @NullMarked
 public abstract class ApiMethodDescriptor<RequestT, ResponseT> {
   public enum MethodType {
@@ -61,6 +70,10 @@ public abstract class ApiMethodDescriptor<RequestT, ResponseT> {
 
   public abstract MethodType getType();
 
+  /**
+   * Returns a new builder with {@link #getType()} defaulting to {@link
+   * ApiMethodDescriptor.MethodType#UNARY}.
+   */
   public static <RequestT, ResponseT> Builder<RequestT, ResponseT> newBuilder() {
     return new AutoValue_ApiMethodDescriptor.Builder<RequestT, ResponseT>()
         .setType(MethodType.UNARY);

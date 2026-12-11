@@ -31,6 +31,19 @@ package com.google.api.gax.rpc;
 
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Combines {@link ResponseObserver} and {@link ClientStreamReadyObserver} for bidirectional
+ * streaming calls via {@link BidiStreamingCallable#call(com.google.api.gax.rpc.BidiStreamObserver)
+ * BidiStreamingCallable.call} when outbound flow control (backpressure) is needed.
+ *
+ * <p>If you do not need outbound readiness callbacks, prefer {@link
+ * com.google.api.gax.rpc.BidiStreamingCallable#splitCall(com.google.api.gax.rpc.ResponseObserver)
+ * BidiStreamingCallable.splitCall} for asynchronous calls or {@link BidiStreamingCallable#call()}
+ * for blocking iteration.
+ *
+ * @param <RequestT> the type of each request message
+ * @param <ResponseT> the type of each response message
+ */
 @NullMarked
 public interface BidiStreamObserver<RequestT, ResponseT>
     extends ResponseObserver<ResponseT>, ClientStreamReadyObserver<RequestT> {}

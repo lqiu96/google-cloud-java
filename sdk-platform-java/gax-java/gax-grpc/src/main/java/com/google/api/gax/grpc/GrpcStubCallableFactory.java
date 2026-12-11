@@ -45,6 +45,11 @@ import com.google.longrunning.Operation;
 import com.google.longrunning.stub.OperationsStub;
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Factory interface for creating gRPC-backed callables (unary, paged, batching, long-running
+ * operation, and streaming) used by generated service stubs. Standard implementations delegate
+ * callable construction to the static helpers in {@link GrpcCallableFactory}.
+ */
 @NullMarked
 public interface GrpcStubCallableFactory {
 
@@ -52,6 +57,9 @@ public interface GrpcStubCallableFactory {
    * Create a callable object with grpc-specific functionality. Designed for use by generated code.
    *
    * @param grpcCallSettings the gRPC call settings
+   * @param callSettings {@link UnaryCallSettings} to configure the method-level settings with
+   * @param clientContext {@link ClientContext} to use to connect to the service
+   * @return {@link UnaryCallable} callable object
    */
   <RequestT, ResponseT> UnaryCallable<RequestT, ResponseT> createUnaryCallable(
       GrpcCallSettings<RequestT, ResponseT> grpcCallSettings,
@@ -126,9 +134,10 @@ public interface GrpcStubCallableFactory {
    * generated code.
    *
    * @param grpcCallSettings the gRPC call settings
-   * @param streamingCallSettings {@link StreamingCallSettings} to configure the method-level
+   * @param streamingCallSettings {@link ServerStreamingCallSettings} to configure the method-level
    *     settings with.
    * @param clientContext {@link ClientContext} to use to connect to the service.
+   * @return {@link ServerStreamingCallable} callable object.
    */
   <RequestT, ResponseT> ServerStreamingCallable<RequestT, ResponseT> createServerStreamingCallable(
       GrpcCallSettings<RequestT, ResponseT> grpcCallSettings,

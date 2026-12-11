@@ -31,7 +31,17 @@ package com.google.api.gax.batching;
 
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Merges a newly added batch into an existing accumulated batch in a {@link ThresholdBatcher},
+ * configured via {@link ThresholdBatcher.Builder}.
+ *
+ * @param <B> the batch type being merged
+ */
 @NullMarked
 public interface BatchMerger<B> {
+  /**
+   * Merges {@code newBatch} into {@code batch} in place. {@link ThresholdBatcher} invokes this
+   * method while holding its internal lock, so implementations should be fast and non-blocking.
+   */
   void merge(B batch, B newBatch);
 }

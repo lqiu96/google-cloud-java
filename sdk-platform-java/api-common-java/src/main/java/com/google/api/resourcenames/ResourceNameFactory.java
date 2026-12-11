@@ -29,8 +29,16 @@
  */
 package com.google.api.resourcenames;
 
+/**
+ * Factory interface that parses formatted resource name strings into typed {@link ResourceName}
+ * instances following <a href="https://google.aip.dev/122">AIP-122: Resource names</a>. Modern
+ * generated {@link ResourceName} classes typically expose static {@code parse(String)} factory
+ * methods directly rather than providing a separate implementation of this interface.
+ *
+ * @param <T> the {@link ResourceName} type created by this factory
+ */
 public interface ResourceNameFactory<T extends ResourceName> {
 
-  /* Create a new ResourceName from a formatted String representing a ResourceName. */
+  /** Creates a new {@link ResourceName} from a formatted string representing a resource name. */
   T parse(String formattedString);
 }

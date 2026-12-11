@@ -34,6 +34,15 @@ import com.google.common.collect.ImmutableList;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+/**
+ * Composite key used to group batched requests into separate partitions based on ordered, immutable
+ * key components (typically returned by {@link
+ * com.google.api.gax.rpc.BatchingDescriptor#getBatchPartitionKey(Object)
+ * BatchingDescriptor.getBatchPartitionKey}).
+ *
+ * <p>{@link #hashCode()} is computed once at construction time, so mutating a key component after
+ * constructing a {@code PartitionKey} breaks equality and map lookup.
+ */
 @NullMarked
 public final class PartitionKey {
   private final ImmutableList<Object> keys;

@@ -31,9 +31,25 @@ package com.google.api.gax.batching;
 
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Combines whole request messages of type {@code RequestT} into a single batched request for {@link
+ * com.google.api.gax.rpc.BatchingDescriptor#getRequestBuilder()}. A fresh instance is created per
+ * accumulated batch.
+ *
+ * <p>This interface is distinct from {@link BatchingRequestBuilder}, which accumulates individual
+ * elements for {@link com.google.api.gax.batching.BatchingDescriptor}.
+ *
+ * @param <RequestT> the request message type
+ */
 @NullMarked
 public interface RequestBuilder<RequestT> {
+  /** Appends {@code request} into this builder's accumulated batch state. */
   void appendRequest(RequestT request);
 
+  /**
+   * Returns a combined request containing all requests appended so far. Implementations must allow
+   * this method to be called repeatedly on the same batch without clearing or mutating accumulated
+   * state.
+   */
   RequestT build();
 }
