@@ -41,7 +41,11 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>It is considered advanced usage for a user to create an OperationCallable themselves. This
  * class is intended to be created by a generated client class, and configured by instances of
- * OperationCallSettings.Builder which are exposed through the client settings class.
+ * {@link OperationCallSettings.Builder} which are exposed through the client settings class.
+ *
+ * @see OperationCallSettings
+ * @see <a href="https://docs.cloud.google.com/java/docs/long-running-operations">Manage
+ *     long-running operations</a>
  */
 @NullMarked
 public abstract class OperationCallable<RequestT, ResponseT, MetadataT> {
@@ -62,19 +66,21 @@ public abstract class OperationCallable<RequestT, ResponseT, MetadataT> {
    * Same as {@link #futureCall(Object, ApiCallContext)}, with a null context.
    *
    * @param request request
-   * @return {@link ApiFuture} for the call result
+   * @return {@link OperationFuture} for the call result
    */
   public OperationFuture<ResponseT, MetadataT> futureCall(RequestT request) {
     return futureCall(request, null);
   }
 
   /**
-   * Perform a call synchronously.
+   * Initiates the operation and blocks until polling completes.
    *
    * @param request The request to initiate the operation.
    * @param context {@link ApiCallContext} to make the call with
    * @return the call result
    * @throws ApiException if there is any bad status in the response.
+   * @throws java.util.concurrent.CancellationException if client-side polling exceeds its timeout
+   *     or max attempts (the remote operation continues running on the server).
    * @throws RuntimeException if there is any other exception unrelated to bad status.
    */
   public ResponseT call(RequestT request, ApiCallContext context) {
@@ -87,6 +93,8 @@ public abstract class OperationCallable<RequestT, ResponseT, MetadataT> {
    * @param request The request to initiate the operation.
    * @return the call result
    * @throws ApiException if there is any bad status in the response.
+   * @throws java.util.concurrent.CancellationException if client-side polling exceeds its timeout
+   *     or max attempts (the remote operation continues running on the server).
    * @throws RuntimeException if there is any other exception unrelated to bad status.
    */
   public ResponseT call(RequestT request) {
@@ -118,19 +126,27 @@ public abstract class OperationCallable<RequestT, ResponseT, MetadataT> {
   }
 
   /**
-   * Sends a cancellation request to the server for the operation with name {@code operationName}.
+   * Sends a best-effort asynchronous cancellation request to the server for the operation with name
+   * {@code operationName}. Unlike {@code OperationFuture.cancel(boolean)} (which only stops local
+   * polling), this issues a server cancellation RPC. Cancellation support is service-specific, and
+   * some APIs may return {@code UNIMPLEMENTED}.
+   *
+   * <p>The returned future completes when the server accepts the cancellation request, not
+   * necessarily when cancellation has finished. Poll the operation with {@link
+   * #resumeFutureCall(String, ApiCallContext)} to confirm the final outcome.
    *
    * @param operationName The name of the operation to cancel.
    * @param context {@link ApiCallContext} to make the call with
-   * @return the future which completes once the operation is canceled on the server side.
+   * @return a future that completes when the server accepts the cancellation request.
    */
   public abstract ApiFuture<Void> cancel(String operationName, @Nullable ApiCallContext context);
 
   /**
-   * Sends a cancellation request to the server for the operation with name {@code operationName}.
+   * Sends a best-effort asynchronous cancellation request to the server for the operation with name
+   * {@code operationName}. Same as {@link #cancel(String, ApiCallContext)}, with a null context.
    *
    * @param operationName The name of the operation to cancel.
-   * @return the future which completes once the operation is canceled on the server side.
+   * @return a future that completes when the server accepts the cancellation request.
    */
   public ApiFuture<Void> cancel(String operationName) {
     return cancel(operationName, null);

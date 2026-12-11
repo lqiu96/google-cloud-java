@@ -42,9 +42,29 @@ import java.util.logging.Logger;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Operation timed polling algorithm, which uses exponential backoff factor for determining when the
- * next polling operation should be executed. If the polling exceeds the total timeout this
- * algorithm cancels polling.
+ * Timed polling algorithm for long-running operations that uses jittered exponential backoff
+ * between poll RPCs based on a {@link RetrySettings} configuration.
+ *
+ * <p>Polling intervals and wait limits use {@code initialRetryDelayDuration}, {@code
+ * retryDelayMultiplier}, {@code maxRetryDelayDuration}, {@code totalTimeoutDuration}, and {@code
+ * maxAttempts} (a {@code maxAttempts} of {@code 0} allows unlimited polls until {@code
+ * totalTimeoutDuration} when total timeout is positive). Leaving {@code initialRpcTimeoutDuration}
+ * at {@code Duration.ZERO} defers per-poll RPC timeouts to the underlying polling stub settings,
+ * while a positive value (scaled by {@code rpcTimeoutMultiplier} up to {@code
+ * maxRpcTimeoutDuration}) sets the per-poll RPC timeout unless the caller already supplied a
+ * shorter timeout on the call context.
+ *
+ * <p>When polling exceeds {@code totalTimeoutDuration} or {@code maxAttempts}, {@code shouldRetry}
+ * logs a warning and throws {@code CancellationException}, stopping client-side polling without
+ * cancelling the remote operation on the server.
+ *
+ * @see OperationFuture
+ * @see com.google.api.gax.rpc.OperationCallSettings
+ * @see <a href="https://docs.cloud.google.com/java/docs/long-running-operations#lro_timeouts">LRO
+ *     timeouts</a>
+ * @see <a
+ *     href="https://docs.cloud.google.com/java/docs/long-running-operations#how_to_configure_lro_values">How
+ *     to configure LRO values</a>
  */
 @NullMarked
 public class OperationTimedPollAlgorithm extends ExponentialRetryAlgorithm {
@@ -57,15 +77,22 @@ public class OperationTimedPollAlgorithm extends ExponentialRetryAlgorithm {
       "https://docs.cloud.google.com/java/docs/long-running-operations";
 
   /**
-   * Creates the polling algorithm, using the default {@code NanoClock} for time computations.
+   * Creates a polling algorithm using the default {@link NanoClock} for time computations.
    *
-   * @param globalSettings the settings
+   * @param globalSettings polling schedule, timeout, and optional per-poll RPC timeout settings
    * @return timed poll algorithm
    */
   public static OperationTimedPollAlgorithm create(RetrySettings globalSettings) {
     return new OperationTimedPollAlgorithm(globalSettings, NanoClock.getDefaultClock());
   }
 
+  /**
+   * Creates a polling algorithm using a custom {@link ApiClock} for time computations.
+   *
+   * @param globalSettings polling schedule, timeout, and optional per-poll RPC timeout settings
+   * @param clock clock to use for time computations
+   * @return timed poll algorithm
+   */
   public static OperationTimedPollAlgorithm create(RetrySettings globalSettings, ApiClock clock) {
     return new OperationTimedPollAlgorithm(globalSettings, clock);
   }
@@ -75,14 +102,16 @@ public class OperationTimedPollAlgorithm extends ExponentialRetryAlgorithm {
   }
 
   /**
-   * Returns {@code true} if another poll operation should be made or throws {@link
-   * CancellationException} otherwise.
+   * Returns {@code true} if another poll operation should be made, or logs a warning and throws
+   * {@link CancellationException} to stop local polling without cancelling the remote operation on
+   * the server.
    *
    * @param nextAttemptSettings attempt settings, which will be used for the next attempt, if
    *     accepted
-   * @return {@code true} if more attempts should be made, never returns {@code false} (throws
+   * @return {@code true} if more attempts should be made; never returns {@code false} (throws
    *     {@code CancellationException} instead)
-   * @throws CancellationException if no more attempts should be made
+   * @throws CancellationException if polling has exceeded {@code totalTimeoutDuration} or {@code
+   *     maxAttempts}
    */
   @Override
   public boolean shouldRetry(TimedAttemptSettings nextAttemptSettings)
