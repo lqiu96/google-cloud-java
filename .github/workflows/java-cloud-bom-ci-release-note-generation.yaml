@@ -3,8 +3,6 @@ permissions:
 
 on:
   pull_request:
-    paths:
-      - 'release-note-generation/**'
 name: java-cloud-bom release-note-generation-test
 env:
   BUILD_SUBDIR: java-cloud-bom
@@ -27,7 +25,8 @@ jobs:
       with:
         filters: |
           library:
-            - 'java-cloud-bom/**'
+            - 'java-cloud-bom/release-note-generation/**'
+            - '.github/workflows/java-cloud-bom-ci-release-note-generation.yaml'
   test:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
@@ -46,7 +45,7 @@ jobs:
     - name: Run test in release-note-generation
       shell: bash
       run: |
-        mvn -B -ntp verify -f java-cloud-bom/release-note-generation/pom.xml
+        mvn -B -ntp verify
       working-directory: java-cloud-bom/release-note-generation
       env:
         GH_TOKEN: ${{ github.token }}
@@ -69,9 +68,8 @@ jobs:
     - name: Dry-run release-note-generation
       shell: bash
       run: |
-        mvn -B -ntp compile -f java-cloud-bom/release-note-generation/pom.xml
-        # This generates release_note.md file
-        mvn -B -ntp exec:java -f java-cloud-bom/release-note-generation/pom.xml \
+        # Generates release_note.md.
+        mvn -B -ntp compile exec:java \
             -Dlibraries-bom.version="26.2.0" \
             -Dgoogle-cloud-java.version="1.1.0"
       working-directory: java-cloud-bom/release-note-generation
