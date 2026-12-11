@@ -476,7 +476,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EchoResponse echo(EchoRequest request) {
     return echoCallable().call(request);
@@ -485,6 +487,11 @@ public class EchoClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * This method simply echoes the request. This method showcases unary RPCs.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code echo(...)} on this client for
+   * simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -540,7 +547,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EchoErrorDetailsResponse echoErrorDetails(EchoErrorDetailsRequest request) {
     return echoErrorDetailsCallable().call(request);
@@ -553,6 +562,11 @@ public class EchoClient implements BackgroundResource {
    * allow the type "google.protobuf.Any" for field paths ending in "error.details", and, at
    * run-time, the actual types for these fields must be one of the types in
    * google/rpc/error_details.proto.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code echoErrorDetails(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -604,7 +618,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final FailEchoWithDetailsResponse failEchoWithDetails(FailEchoWithDetailsRequest request) {
     return failEchoWithDetailsCallable().call(request);
@@ -617,6 +633,11 @@ public class EchoClient implements BackgroundResource {
    * (https://github.com/googleapis/googleapis/blob/master/google/rpc/error_details.proto) plus a
    * custom, Showcase-defined PoetryError. The intent of this RPC is to verify that GAPICs can
    * process these various error details and surface them to the user in an idiomatic form.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code failEchoWithDetails(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -783,7 +804,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PagedExpandPagedResponse pagedExpand(PagedExpandRequest request) {
     return pagedExpandPagedCallable().call(request);
@@ -826,6 +849,11 @@ public class EchoClient implements BackgroundResource {
   /**
    * This is similar to the Expand method but instead of returning a stream of expanded words, this
    * method returns a paged list of expanded words.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pagedExpand(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -886,7 +914,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PagedExpandResponse pagedExpandLegacy(PagedExpandLegacyRequest request) {
     return pagedExpandLegacyCallable().call(request);
@@ -896,6 +926,11 @@ public class EchoClient implements BackgroundResource {
   /**
    * This is similar to the PagedExpand except that it uses max_results instead of page_size, as
    * some legacy APIs still do. New APIs should NOT use this pattern.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pagedExpandLegacy(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -955,7 +990,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PagedExpandLegacyMappedPagedResponse pagedExpandLegacyMapped(
       PagedExpandRequest request) {
@@ -1006,6 +1043,11 @@ public class EchoClient implements BackgroundResource {
    * determined by page_token and page_size, which both refer to the word indices in the input. This
    * paging result consisting of a map of lists is a pattern used by some legacy APIs. New APIs
    * should NOT use this pattern.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pagedExpandLegacyMapped(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -1063,7 +1105,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<WaitResponse, WaitMetadata> waitAsync(WaitRequest request) {
     return waitOperationCallable().futureCall(request);
@@ -1099,6 +1143,11 @@ public class EchoClient implements BackgroundResource {
   /**
    * This method will wait for the requested amount of time and then return. This method showcases
    * how a client handles a request timeout.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code waitAsync(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -1141,7 +1190,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final BlockResponse block(BlockRequest request) {
     return blockCallable().call(request);
@@ -1151,6 +1202,11 @@ public class EchoClient implements BackgroundResource {
   /**
    * This method will block (wait) for the requested amount of time and then return the response or
    * error. This method showcases how a client handles delays or retries.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code block(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -1200,7 +1256,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLocationsPagedResponse listLocations(ListLocationsRequest request) {
     return listLocationsPagedCallable().call(request);
@@ -1242,6 +1300,11 @@ public class EchoClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists information about the supported locations for this service.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLocations(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -1297,7 +1360,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Location getLocation(GetLocationRequest request) {
     return getLocationCallable().call(request);
@@ -1306,6 +1371,11 @@ public class EchoClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets information about a location.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -1353,7 +1423,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -1364,6 +1436,11 @@ public class EchoClient implements BackgroundResource {
    * Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -1414,7 +1491,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -1424,6 +1503,11 @@ public class EchoClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. Returns an empty policy if the resource exists
    * and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *
@@ -1477,7 +1561,9 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -1491,6 +1577,11 @@ public class EchoClient implements BackgroundResource {
    * <p>Note: This operation is designed to be used for building permission-aware UIs and
    * command-line tools, not for authorization checking. This operation may "fail open" without
    * warning.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code EchoSettings}.
    *
    * <p>Sample code:
    *

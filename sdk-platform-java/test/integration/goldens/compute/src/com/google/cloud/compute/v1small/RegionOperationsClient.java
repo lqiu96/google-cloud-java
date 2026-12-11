@@ -219,7 +219,9 @@ public class RegionOperationsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param operation Name of the Operations resource to return.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Operation get(String project, String region, String operation) {
     GetRegionOperationRequest request =
@@ -255,7 +257,9 @@ public class RegionOperationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Operation get(GetRegionOperationRequest request) {
     return getCallable().call(request);
@@ -264,6 +268,11 @@ public class RegionOperationsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves the specified region-specific Operations resource.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client for
+   * simplicity, and configure retries or timeouts through {@code RegionOperationsSettings}.
    *
    * <p>Sample code:
    *
@@ -322,7 +331,9 @@ public class RegionOperationsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param operation Name of the Operations resource to return.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Operation wait(String project, String region, String operation) {
     WaitRegionOperationRequest request =
@@ -367,7 +378,9 @@ public class RegionOperationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Operation wait(WaitRegionOperationRequest request) {
     return waitCallable().call(request);
@@ -385,6 +398,11 @@ public class RegionOperationsClient implements BackgroundResource {
    * return after zero seconds. - If the default deadline is reached, there is no guarantee that the
    * operation is actually done when the method returns. Be prepared to retry if the operation is
    * not `DONE`.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code wait(...)} on this client for
+   * simplicity, and configure retries or timeouts through {@code RegionOperationsSettings}.
    *
    * <p>Sample code:
    *

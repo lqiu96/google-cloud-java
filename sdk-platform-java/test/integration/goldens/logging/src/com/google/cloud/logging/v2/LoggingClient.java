@@ -317,7 +317,9 @@ public class LoggingClient implements BackgroundResource {
    *     <p>`[LOG_ID]` must be URL-encoded. For example, `"projects/my-project-id/logs/syslog"`,
    *     `"organizations/123/logs/cloudaudit.googleapis.com%2Factivity"`.
    *     <p>For more information about log names, see [LogEntry][google.logging.v2.LogEntry].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteLog(@Nullable LogName logName) {
     DeleteLogRequest request =
@@ -358,7 +360,9 @@ public class LoggingClient implements BackgroundResource {
    *     <p>`[LOG_ID]` must be URL-encoded. For example, `"projects/my-project-id/logs/syslog"`,
    *     `"organizations/123/logs/cloudaudit.googleapis.com%2Factivity"`.
    *     <p>For more information about log names, see [LogEntry][google.logging.v2.LogEntry].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteLog(String logName) {
     DeleteLogRequest request = DeleteLogRequest.newBuilder().setLogName(logName).build();
@@ -390,7 +394,9 @@ public class LoggingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteLog(DeleteLogRequest request) {
     deleteLogCallable().call(request);
@@ -402,6 +408,11 @@ public class LoggingClient implements BackgroundResource {
    * receives new entries. Log entries written shortly before the delete operation might not be
    * deleted. Entries received after the delete operation with a timestamp before the operation will
    * be deleted.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteLog(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code LoggingSettings}.
    *
    * <p>Sample code:
    *
@@ -493,7 +504,9 @@ public class LoggingClient implements BackgroundResource {
    *     limit](https://cloud.google.com/logging/quotas) for calls to `entries.write`, you should
    *     try to include several log entries in this list, rather than calling this method for each
    *     individual log entry.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final WriteLogEntriesResponse writeLogEntries(
       @Nullable LogName logName,
@@ -577,7 +590,9 @@ public class LoggingClient implements BackgroundResource {
    *     limit](https://cloud.google.com/logging/quotas) for calls to `entries.write`, you should
    *     try to include several log entries in this list, rather than calling this method for each
    *     individual log entry.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final WriteLogEntriesResponse writeLogEntries(
       String logName,
@@ -624,7 +639,9 @@ public class LoggingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final WriteLogEntriesResponse writeLogEntries(WriteLogEntriesRequest request) {
     return writeLogEntriesCallable().call(request);
@@ -636,6 +653,11 @@ public class LoggingClient implements BackgroundResource {
    * This method is used, directly or indirectly, by the Logging agent (fluentd) and all logging
    * libraries configured to use Logging. A single request may contain log entries for a maximum of
    * 1000 different resources (projects, organizations, billing accounts or folders)
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code writeLogEntries(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code LoggingSettings}.
    *
    * <p>Sample code:
    *
@@ -719,7 +741,9 @@ public class LoggingClient implements BackgroundResource {
    *     order of increasing values of `LogEntry.timestamp` (oldest first), and the second option
    *     returns entries in order of decreasing timestamps (newest first). Entries with equal
    *     timestamps are returned in order of their `insert_id` values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogEntriesPagedResponse listLogEntries(
       List<String> resourceNames, String filter, String orderBy) {
@@ -762,7 +786,9 @@ public class LoggingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogEntriesPagedResponse listLogEntries(ListLogEntriesRequest request) {
     return listLogEntriesPagedCallable().call(request);
@@ -809,6 +835,11 @@ public class LoggingClient implements BackgroundResource {
    * Lists log entries. Use this method to retrieve log entries that originated from a
    * project/folder/organization/billing account. For ways to export log entries, see [Exporting
    * Logs](https://cloud.google.com/logging/docs/export).
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLogEntries(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code LoggingSettings}.
    *
    * <p>Sample code:
    *
@@ -873,7 +904,9 @@ public class LoggingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListMonitoredResourceDescriptorsPagedResponse listMonitoredResourceDescriptors(
       ListMonitoredResourceDescriptorsRequest request) {
@@ -916,6 +949,12 @@ public class LoggingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists the descriptors for monitored resource types used by Logging.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listMonitoredResourceDescriptors(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code LoggingSettings}.
    *
    * <p>Sample code:
    *
@@ -982,7 +1021,9 @@ public class LoggingClient implements BackgroundResource {
    *       <li>`folders/[FOLDER_ID]`
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogsPagedResponse listLogs(@Nullable BillingAccountName parent) {
     ListLogsRequest request =
@@ -1019,7 +1060,9 @@ public class LoggingClient implements BackgroundResource {
    *       <li>`folders/[FOLDER_ID]`
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogsPagedResponse listLogs(@Nullable FolderName parent) {
     ListLogsRequest request =
@@ -1056,7 +1099,9 @@ public class LoggingClient implements BackgroundResource {
    *       <li>`folders/[FOLDER_ID]`
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogsPagedResponse listLogs(@Nullable OrganizationName parent) {
     ListLogsRequest request =
@@ -1093,7 +1138,9 @@ public class LoggingClient implements BackgroundResource {
    *       <li>`folders/[FOLDER_ID]`
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogsPagedResponse listLogs(@Nullable ProjectName parent) {
     ListLogsRequest request =
@@ -1130,7 +1177,9 @@ public class LoggingClient implements BackgroundResource {
    *       <li>`folders/[FOLDER_ID]`
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogsPagedResponse listLogs(String parent) {
     ListLogsRequest request = ListLogsRequest.newBuilder().setParent(parent).build();
@@ -1165,7 +1214,9 @@ public class LoggingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogsPagedResponse listLogs(ListLogsRequest request) {
     return listLogsPagedCallable().call(request);
@@ -1208,6 +1259,11 @@ public class LoggingClient implements BackgroundResource {
   /**
    * Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have
    * entries are listed.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLogs(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code LoggingSettings}.
    *
    * <p>Sample code:
    *

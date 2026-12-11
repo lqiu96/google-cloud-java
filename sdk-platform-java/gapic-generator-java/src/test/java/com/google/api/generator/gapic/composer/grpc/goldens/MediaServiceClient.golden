@@ -176,7 +176,9 @@ public class MediaServiceClient implements BackgroundResource {
    * @param payload Supplies the payload data stream to upload. The stream is closed automatically
    *     when the upload succeeds, fails, times out, or is cancelled.
    * @param options The options to apply to this upload, or null to use defaults.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final UploadMediaResponse uploadMedia(
       UploadMediaRequest request,
@@ -211,7 +213,9 @@ public class MediaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final GetMediaMetadataResponse getMediaMetadata(GetMediaMetadataRequest request) {
     return getMediaMetadataCallable().call(request);
@@ -219,7 +223,13 @@ public class MediaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sample code:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMediaMetadata(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * MediaServiceSettings}.
+   *
+   * <p>Sample code:
    *
    * <pre>{@code
    * // This snippet has been automatically generated and should be regarded as a code template only.

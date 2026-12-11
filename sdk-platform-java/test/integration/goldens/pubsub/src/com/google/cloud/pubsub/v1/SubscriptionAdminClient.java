@@ -597,7 +597,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     the push endpoint.
    *     <p>If the subscriber never acknowledges the message, the Pub/Sub system will eventually
    *     redeliver the message.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription createSubscription(
       @Nullable SubscriptionName name,
@@ -671,7 +673,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     the push endpoint.
    *     <p>If the subscriber never acknowledges the message, the Pub/Sub system will eventually
    *     redeliver the message.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription createSubscription(
       @Nullable SubscriptionName name,
@@ -745,7 +749,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     the push endpoint.
    *     <p>If the subscriber never acknowledges the message, the Pub/Sub system will eventually
    *     redeliver the message.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription createSubscription(
       String name, @Nullable TopicName topic, PushConfig pushConfig, int ackDeadlineSeconds) {
@@ -816,7 +822,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     the push endpoint.
    *     <p>If the subscriber never acknowledges the message, the Pub/Sub system will eventually
    *     redeliver the message.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription createSubscription(
       String name, String topic, PushConfig pushConfig, int ackDeadlineSeconds) {
@@ -876,7 +884,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription createSubscription(Subscription request) {
     return createSubscriptionCallable().call(request);
@@ -894,6 +904,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * (https://cloud.google.com/pubsub/docs/admin#resource_names). The generated name is populated in
    * the returned Subscription object. Note that for REST API requests, you must specify a name in
    * the request.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSubscription(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -954,7 +970,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param subscription Required. The name of the subscription to get. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription getSubscription(@Nullable SubscriptionName subscription) {
     GetSubscriptionRequest request =
@@ -984,7 +1002,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param subscription Required. The name of the subscription to get. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription getSubscription(String subscription) {
     GetSubscriptionRequest request =
@@ -1014,7 +1034,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription getSubscription(GetSubscriptionRequest request) {
     return getSubscriptionCallable().call(request);
@@ -1023,6 +1045,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets the configuration details of a subscription.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSubscription(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1072,7 +1100,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Subscription updateSubscription(UpdateSubscriptionRequest request) {
     return updateSubscriptionCallable().call(request);
@@ -1082,6 +1112,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
   /**
    * Updates an existing subscription. Note that certain properties of a subscription, such as its
    * topic, are not modifiable.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSubscription(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1130,7 +1166,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param project Required. The name of the project in which to list subscriptions. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSubscriptionsPagedResponse listSubscriptions(@Nullable ProjectName project) {
     ListSubscriptionsRequest request =
@@ -1162,7 +1200,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param project Required. The name of the project in which to list subscriptions. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSubscriptionsPagedResponse listSubscriptions(String project) {
     ListSubscriptionsRequest request =
@@ -1196,7 +1236,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSubscriptionsPagedResponse listSubscriptions(ListSubscriptionsRequest request) {
     return listSubscriptionsPagedCallable().call(request);
@@ -1238,6 +1280,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists matching subscriptions.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listSubscriptions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1298,7 +1346,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param subscription Required. The subscription to delete. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSubscription(@Nullable SubscriptionName subscription) {
     DeleteSubscriptionRequest request =
@@ -1331,7 +1381,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param subscription Required. The subscription to delete. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSubscription(String subscription) {
     DeleteSubscriptionRequest request =
@@ -1364,7 +1416,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSubscription(DeleteSubscriptionRequest request) {
     deleteSubscriptionCallable().call(request);
@@ -1376,6 +1430,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * dropped. Calls to `Pull` after deletion will return `NOT_FOUND`. After a subscription is
    * deleted, a new one may be created with the same name, but the new one has no association with
    * the old subscription or its topic unless the same topic is specified.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSubscription(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1434,7 +1494,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     typically results in an increase in the rate of message redeliveries (that is, duplicates).
    *     The minimum deadline you can specify is 0 seconds. The maximum deadline you can specify is
    *     600 seconds (10 minutes).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void modifyAckDeadline(
       @Nullable SubscriptionName subscription, List<String> ackIds, int ackDeadlineSeconds) {
@@ -1480,7 +1542,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     typically results in an increase in the rate of message redeliveries (that is, duplicates).
    *     The minimum deadline you can specify is 0 seconds. The maximum deadline you can specify is
    *     600 seconds (10 minutes).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void modifyAckDeadline(
       String subscription, List<String> ackIds, int ackDeadlineSeconds) {
@@ -1520,7 +1584,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void modifyAckDeadline(ModifyAckDeadlineRequest request) {
     modifyAckDeadlineCallable().call(request);
@@ -1532,6 +1598,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * time is needed to process a message by the subscriber, or to make the message available for
    * redelivery if the processing was interrupted. Note that this does not modify the
    * subscription-level `ackDeadlineSeconds` used for subsequent messages.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code modifyAckDeadline(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1586,7 +1658,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     `projects/{project}/subscriptions/{sub}`.
    * @param ackIds Required. The acknowledgment ID for the messages being acknowledged that was
    *     returned by the Pub/Sub system in the `Pull` response. Must not be empty.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void acknowledge(@Nullable SubscriptionName subscription, List<String> ackIds) {
     AcknowledgeRequest request =
@@ -1624,7 +1698,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     `projects/{project}/subscriptions/{sub}`.
    * @param ackIds Required. The acknowledgment ID for the messages being acknowledged that was
    *     returned by the Pub/Sub system in the `Pull` response. Must not be empty.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void acknowledge(String subscription, List<String> ackIds) {
     AcknowledgeRequest request =
@@ -1659,7 +1735,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void acknowledge(AcknowledgeRequest request) {
     acknowledgeCallable().call(request);
@@ -1672,6 +1750,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * <p>Acknowledging a message whose ack deadline has expired may succeed, but such a message may
    * be redelivered later. Acknowledging a message more than once will not result in an error.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code acknowledge(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1721,7 +1805,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     `projects/{project}/subscriptions/{sub}`.
    * @param maxMessages Required. The maximum number of messages to return for this request. Must be
    *     a positive integer. The Pub/Sub system may return fewer than the number specified.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PullResponse pull(@Nullable SubscriptionName subscription, int maxMessages) {
     PullRequest request =
@@ -1756,7 +1842,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     `projects/{project}/subscriptions/{sub}`.
    * @param maxMessages Required. The maximum number of messages to return for this request. Must be
    *     a positive integer. The Pub/Sub system may return fewer than the number specified.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PullResponse pull(String subscription, int maxMessages) {
     PullRequest request =
@@ -1796,7 +1884,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     that users do not set this field.
    * @param maxMessages Required. The maximum number of messages to return for this request. Must be
    *     a positive integer. The Pub/Sub system may return fewer than the number specified.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PullResponse pull(
       @Nullable SubscriptionName subscription, boolean returnImmediately, int maxMessages) {
@@ -1841,7 +1931,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     that users do not set this field.
    * @param maxMessages Required. The maximum number of messages to return for this request. Must be
    *     a positive integer. The Pub/Sub system may return fewer than the number specified.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PullResponse pull(String subscription, boolean returnImmediately, int maxMessages) {
     PullRequest request =
@@ -1878,7 +1970,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PullResponse pull(PullRequest request) {
     return pullCallable().call(request);
@@ -1888,6 +1982,11 @@ public class SubscriptionAdminClient implements BackgroundResource {
   /**
    * Pulls messages from the server. The server may return `UNAVAILABLE` if there are too many
    * concurrent pull requests pending for the given subscription.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pull(...)} on this client for
+   * simplicity, and configure retries or timeouts through {@code SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1987,7 +2086,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     <p>An empty `pushConfig` indicates that the Pub/Sub system should stop pushing messages
    *     from the given subscription and allow messages to be pulled and acknowledged - effectively
    *     pausing the subscription if `Pull` or `StreamingPull` is not called.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void modifyPushConfig(
       @Nullable SubscriptionName subscription, PushConfig pushConfig) {
@@ -2029,7 +2130,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     <p>An empty `pushConfig` indicates that the Pub/Sub system should stop pushing messages
    *     from the given subscription and allow messages to be pulled and acknowledged - effectively
    *     pausing the subscription if `Pull` or `StreamingPull` is not called.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void modifyPushConfig(String subscription, PushConfig pushConfig) {
     ModifyPushConfigRequest request =
@@ -2068,7 +2171,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void modifyPushConfig(ModifyPushConfigRequest request) {
     modifyPushConfigCallable().call(request);
@@ -2082,6 +2187,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * `PushConfig`) or vice versa, or change the endpoint URL and other attributes of a push
    * subscription. Messages will accumulate for delivery continuously through the call regardless of
    * changes to the `PushConfig`.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code modifyPushConfig(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -2131,7 +2242,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param snapshot Required. The name of the snapshot to get. Format is
    *     `projects/{project}/snapshots/{snap}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot getSnapshot(@Nullable SnapshotName snapshot) {
     GetSnapshotRequest request =
@@ -2164,7 +2277,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param snapshot Required. The name of the snapshot to get. Format is
    *     `projects/{project}/snapshots/{snap}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot getSnapshot(String snapshot) {
     GetSnapshotRequest request = GetSnapshotRequest.newBuilder().setSnapshot(snapshot).build();
@@ -2196,7 +2311,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot getSnapshot(GetSnapshotRequest request) {
     return getSnapshotCallable().call(request);
@@ -2208,6 +2325,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * href="https://cloud.google.com/pubsub/docs/replay-overview"&gt;Seek&lt;/a&gt; operations, which
    * allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment
    * state of messages in an existing subscription to the state captured by a snapshot.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSnapshot(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -2258,7 +2381,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param project Required. The name of the project in which to list snapshots. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSnapshotsPagedResponse listSnapshots(@Nullable ProjectName project) {
     ListSnapshotsRequest request =
@@ -2293,7 +2418,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param project Required. The name of the project in which to list snapshots. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSnapshotsPagedResponse listSnapshots(String project) {
     ListSnapshotsRequest request = ListSnapshotsRequest.newBuilder().setProject(project).build();
@@ -2329,7 +2456,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSnapshotsPagedResponse listSnapshots(ListSnapshotsRequest request) {
     return listSnapshotsPagedCallable().call(request);
@@ -2377,6 +2506,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * https://cloud.google.com/pubsub/docs/replay-overview) operations, which allow you to manage
    * message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in
    * an existing subscription to the state captured by a snapshot.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listSnapshots(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -2455,7 +2590,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     well as: (b) Any messages published to the subscription's topic following the successful
    *     completion of the CreateSnapshot request. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot createSnapshot(
       @Nullable SnapshotName name, @Nullable SubscriptionName subscription) {
@@ -2509,7 +2646,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     well as: (b) Any messages published to the subscription's topic following the successful
    *     completion of the CreateSnapshot request. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot createSnapshot(@Nullable SnapshotName name, String subscription) {
     CreateSnapshotRequest request =
@@ -2562,7 +2701,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     well as: (b) Any messages published to the subscription's topic following the successful
    *     completion of the CreateSnapshot request. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot createSnapshot(String name, @Nullable SubscriptionName subscription) {
     CreateSnapshotRequest request =
@@ -2615,7 +2756,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *     well as: (b) Any messages published to the subscription's topic following the successful
    *     completion of the CreateSnapshot request. Format is
    *     `projects/{project}/subscriptions/{sub}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot createSnapshot(String name, String subscription) {
     CreateSnapshotRequest request =
@@ -2658,7 +2801,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot createSnapshot(CreateSnapshotRequest request) {
     return createSnapshotCallable().call(request);
@@ -2678,6 +2823,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * the [resource name format] (https://cloud.google.com/pubsub/docs/admin#resource_names). The
    * generated name is populated in the returned Snapshot object. Note that for REST API requests,
    * you must specify a name in the request.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSnapshot(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -2731,7 +2882,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Snapshot updateSnapshot(UpdateSnapshotRequest request) {
     return updateSnapshotCallable().call(request);
@@ -2743,6 +2896,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * href="https://cloud.google.com/pubsub/docs/replay-overview"&gt;Seek&lt;/a&gt; operations, which
    * allow you to manage message acknowledgments in bulk. That is, you can set the acknowledgment
    * state of messages in an existing subscription to the state captured by a snapshot.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSnapshot(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -2795,7 +2954,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param snapshot Required. The name of the snapshot to delete. Format is
    *     `projects/{project}/snapshots/{snap}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSnapshot(@Nullable SnapshotName snapshot) {
     DeleteSnapshotRequest request =
@@ -2831,7 +2992,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    *
    * @param snapshot Required. The name of the snapshot to delete. Format is
    *     `projects/{project}/snapshots/{snap}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSnapshot(String snapshot) {
     DeleteSnapshotRequest request =
@@ -2867,7 +3030,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSnapshot(DeleteSnapshotRequest request) {
     deleteSnapshotCallable().call(request);
@@ -2882,6 +3047,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * messages retained in the snapshot are immediately dropped. After a snapshot is deleted, a new
    * one may be created with the same name, but the new one has no association with the old snapshot
    * or its subscription, unless the same subscription is specified.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSnapshot(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -2934,7 +3105,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SeekResponse seek(SeekRequest request) {
     return seekCallable().call(request);
@@ -2948,6 +3121,11 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * message acknowledgments in bulk. That is, you can set the acknowledgment state of messages in
    * an existing subscription to the state captured by a snapshot. Note that both the subscription
    * and the snapshot must be on the same topic.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code seek(...)} on this client for
+   * simplicity, and configure retries or timeouts through {@code SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -2998,7 +3176,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -3009,6 +3189,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -3059,7 +3245,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -3069,6 +3257,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -3122,7 +3316,9 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -3136,6 +3332,12 @@ public class SubscriptionAdminClient implements BackgroundResource {
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
    * warning.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SubscriptionAdminSettings}.
    *
    * <p>Sample code:
    *

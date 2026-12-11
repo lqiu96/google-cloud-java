@@ -556,7 +556,9 @@ public class MessagingClient implements BackgroundResource {
    *
    * @param displayName The human readable name of the chat room.
    * @param description The description of the chat room.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Room createRoom(String displayName, String description) {
     CreateRoomRequest request =
@@ -587,7 +589,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Room createRoom(CreateRoomRequest request) {
     return createRoomCallable().call(request);
@@ -596,6 +600,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a room.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRoom(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -637,7 +646,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested room.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Room getRoom(@Nullable RoomName name) {
     GetRoomRequest request =
@@ -664,7 +675,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested room.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Room getRoom(String name) {
     GetRoomRequest request = GetRoomRequest.newBuilder().setName(name).build();
@@ -691,7 +704,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Room getRoom(GetRoomRequest request) {
     return getRoomCallable().call(request);
@@ -700,6 +715,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves the Room with the given resource name.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRoom(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -745,7 +765,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Room updateRoom(UpdateRoomRequest request) {
     return updateRoomCallable().call(request);
@@ -754,6 +776,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a room.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRoom(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -798,7 +825,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested room.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteRoom(@Nullable RoomName name) {
     DeleteRoomRequest request =
@@ -825,7 +854,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested room.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteRoom(String name) {
     DeleteRoomRequest request = DeleteRoomRequest.newBuilder().setName(name).build();
@@ -852,7 +883,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteRoom(DeleteRoomRequest request) {
     deleteRoomCallable().call(request);
@@ -861,6 +894,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a room and all of its blurbs.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRoom(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -908,7 +946,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListRoomsPagedResponse listRooms(ListRoomsRequest request) {
     return listRoomsPagedCallable().call(request);
@@ -947,6 +987,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists all chat rooms.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listRooms(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -1006,7 +1051,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param image The image content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(
       @Nullable ProfileName parent, @Nullable UserName user, ByteString image) {
@@ -1047,7 +1094,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param text The textual content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(
       @Nullable ProfileName parent, @Nullable UserName user, String text) {
@@ -1088,7 +1137,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param image The image content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(@Nullable ProfileName parent, String user, ByteString image) {
     CreateBlurbRequest request =
@@ -1124,7 +1175,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param text The textual content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(@Nullable ProfileName parent, String user, String text) {
     CreateBlurbRequest request =
@@ -1160,7 +1213,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param image The image content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(
       @Nullable RoomName parent, @Nullable UserName user, ByteString image) {
@@ -1201,7 +1256,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param text The textual content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(@Nullable RoomName parent, @Nullable UserName user, String text) {
     CreateBlurbRequest request =
@@ -1241,7 +1298,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param image The image content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(@Nullable RoomName parent, String user, ByteString image) {
     CreateBlurbRequest request =
@@ -1277,7 +1336,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param text The textual content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(@Nullable RoomName parent, String user, String text) {
     CreateBlurbRequest request =
@@ -1313,7 +1374,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param image The image content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(String parent, @Nullable UserName user, ByteString image) {
     CreateBlurbRequest request =
@@ -1353,7 +1416,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param text The textual content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(String parent, @Nullable UserName user, String text) {
     CreateBlurbRequest request =
@@ -1393,7 +1458,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param image The image content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(String parent, String user, ByteString image) {
     CreateBlurbRequest request =
@@ -1429,7 +1496,9 @@ public class MessagingClient implements BackgroundResource {
    *     to.
    * @param user The resource name of the blurb's author.
    * @param text The textual content of this blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(String parent, String user, String text) {
     CreateBlurbRequest request =
@@ -1464,7 +1533,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb createBlurb(CreateBlurbRequest request) {
     return createBlurbCallable().call(request);
@@ -1474,6 +1545,11 @@ public class MessagingClient implements BackgroundResource {
   /**
    * Creates a blurb. If the parent is a room, the blurb is understood to be a message in that room.
    * If the parent is a profile, the blurb is understood to be a post on the profile.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBlurb(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -1518,7 +1594,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb getBlurb(@Nullable BlurbName name) {
     GetBlurbRequest request =
@@ -1546,7 +1624,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb getBlurb(String name) {
     GetBlurbRequest request = GetBlurbRequest.newBuilder().setName(name).build();
@@ -1575,7 +1655,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb getBlurb(GetBlurbRequest request) {
     return getBlurbCallable().call(request);
@@ -1584,6 +1666,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves the Blurb with the given resource name.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBlurb(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -1631,7 +1718,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Blurb updateBlurb(UpdateBlurbRequest request) {
     return updateBlurbCallable().call(request);
@@ -1640,6 +1729,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a blurb.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBlurb(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -1684,7 +1778,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBlurb(@Nullable BlurbName name) {
     DeleteBlurbRequest request =
@@ -1712,7 +1808,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested blurb.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBlurb(String name) {
     DeleteBlurbRequest request = DeleteBlurbRequest.newBuilder().setName(name).build();
@@ -1741,7 +1839,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBlurb(DeleteBlurbRequest request) {
     deleteBlurbCallable().call(request);
@@ -1750,6 +1850,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a blurb.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBlurb(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -1795,7 +1900,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent The resource name of the requested room or profile who blurbs to list.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBlurbsPagedResponse listBlurbs(@Nullable ProfileName parent) {
     ListBlurbsRequest request =
@@ -1824,7 +1931,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent The resource name of the requested room or profile who blurbs to list.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBlurbsPagedResponse listBlurbs(@Nullable RoomName parent) {
     ListBlurbsRequest request =
@@ -1853,7 +1962,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent The resource name of the requested room or profile who blurbs to list.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBlurbsPagedResponse listBlurbs(String parent) {
     ListBlurbsRequest request = ListBlurbsRequest.newBuilder().setParent(parent).build();
@@ -1886,7 +1997,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBlurbsPagedResponse listBlurbs(ListBlurbsRequest request) {
     return listBlurbsPagedCallable().call(request);
@@ -1926,6 +2039,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists blurbs for a specific chat room or user profile depending on the parent resource name.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBlurbs(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -1986,7 +2104,9 @@ public class MessagingClient implements BackgroundResource {
    *     and all profiles.
    * @param query The query used to search for blurbs containing to words of this string. Only posts
    *     that contain an exact match of a queried word will be returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<SearchBlurbsResponse, SearchBlurbsMetadata> searchBlurbsAsync(
       @Nullable ProfileName parent, String query) {
@@ -2023,7 +2143,9 @@ public class MessagingClient implements BackgroundResource {
    *     and all profiles.
    * @param query The query used to search for blurbs containing to words of this string. Only posts
    *     that contain an exact match of a queried word will be returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<SearchBlurbsResponse, SearchBlurbsMetadata> searchBlurbsAsync(
       @Nullable RoomName parent, String query) {
@@ -2060,7 +2182,9 @@ public class MessagingClient implements BackgroundResource {
    *     and all profiles.
    * @param query The query used to search for blurbs containing to words of this string. Only posts
    *     that contain an exact match of a queried word will be returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<SearchBlurbsResponse, SearchBlurbsMetadata> searchBlurbsAsync(
       String parent, String query) {
@@ -2096,7 +2220,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<SearchBlurbsResponse, SearchBlurbsMetadata> searchBlurbsAsync(
       SearchBlurbsRequest request) {
@@ -2142,6 +2268,12 @@ public class MessagingClient implements BackgroundResource {
    * This method searches through all blurbs across all rooms and profiles for blurbs containing to
    * words found in the query. Only posts that contain an exact match of a queried word will be
    * returned.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchBlurbsAsync(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -2304,7 +2436,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLocationsPagedResponse listLocations(ListLocationsRequest request) {
     return listLocationsPagedCallable().call(request);
@@ -2346,6 +2480,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists information about the supported locations for this service.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLocations(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -2401,7 +2540,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Location getLocation(GetLocationRequest request) {
     return getLocationCallable().call(request);
@@ -2410,6 +2551,11 @@ public class MessagingClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets information about a location.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -2457,7 +2603,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -2468,6 +2616,11 @@ public class MessagingClient implements BackgroundResource {
    * Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -2518,7 +2671,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -2528,6 +2683,11 @@ public class MessagingClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. Returns an empty policy if the resource exists
    * and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MessagingSettings}.
    *
    * <p>Sample code:
    *
@@ -2581,7 +2741,9 @@ public class MessagingClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -2595,6 +2757,12 @@ public class MessagingClient implements BackgroundResource {
    * <p>Note: This operation is designed to be used for building permission-aware UIs and
    * command-line tools, not for authorization checking. This operation may "fail open" without
    * warning.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * MessagingSettings}.
    *
    * <p>Sample code:
    *

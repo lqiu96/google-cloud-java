@@ -727,7 +727,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/locations/[LOCATION_ID]"
    *     <p>Note: The locations portion of the resource must be specified, but supplying the
    *     character `-` in place of [LOCATION_ID] will return all buckets.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(@Nullable BillingAccountLocationName parent) {
     ListBucketsRequest request =
@@ -764,7 +766,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/locations/[LOCATION_ID]"
    *     <p>Note: The locations portion of the resource must be specified, but supplying the
    *     character `-` in place of [LOCATION_ID] will return all buckets.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(@Nullable FolderLocationName parent) {
     ListBucketsRequest request =
@@ -801,7 +805,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/locations/[LOCATION_ID]"
    *     <p>Note: The locations portion of the resource must be specified, but supplying the
    *     character `-` in place of [LOCATION_ID] will return all buckets.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(@Nullable LocationName parent) {
     ListBucketsRequest request =
@@ -838,7 +844,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/locations/[LOCATION_ID]"
    *     <p>Note: The locations portion of the resource must be specified, but supplying the
    *     character `-` in place of [LOCATION_ID] will return all buckets.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(@Nullable OrganizationLocationName parent) {
     ListBucketsRequest request =
@@ -875,7 +883,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/locations/[LOCATION_ID]"
    *     <p>Note: The locations portion of the resource must be specified, but supplying the
    *     character `-` in place of [LOCATION_ID] will return all buckets.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(String parent) {
     ListBucketsRequest request = ListBucketsRequest.newBuilder().setParent(parent).build();
@@ -908,7 +918,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(ListBucketsRequest request) {
     return listBucketsPagedCallable().call(request);
@@ -949,6 +961,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists log buckets.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBuckets(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1008,7 +1025,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogBucket getBucket(GetBucketRequest request) {
     return getBucketCallable().call(request);
@@ -1017,6 +1036,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets a log bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1068,7 +1092,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogBucket createBucket(CreateBucketRequest request) {
     return createBucketCallable().call(request);
@@ -1078,6 +1104,11 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a log bucket that can be used to store log entries. After a bucket has been created,
    * the bucket's location cannot be changed.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1139,7 +1170,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogBucket updateBucket(UpdateBucketRequest request) {
     return updateBucketCallable().call(request);
@@ -1157,6 +1190,11 @@ public class ConfigClient implements BackgroundResource {
    * be returned.
    *
    * <p>After a bucket has been created, the bucket's location cannot be changed.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1212,7 +1250,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBucket(DeleteBucketRequest request) {
     deleteBucketCallable().call(request);
@@ -1224,6 +1264,11 @@ public class ConfigClient implements BackgroundResource {
    *
    * <p>Changes the bucket's `lifecycle_state` to the `DELETE_REQUESTED` state. After 7 days, the
    * bucket will be purged and all log entries in the bucket will be permanently deleted.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1275,7 +1320,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void undeleteBucket(UndeleteBucketRequest request) {
     undeleteBucketCallable().call(request);
@@ -1285,6 +1332,11 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Undeletes a log bucket. A bucket that has been deleted can be undeleted within the grace period
    * of 7 days.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code undeleteBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1333,7 +1385,9 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param parent Required. The bucket whose views are to be listed:
    *     <p>"projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListViewsPagedResponse listViews(String parent) {
     ListViewsRequest request = ListViewsRequest.newBuilder().setParent(parent).build();
@@ -1366,7 +1420,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListViewsPagedResponse listViews(ListViewsRequest request) {
     return listViewsPagedCallable().call(request);
@@ -1406,6 +1462,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists views on a log bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listViews(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1466,7 +1527,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogView getView(GetViewRequest request) {
     return getViewCallable().call(request);
@@ -1475,6 +1538,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets a view on a log bucket..
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getView(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1526,7 +1594,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogView createView(CreateViewRequest request) {
     return createViewCallable().call(request);
@@ -1535,6 +1605,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a view over log entries in a log bucket. A bucket may contain a maximum of 30 views.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createView(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1588,7 +1663,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogView updateView(UpdateViewRequest request) {
     return updateViewCallable().call(request);
@@ -1600,6 +1677,11 @@ public class ConfigClient implements BackgroundResource {
    * with values from the new view: `filter`. If an `UNAVAILABLE` error is returned, this indicates
    * that system is not in a state where it can update the view. If this occurs, please try again in
    * a few minutes.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateView(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1653,7 +1735,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteView(DeleteViewRequest request) {
     deleteViewCallable().call(request);
@@ -1664,6 +1748,11 @@ public class ConfigClient implements BackgroundResource {
    * Deletes a view on a log bucket. If an `UNAVAILABLE` error is returned, this indicates that
    * system is not in a state where it can delete the view. If this occurs, please try again in a
    * few minutes.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteView(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1714,7 +1803,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose sinks are to be listed:
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSinksPagedResponse listSinks(@Nullable BillingAccountName parent) {
     ListSinksRequest request =
@@ -1745,7 +1836,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose sinks are to be listed:
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSinksPagedResponse listSinks(@Nullable FolderName parent) {
     ListSinksRequest request =
@@ -1776,7 +1869,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose sinks are to be listed:
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSinksPagedResponse listSinks(@Nullable OrganizationName parent) {
     ListSinksRequest request =
@@ -1807,7 +1902,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose sinks are to be listed:
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSinksPagedResponse listSinks(@Nullable ProjectName parent) {
     ListSinksRequest request =
@@ -1838,7 +1935,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose sinks are to be listed:
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSinksPagedResponse listSinks(String parent) {
     ListSinksRequest request = ListSinksRequest.newBuilder().setParent(parent).build();
@@ -1871,7 +1970,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSinksPagedResponse listSinks(ListSinksRequest request) {
     return listSinksPagedCallable().call(request);
@@ -1911,6 +2012,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists sinks.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listSinks(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -1971,7 +2077,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/sinks/[SINK_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/sinks/my-sink"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink getSink(@Nullable LogSinkName sinkName) {
     GetSinkRequest request =
@@ -2006,7 +2114,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/sinks/[SINK_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/sinks/my-sink"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink getSink(String sinkName) {
     GetSinkRequest request = GetSinkRequest.newBuilder().setSinkName(sinkName).build();
@@ -2035,7 +2145,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink getSink(GetSinkRequest request) {
     return getSinkCallable().call(request);
@@ -2044,6 +2156,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets a sink.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSink(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -2097,7 +2214,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-project"` `"organizations/123456789"`
    * @param sink Required. The new sink, whose `name` parameter is a sink identifier that is not
    *     already in use.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink createSink(@Nullable BillingAccountName parent, LogSink sink) {
     CreateSinkRequest request =
@@ -2137,7 +2256,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-project"` `"organizations/123456789"`
    * @param sink Required. The new sink, whose `name` parameter is a sink identifier that is not
    *     already in use.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink createSink(@Nullable FolderName parent, LogSink sink) {
     CreateSinkRequest request =
@@ -2177,7 +2298,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-project"` `"organizations/123456789"`
    * @param sink Required. The new sink, whose `name` parameter is a sink identifier that is not
    *     already in use.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink createSink(@Nullable OrganizationName parent, LogSink sink) {
     CreateSinkRequest request =
@@ -2217,7 +2340,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-project"` `"organizations/123456789"`
    * @param sink Required. The new sink, whose `name` parameter is a sink identifier that is not
    *     already in use.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink createSink(@Nullable ProjectName parent, LogSink sink) {
     CreateSinkRequest request =
@@ -2257,7 +2382,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-project"` `"organizations/123456789"`
    * @param sink Required. The new sink, whose `name` parameter is a sink identifier that is not
    *     already in use.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink createSink(String parent, LogSink sink) {
     CreateSinkRequest request =
@@ -2292,7 +2419,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink createSink(CreateSinkRequest request) {
     return createSinkCallable().call(request);
@@ -2304,6 +2433,11 @@ public class ConfigClient implements BackgroundResource {
    * newly-ingested log entries begins immediately, unless the sink's `writer_identity` is not
    * permitted to write to the destination. A sink can export log entries only from the resource
    * owning the sink.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSink(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -2363,7 +2497,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-project/sinks/my-sink"`
    * @param sink Required. The updated sink, whose name is the same identifier that appears as part
    *     of `sink_name`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink updateSink(@Nullable LogSinkName sinkName, LogSink sink) {
     UpdateSinkRequest request =
@@ -2407,7 +2543,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-project/sinks/my-sink"`
    * @param sink Required. The updated sink, whose name is the same identifier that appears as part
    *     of `sink_name`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink updateSink(String sinkName, LogSink sink) {
     UpdateSinkRequest request =
@@ -2460,7 +2598,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>For a detailed `FieldMask` definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMask
    *     <p>For example: `updateMask=filter`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink updateSink(
       @Nullable LogSinkName sinkName, LogSink sink, FieldMask updateMask) {
@@ -2518,7 +2658,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>For a detailed `FieldMask` definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMask
    *     <p>For example: `updateMask=filter`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink updateSink(String sinkName, LogSink sink, FieldMask updateMask) {
     UpdateSinkRequest request =
@@ -2559,7 +2701,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogSink updateSink(UpdateSinkRequest request) {
     return updateSinkCallable().call(request);
@@ -2572,6 +2716,11 @@ public class ConfigClient implements BackgroundResource {
    *
    * <p>The updated sink might also have a new `writer_identity`; see the `unique_writer_identity`
    * field.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSink(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -2626,7 +2775,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/sinks/[SINK_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/sinks/my-sink"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSink(@Nullable LogSinkName sinkName) {
     DeleteSinkRequest request =
@@ -2663,7 +2814,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/sinks/[SINK_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/sinks/my-sink"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSink(String sinkName) {
     DeleteSinkRequest request = DeleteSinkRequest.newBuilder().setSinkName(sinkName).build();
@@ -2693,7 +2846,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSink(DeleteSinkRequest request) {
     deleteSinkCallable().call(request);
@@ -2703,6 +2858,11 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a sink. If the sink has a unique `writer_identity`, then that service account is also
    * deleted.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSink(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -2750,7 +2910,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose exclusions are to be listed.
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListExclusionsPagedResponse listExclusions(@Nullable BillingAccountName parent) {
     ListExclusionsRequest request =
@@ -2783,7 +2945,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose exclusions are to be listed.
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListExclusionsPagedResponse listExclusions(@Nullable FolderName parent) {
     ListExclusionsRequest request =
@@ -2816,7 +2980,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose exclusions are to be listed.
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListExclusionsPagedResponse listExclusions(@Nullable OrganizationName parent) {
     ListExclusionsRequest request =
@@ -2849,7 +3015,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose exclusions are to be listed.
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListExclusionsPagedResponse listExclusions(@Nullable ProjectName parent) {
     ListExclusionsRequest request =
@@ -2882,7 +3050,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent resource whose exclusions are to be listed.
    *     <p>"projects/[PROJECT_ID]" "organizations/[ORGANIZATION_ID]"
    *     "billingAccounts/[BILLING_ACCOUNT_ID]" "folders/[FOLDER_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListExclusionsPagedResponse listExclusions(String parent) {
     ListExclusionsRequest request = ListExclusionsRequest.newBuilder().setParent(parent).build();
@@ -2915,7 +3085,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListExclusionsPagedResponse listExclusions(ListExclusionsRequest request) {
     return listExclusionsPagedCallable().call(request);
@@ -2957,6 +3129,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists all the exclusions on the _Default sink in a parent resource.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listExclusions(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3018,7 +3195,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/exclusions/[EXCLUSION_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/exclusions/my-exclusion"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion getExclusion(@Nullable LogExclusionName name) {
     GetExclusionRequest request =
@@ -3051,7 +3230,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/exclusions/[EXCLUSION_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/exclusions/my-exclusion"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion getExclusion(String name) {
     GetExclusionRequest request = GetExclusionRequest.newBuilder().setName(name).build();
@@ -3081,7 +3262,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion getExclusion(GetExclusionRequest request) {
     return getExclusionCallable().call(request);
@@ -3090,6 +3273,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets the description of an exclusion in the _Default sink.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExclusion(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3142,7 +3330,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-logging-project"` `"organizations/123456789"`
    * @param exclusion Required. The new exclusion, whose `name` parameter is an exclusion name that
    *     is not already used in the parent resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion createExclusion(
       @Nullable BillingAccountName parent, LogExclusion exclusion) {
@@ -3181,7 +3371,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-logging-project"` `"organizations/123456789"`
    * @param exclusion Required. The new exclusion, whose `name` parameter is an exclusion name that
    *     is not already used in the parent resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion createExclusion(@Nullable FolderName parent, LogExclusion exclusion) {
     CreateExclusionRequest request =
@@ -3219,7 +3411,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-logging-project"` `"organizations/123456789"`
    * @param exclusion Required. The new exclusion, whose `name` parameter is an exclusion name that
    *     is not already used in the parent resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion createExclusion(
       @Nullable OrganizationName parent, LogExclusion exclusion) {
@@ -3258,7 +3452,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-logging-project"` `"organizations/123456789"`
    * @param exclusion Required. The new exclusion, whose `name` parameter is an exclusion name that
    *     is not already used in the parent resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion createExclusion(@Nullable ProjectName parent, LogExclusion exclusion) {
     CreateExclusionRequest request =
@@ -3296,7 +3492,9 @@ public class ConfigClient implements BackgroundResource {
    *     <p>`"projects/my-logging-project"` `"organizations/123456789"`
    * @param exclusion Required. The new exclusion, whose `name` parameter is an exclusion name that
    *     is not already used in the parent resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion createExclusion(String parent, LogExclusion exclusion) {
     CreateExclusionRequest request =
@@ -3328,7 +3526,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion createExclusion(CreateExclusionRequest request) {
     return createExclusionCallable().call(request);
@@ -3338,6 +3538,11 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a new exclusion in the _Default sink in a specified parent resource. Only log entries
    * belonging to that resource can be excluded. You can have up to 10 exclusions in a resource.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createExclusion(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3398,7 +3603,9 @@ public class ConfigClient implements BackgroundResource {
    *     mentioned in `update_mask` are not changed and are ignored in the request.
    *     <p>For example, to change the filter and description of an exclusion, specify an
    *     `update_mask` of `"filter,description"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion updateExclusion(
       @Nullable LogExclusionName name, LogExclusion exclusion, FieldMask updateMask) {
@@ -3446,7 +3653,9 @@ public class ConfigClient implements BackgroundResource {
    *     mentioned in `update_mask` are not changed and are ignored in the request.
    *     <p>For example, to change the filter and description of an exclusion, specify an
    *     `update_mask` of `"filter,description"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion updateExclusion(
       String name, LogExclusion exclusion, FieldMask updateMask) {
@@ -3484,7 +3693,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogExclusion updateExclusion(UpdateExclusionRequest request) {
     return updateExclusionCallable().call(request);
@@ -3493,6 +3704,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Changes one or more properties of an existing exclusion in the _Default sink.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateExclusion(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3545,7 +3761,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/exclusions/[EXCLUSION_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/exclusions/my-exclusion"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteExclusion(@Nullable LogExclusionName name) {
     DeleteExclusionRequest request =
@@ -3578,7 +3796,9 @@ public class ConfigClient implements BackgroundResource {
    *     "folders/[FOLDER_ID]/exclusions/[EXCLUSION_ID]"
    *     <p>For example:
    *     <p>`"projects/my-project/exclusions/my-exclusion"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteExclusion(String name) {
     DeleteExclusionRequest request = DeleteExclusionRequest.newBuilder().setName(name).build();
@@ -3608,7 +3828,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteExclusion(DeleteExclusionRequest request) {
     deleteExclusionCallable().call(request);
@@ -3617,6 +3839,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes an exclusion in the _Default sink.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteExclusion(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3671,7 +3898,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CmekSettings getCmekSettings(GetCmekSettingsRequest request) {
     return getCmekSettingsCallable().call(request);
@@ -3687,6 +3916,11 @@ public class ConfigClient implements BackgroundResource {
    *
    * <p>See [Enabling CMEK for Log
    * Router](https://cloud.google.com/logging/docs/routing/managed-encryption) for more information.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCmekSettings(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3747,7 +3981,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CmekSettings updateCmekSettings(UpdateCmekSettingsRequest request) {
     return updateCmekSettingsCallable().call(request);
@@ -3768,6 +4004,11 @@ public class ConfigClient implements BackgroundResource {
    *
    * <p>See [Enabling CMEK for Log
    * Router](https://cloud.google.com/logging/docs/routing/managed-encryption) for more information.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCmekSettings(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3830,7 +4071,9 @@ public class ConfigClient implements BackgroundResource {
    *     organizations and billing accounts. Currently it can only be configured for organizations.
    *     Once configured for an organization, it applies to all projects and folders in the Google
    *     Cloud organization.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Settings getSettings(@Nullable SettingsName name) {
     GetSettingsRequest request =
@@ -3873,7 +4116,9 @@ public class ConfigClient implements BackgroundResource {
    *     organizations and billing accounts. Currently it can only be configured for organizations.
    *     Once configured for an organization, it applies to all projects and folders in the Google
    *     Cloud organization.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Settings getSettings(String name) {
     GetSettingsRequest request = GetSettingsRequest.newBuilder().setName(name).build();
@@ -3910,7 +4155,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Settings getSettings(GetSettingsRequest request) {
     return getSettingsCallable().call(request);
@@ -3927,6 +4174,11 @@ public class ConfigClient implements BackgroundResource {
    *
    * <p>See [Enabling CMEK for Log
    * Router](https://cloud.google.com/logging/docs/routing/managed-encryption) for more information.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSettings(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -3991,7 +4243,9 @@ public class ConfigClient implements BackgroundResource {
    *     fields cannot be updated.
    *     <p>See [FieldMask][google.protobuf.FieldMask] for more information.
    *     <p>For example: `"updateMask=kmsKeyName"`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Settings updateSettings(Settings settings, FieldMask updateMask) {
     UpdateSettingsRequest request =
@@ -4035,7 +4289,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Settings updateSettings(UpdateSettingsRequest request) {
     return updateSettingsCallable().call(request);
@@ -4056,6 +4312,11 @@ public class ConfigClient implements BackgroundResource {
    *
    * <p>See [Enabling CMEK for Log
    * Router](https://cloud.google.com/logging/docs/routing/managed-encryption) for more information.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSettings(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *
@@ -4106,7 +4367,9 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<CopyLogEntriesResponse, CopyLogEntriesMetadata> copyLogEntriesAsync(
       CopyLogEntriesRequest request) {
@@ -4148,6 +4411,11 @@ public class ConfigClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Copies a set of log entries from a log bucket to a Cloud Storage bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code copyLogEntriesAsync(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code ConfigSettings}.
    *
    * <p>Sample code:
    *

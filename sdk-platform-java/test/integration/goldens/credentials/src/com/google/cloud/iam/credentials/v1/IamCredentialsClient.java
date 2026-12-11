@@ -300,7 +300,9 @@ public class IamCredentialsClient implements BackgroundResource {
    * @param lifetime The desired lifetime duration of the access token in seconds. Must be set to a
    *     value less than or equal to 3600 (1 hour). If a value is not specified, the token's
    *     lifetime will be set to a default value of one hour.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final GenerateAccessTokenResponse generateAccessToken(
       @Nullable ServiceAccountName name,
@@ -357,7 +359,9 @@ public class IamCredentialsClient implements BackgroundResource {
    * @param lifetime The desired lifetime duration of the access token in seconds. Must be set to a
    *     value less than or equal to 3600 (1 hour). If a value is not specified, the token's
    *     lifetime will be set to a default value of one hour.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final GenerateAccessTokenResponse generateAccessToken(
       String name, List<String> delegates, List<String> scope, Duration lifetime) {
@@ -396,7 +400,9 @@ public class IamCredentialsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final GenerateAccessTokenResponse generateAccessToken(GenerateAccessTokenRequest request) {
     return generateAccessTokenCallable().call(request);
@@ -405,6 +411,12 @@ public class IamCredentialsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Generates an OAuth 2.0 access token for a service account.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateAccessToken(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * IamCredentialsSettings}.
    *
    * <p>Sample code:
    *
@@ -472,7 +484,9 @@ public class IamCredentialsClient implements BackgroundResource {
    *     token grants access to.
    * @param includeEmail Include the service account email in the token. If set to `true`, the token
    *     will contain `email` and `email_verified` claims.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final GenerateIdTokenResponse generateIdToken(
       @Nullable ServiceAccountName name,
@@ -527,7 +541,9 @@ public class IamCredentialsClient implements BackgroundResource {
    *     token grants access to.
    * @param includeEmail Include the service account email in the token. If set to `true`, the token
    *     will contain `email` and `email_verified` claims.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final GenerateIdTokenResponse generateIdToken(
       String name, List<String> delegates, String audience, boolean includeEmail) {
@@ -566,7 +582,9 @@ public class IamCredentialsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final GenerateIdTokenResponse generateIdToken(GenerateIdTokenRequest request) {
     return generateIdTokenCallable().call(request);
@@ -575,6 +593,12 @@ public class IamCredentialsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Generates an OpenID Connect ID token for a service account.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateIdToken(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * IamCredentialsSettings}.
    *
    * <p>Sample code:
    *
@@ -637,7 +661,9 @@ public class IamCredentialsClient implements BackgroundResource {
    *     `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is
    *     required; replacing it with a project ID is invalid.
    * @param payload Required. The bytes to sign.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SignBlobResponse signBlob(
       @Nullable ServiceAccountName name, List<String> delegates, ByteString payload) {
@@ -683,7 +709,9 @@ public class IamCredentialsClient implements BackgroundResource {
    *     `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is
    *     required; replacing it with a project ID is invalid.
    * @param payload Required. The bytes to sign.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SignBlobResponse signBlob(String name, List<String> delegates, ByteString payload) {
     SignBlobRequest request =
@@ -719,7 +747,9 @@ public class IamCredentialsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SignBlobResponse signBlob(SignBlobRequest request) {
     return signBlobCallable().call(request);
@@ -728,6 +758,11 @@ public class IamCredentialsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Signs a blob using a service account's system-managed private key.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signBlob(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code IamCredentialsSettings}.
    *
    * <p>Sample code:
    *
@@ -788,7 +823,9 @@ public class IamCredentialsClient implements BackgroundResource {
    *     `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is
    *     required; replacing it with a project ID is invalid.
    * @param payload Required. The JWT payload to sign: a JSON object that contains a JWT Claims Set.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SignJwtResponse signJwt(
       @Nullable ServiceAccountName name, List<String> delegates, String payload) {
@@ -834,7 +871,9 @@ public class IamCredentialsClient implements BackgroundResource {
    *     `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is
    *     required; replacing it with a project ID is invalid.
    * @param payload Required. The JWT payload to sign: a JSON object that contains a JWT Claims Set.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SignJwtResponse signJwt(String name, List<String> delegates, String payload) {
     SignJwtRequest request =
@@ -870,7 +909,9 @@ public class IamCredentialsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SignJwtResponse signJwt(SignJwtRequest request) {
     return signJwtCallable().call(request);
@@ -879,6 +920,11 @@ public class IamCredentialsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Signs a JWT using a service account's system-managed private key.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signJwt(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code IamCredentialsSettings}.
    *
    * <p>Sample code:
    *

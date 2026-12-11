@@ -448,7 +448,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataBody(RepeatRequest request) {
     return repeatDataBodyCallable().call(request);
@@ -458,6 +460,11 @@ public class ComplianceClient implements BackgroundResource {
   /**
    * This method echoes the ComplianceData request. This method exercises sending the entire request
    * object in the REST body.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBody(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -524,7 +531,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataBodyInfo(RepeatRequest request) {
     return repeatDataBodyInfoCallable().call(request);
@@ -534,6 +543,12 @@ public class ComplianceClient implements BackgroundResource {
   /**
    * This method echoes the ComplianceData request. This method exercises sending the a message-type
    * field in the REST body. Per AIP-127, only top-level, non-repeated fields can be sent this way.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBodyInfo(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -600,7 +615,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataQuery(RepeatRequest request) {
     return repeatDataQueryCallable().call(request);
@@ -610,6 +627,11 @@ public class ComplianceClient implements BackgroundResource {
   /**
    * This method echoes the ComplianceData request. This method exercises sending all request fields
    * as query parameters.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataQuery(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -677,7 +699,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataSimplePath(RepeatRequest request) {
     return repeatDataSimplePathCallable().call(request);
@@ -688,6 +712,12 @@ public class ComplianceClient implements BackgroundResource {
    * This method echoes the ComplianceData request. This method exercises sending some parameters as
    * "simple" path variables (i.e., of the form "/bar/{foo}" rather than "/{foo=bar/&#42;}"), and
    * the rest as query parameters.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataSimplePath(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -753,7 +783,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataPathResource(RepeatRequest request) {
     return repeatDataPathResourceCallable().call(request);
@@ -762,6 +794,12 @@ public class ComplianceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Same as RepeatDataSimplePath, but with a path resource.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataPathResource(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -827,7 +865,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataPathTrailingResource(RepeatRequest request) {
     return repeatDataPathTrailingResourceCallable().call(request);
@@ -836,6 +876,12 @@ public class ComplianceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Same as RepeatDataSimplePath, but with a trailing resource.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * repeatDataPathTrailingResource(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -902,7 +948,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataBodyPut(RepeatRequest request) {
     return repeatDataBodyPutCallable().call(request);
@@ -911,6 +959,12 @@ public class ComplianceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * This method echoes the ComplianceData request, using the HTTP PUT method.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBodyPut(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -976,7 +1030,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RepeatResponse repeatDataBodyPatch(RepeatRequest request) {
     return repeatDataBodyPatchCallable().call(request);
@@ -985,6 +1041,12 @@ public class ComplianceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * This method echoes the ComplianceData request, using the HTTP PATCH method.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code repeatDataBodyPatch(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -1045,7 +1107,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EnumResponse getEnum(EnumRequest request) {
     return getEnumCallable().call(request);
@@ -1061,6 +1125,11 @@ public class ComplianceClient implements BackgroundResource {
    * <p>The values of enums sent by the server when a known or unknown value is requested will be
    * the same within a single Showcase server run (this is needed for VerifyEnum() to work) but are
    * not guaranteed to be the same across separate Showcase server runs.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEnum(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -1112,7 +1181,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EnumResponse verifyEnum(EnumResponse request) {
     return verifyEnumCallable().call(request);
@@ -1128,6 +1199,11 @@ public class ComplianceClient implements BackgroundResource {
    * <p>This works because the values of enums sent by the server when a known or unknown value is
    * requested will be the same within a single Showcase server run, although they are not
    * guaranteed to be the same across separate Showcase server runs.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code verifyEnum(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -1180,7 +1256,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLocationsPagedResponse listLocations(ListLocationsRequest request) {
     return listLocationsPagedCallable().call(request);
@@ -1223,6 +1301,11 @@ public class ComplianceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists information about the supported locations for this service.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLocations(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -1278,7 +1361,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Location getLocation(GetLocationRequest request) {
     return getLocationCallable().call(request);
@@ -1287,6 +1372,11 @@ public class ComplianceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets information about a location.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -1334,7 +1424,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -1345,6 +1437,11 @@ public class ComplianceClient implements BackgroundResource {
    * Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -1395,7 +1492,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -1405,6 +1504,11 @@ public class ComplianceClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. Returns an empty policy if the resource exists
    * and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code ComplianceSettings}.
    *
    * <p>Sample code:
    *
@@ -1458,7 +1562,9 @@ public class ComplianceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -1472,6 +1578,12 @@ public class ComplianceClient implements BackgroundResource {
    * <p>Note: This operation is designed to be used for building permission-aware UIs and
    * command-line tools, not for authorization checking. This operation may "fail open" without
    * warning.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * ComplianceSettings}.
    *
    * <p>Sample code:
    *

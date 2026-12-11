@@ -226,7 +226,9 @@ public class ConnectionServiceClient implements BackgroundResource {
    *
    * @param parent Required. Parent name of the form: `projects/{project_number or
    *     project_id}/endpoints/{endpoint}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListConnectionsPagedResponse listConnections(@Nullable EndpointName parent) {
     ListConnectionsRequest request =
@@ -258,7 +260,9 @@ public class ConnectionServiceClient implements BackgroundResource {
    *
    * @param parent Required. Parent name of the form: `projects/{project_number or
    *     project_id}/endpoints/{endpoint}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListConnectionsPagedResponse listConnections(String parent) {
     ListConnectionsRequest request = ListConnectionsRequest.newBuilder().setParent(parent).build();
@@ -291,7 +295,9 @@ public class ConnectionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListConnectionsPagedResponse listConnections(ListConnectionsRequest request) {
     return listConnectionsPagedCallable().call(request);
@@ -333,6 +339,12 @@ public class ConnectionServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists connections that are currently active for the given Apigee Connect endpoint.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listConnections(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * ConnectionServiceSettings}.
    *
    * <p>Sample code:
    *

@@ -368,7 +368,9 @@ public class IdentityClient implements BackgroundResource {
    *
    * @param displayName The display_name of the user.
    * @param email The email address of the user.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final User createUser(String displayName, String email) {
     CreateUserRequest request =
@@ -414,7 +416,9 @@ public class IdentityClient implements BackgroundResource {
    *     <p>(-- aip.dev/not-precedent: The default for the feature is true. Ordinarily, the default
    *     for a `bool` field should be false. --)
    * @param heightFeet The height of the user in feet.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final User createUser(
       String displayName,
@@ -458,7 +462,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final User createUser(CreateUserRequest request) {
     return createUserCallable().call(request);
@@ -467,6 +473,11 @@ public class IdentityClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a user.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUser(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -508,7 +519,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested user.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final User getUser(@Nullable UserName name) {
     GetUserRequest request =
@@ -535,7 +548,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the requested user.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final User getUser(String name) {
     GetUserRequest request = GetUserRequest.newBuilder().setName(name).build();
@@ -562,7 +577,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final User getUser(GetUserRequest request) {
     return getUserCallable().call(request);
@@ -571,6 +588,11 @@ public class IdentityClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves the User with the given uri.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUser(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -616,7 +638,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final User updateUser(UpdateUserRequest request) {
     return updateUserCallable().call(request);
@@ -625,6 +649,11 @@ public class IdentityClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a user.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUser(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -669,7 +698,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the user to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteUser(@Nullable UserName name) {
     DeleteUserRequest request =
@@ -696,7 +727,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The resource name of the user to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteUser(String name) {
     DeleteUserRequest request = DeleteUserRequest.newBuilder().setName(name).build();
@@ -723,7 +756,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteUser(DeleteUserRequest request) {
     deleteUserCallable().call(request);
@@ -732,6 +767,11 @@ public class IdentityClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a user, their profile, and all of their authored messages.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUser(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -779,7 +819,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListUsersPagedResponse listUsers(ListUsersRequest request) {
     return listUsersPagedCallable().call(request);
@@ -818,6 +860,11 @@ public class IdentityClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists all users.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listUsers(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -879,7 +926,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLocationsPagedResponse listLocations(ListLocationsRequest request) {
     return listLocationsPagedCallable().call(request);
@@ -921,6 +970,11 @@ public class IdentityClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists information about the supported locations for this service.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLocations(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -976,7 +1030,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Location getLocation(GetLocationRequest request) {
     return getLocationCallable().call(request);
@@ -985,6 +1041,11 @@ public class IdentityClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets information about a location.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -1032,7 +1093,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -1043,6 +1106,11 @@ public class IdentityClient implements BackgroundResource {
    * Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -1093,7 +1161,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -1103,6 +1173,11 @@ public class IdentityClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. Returns an empty policy if the resource exists
    * and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *
@@ -1156,7 +1231,9 @@ public class IdentityClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -1170,6 +1247,11 @@ public class IdentityClient implements BackgroundResource {
    * <p>Note: This operation is designed to be used for building permission-aware UIs and
    * command-line tools, not for authorization checking. This operation may "fail open" without
    * warning.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code IdentitySettings}.
    *
    * <p>Sample code:
    *

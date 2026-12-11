@@ -447,7 +447,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *     schema's resource name.
    *     <p>See https://cloud.google.com/pubsub/docs/admin#resource_names for resource name
    *     constraints.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema createSchema(@Nullable ProjectName parent, Schema schema, String schemaId) {
     CreateSchemaRequest request =
@@ -488,7 +490,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *     schema's resource name.
    *     <p>See https://cloud.google.com/pubsub/docs/admin#resource_names for resource name
    *     constraints.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema createSchema(String parent, Schema schema, String schemaId) {
     CreateSchemaRequest request =
@@ -524,7 +528,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema createSchema(CreateSchemaRequest request) {
     return createSchemaCallable().call(request);
@@ -533,6 +539,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a schema.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSchema(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -579,7 +590,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the schema to get. Format is
    *     `projects/{project}/schemas/{schema}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema getSchema(@Nullable SchemaName name) {
     GetSchemaRequest request =
@@ -607,7 +620,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the schema to get. Format is
    *     `projects/{project}/schemas/{schema}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema getSchema(String name) {
     GetSchemaRequest request = GetSchemaRequest.newBuilder().setName(name).build();
@@ -637,7 +652,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema getSchema(GetSchemaRequest request) {
     return getSchemaCallable().call(request);
@@ -646,6 +663,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets a schema.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSchema(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -693,7 +715,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *
    * @param parent Required. The name of the project in which to list schemas. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSchemasPagedResponse listSchemas(@Nullable ProjectName parent) {
     ListSchemasRequest request =
@@ -725,7 +749,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *
    * @param parent Required. The name of the project in which to list schemas. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSchemasPagedResponse listSchemas(String parent) {
     ListSchemasRequest request = ListSchemasRequest.newBuilder().setParent(parent).build();
@@ -759,7 +785,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSchemasPagedResponse listSchemas(ListSchemasRequest request) {
     return listSchemasPagedCallable().call(request);
@@ -801,6 +829,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists schemas in a project.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listSchemas(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -858,7 +891,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the schema to list revisions for.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSchemaRevisionsPagedResponse listSchemaRevisions(@Nullable SchemaName name) {
     ListSchemaRevisionsRequest request =
@@ -889,7 +924,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the schema to list revisions for.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSchemaRevisionsPagedResponse listSchemaRevisions(String name) {
     ListSchemaRevisionsRequest request =
@@ -924,7 +961,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSchemaRevisionsPagedResponse listSchemaRevisions(
       ListSchemaRevisionsRequest request) {
@@ -968,6 +1007,12 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists all schema revisions for the named schema.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listSchemaRevisions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1028,7 +1073,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param name Required. The name of the schema we are revising. Format is
    *     `projects/{project}/schemas/{schema}`.
    * @param schema Required. The schema revision to commit.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema commitSchema(@Nullable SchemaName name, Schema schema) {
     CommitSchemaRequest request =
@@ -1061,7 +1108,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param name Required. The name of the schema we are revising. Format is
    *     `projects/{project}/schemas/{schema}`.
    * @param schema Required. The schema revision to commit.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema commitSchema(String name, Schema schema) {
     CommitSchemaRequest request =
@@ -1092,7 +1141,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema commitSchema(CommitSchemaRequest request) {
     return commitSchemaCallable().call(request);
@@ -1101,6 +1152,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Commits a new schema revision to an existing schema.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code commitSchema(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1149,7 +1205,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param revisionId Required. The revision ID to roll back to. It must be a revision of the same
    *     schema.
    *     <p>Example: c7cfa2a8
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema rollbackSchema(@Nullable SchemaName name, String revisionId) {
     RollbackSchemaRequest request =
@@ -1183,7 +1241,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param revisionId Required. The revision ID to roll back to. It must be a revision of the same
    *     schema.
    *     <p>Example: c7cfa2a8
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema rollbackSchema(String name, String revisionId) {
     RollbackSchemaRequest request =
@@ -1214,7 +1274,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema rollbackSchema(RollbackSchemaRequest request) {
     return rollbackSchemaCallable().call(request);
@@ -1223,6 +1285,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new schema revision that is a copy of the provided revision_id.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rollbackSchema(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1273,7 +1340,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param revisionId Required. The revision ID to roll back to. It must be a revision of the same
    *     schema.
    *     <p>Example: c7cfa2a8
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema deleteSchemaRevision(@Nullable SchemaName name, String revisionId) {
     DeleteSchemaRevisionRequest request =
@@ -1309,7 +1378,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param revisionId Required. The revision ID to roll back to. It must be a revision of the same
    *     schema.
    *     <p>Example: c7cfa2a8
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema deleteSchemaRevision(String name, String revisionId) {
     DeleteSchemaRevisionRequest request =
@@ -1340,7 +1411,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Schema deleteSchemaRevision(DeleteSchemaRevisionRequest request) {
     return deleteSchemaRevisionCallable().call(request);
@@ -1349,6 +1422,12 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific schema revision.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSchemaRevision(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1395,7 +1474,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *
    * @param name Required. Name of the schema to delete. Format is
    *     `projects/{project}/schemas/{schema}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSchema(@Nullable SchemaName name) {
     DeleteSchemaRequest request =
@@ -1423,7 +1504,9 @@ public class SchemaServiceClient implements BackgroundResource {
    *
    * @param name Required. Name of the schema to delete. Format is
    *     `projects/{project}/schemas/{schema}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSchema(String name) {
     DeleteSchemaRequest request = DeleteSchemaRequest.newBuilder().setName(name).build();
@@ -1452,7 +1535,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSchema(DeleteSchemaRequest request) {
     deleteSchemaCallable().call(request);
@@ -1461,6 +1546,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a schema.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSchema(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1507,7 +1597,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param parent Required. The name of the project in which to validate schemas. Format is
    *     `projects/{project-id}`.
    * @param schema Required. The schema object to validate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ValidateSchemaResponse validateSchema(@Nullable ProjectName parent, Schema schema) {
     ValidateSchemaRequest request =
@@ -1540,7 +1632,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * @param parent Required. The name of the project in which to validate schemas. Format is
    *     `projects/{project-id}`.
    * @param schema Required. The schema object to validate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ValidateSchemaResponse validateSchema(String parent, Schema schema) {
     ValidateSchemaRequest request =
@@ -1571,7 +1665,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ValidateSchemaResponse validateSchema(ValidateSchemaRequest request) {
     return validateSchemaCallable().call(request);
@@ -1580,6 +1676,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Validates a schema.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code validateSchema(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1631,7 +1732,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ValidateMessageResponse validateMessage(ValidateMessageRequest request) {
     return validateMessageCallable().call(request);
@@ -1640,6 +1743,11 @@ public class SchemaServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Validates a message against a schema.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code validateMessage(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1694,7 +1802,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -1705,6 +1815,11 @@ public class SchemaServiceClient implements BackgroundResource {
    * Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1755,7 +1870,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -1765,6 +1882,11 @@ public class SchemaServiceClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code SchemaServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1818,7 +1940,9 @@ public class SchemaServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -1832,6 +1956,12 @@ public class SchemaServiceClient implements BackgroundResource {
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
    * warning.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * SchemaServiceSettings}.
    *
    * <p>Sample code:
    *

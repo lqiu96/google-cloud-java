@@ -432,7 +432,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param shelf The shelf to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf createShelf(Shelf shelf) {
     CreateShelfRequest request = CreateShelfRequest.newBuilder().setShelf(shelf).build();
@@ -459,7 +461,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf createShelf(CreateShelfRequest request) {
     return createShelfCallable().call(request);
@@ -468,6 +472,12 @@ public class LibraryServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a shelf, and returns the new Shelf.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createShelf(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -509,7 +519,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the shelf to retrieve.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf getShelf(@Nullable ShelfName name) {
     GetShelfRequest request =
@@ -536,7 +548,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the shelf to retrieve.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf getShelf(String name) {
     GetShelfRequest request = GetShelfRequest.newBuilder().setName(name).build();
@@ -563,7 +577,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf getShelf(GetShelfRequest request) {
     return getShelfCallable().call(request);
@@ -572,6 +588,11 @@ public class LibraryServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets a shelf. Returns NOT_FOUND if the shelf does not exist.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getShelf(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -620,7 +641,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListShelvesPagedResponse listShelves(ListShelvesRequest request) {
     return listShelvesPagedCallable().call(request);
@@ -662,6 +685,12 @@ public class LibraryServiceClient implements BackgroundResource {
   /**
    * Lists shelves. The order is unspecified but deterministic. Newly created shelves will not
    * necessarily be added to the end of this list.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listShelves(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -715,7 +744,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the shelf to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteShelf(@Nullable ShelfName name) {
     DeleteShelfRequest request =
@@ -742,7 +773,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the shelf to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteShelf(String name) {
     DeleteShelfRequest request = DeleteShelfRequest.newBuilder().setName(name).build();
@@ -769,7 +802,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteShelf(DeleteShelfRequest request) {
     deleteShelfCallable().call(request);
@@ -778,6 +813,12 @@ public class LibraryServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a shelf. Returns NOT_FOUND if the shelf does not exist.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteShelf(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -826,7 +867,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the shelf we're adding books to.
    * @param otherShelf The name of the shelf we're removing books from and deleting.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf mergeShelves(@Nullable ShelfName name, @Nullable ShelfName otherShelf) {
     MergeShelvesRequest request =
@@ -863,7 +906,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the shelf we're adding books to.
    * @param otherShelf The name of the shelf we're removing books from and deleting.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf mergeShelves(@Nullable ShelfName name, String otherShelf) {
     MergeShelvesRequest request =
@@ -900,7 +945,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the shelf we're adding books to.
    * @param otherShelf The name of the shelf we're removing books from and deleting.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf mergeShelves(String name, @Nullable ShelfName otherShelf) {
     MergeShelvesRequest request =
@@ -937,7 +984,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the shelf we're adding books to.
    * @param otherShelf The name of the shelf we're removing books from and deleting.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf mergeShelves(String name, String otherShelf) {
     MergeShelvesRequest request =
@@ -973,7 +1022,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Shelf mergeShelves(MergeShelvesRequest request) {
     return mergeShelvesCallable().call(request);
@@ -987,6 +1038,12 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * <p>Returns NOT_FOUND if either shelf does not exist. This call is a no-op if the specified
    * shelves are the same.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code mergeShelves(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1033,7 +1090,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param parent The name of the shelf in which the book is created.
    * @param book The book to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book createBook(@Nullable ShelfName parent, Book book) {
     CreateBookRequest request =
@@ -1065,7 +1124,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param parent The name of the shelf in which the book is created.
    * @param book The book to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book createBook(String parent, Book book) {
     CreateBookRequest request =
@@ -1096,7 +1157,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book createBook(CreateBookRequest request) {
     return createBookCallable().call(request);
@@ -1105,6 +1168,12 @@ public class LibraryServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a book, and returns the new Book.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBook(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1149,7 +1218,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the book to retrieve.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book getBook(@Nullable BookName name) {
     GetBookRequest request =
@@ -1176,7 +1247,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the book to retrieve.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book getBook(String name) {
     GetBookRequest request = GetBookRequest.newBuilder().setName(name).build();
@@ -1203,7 +1276,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book getBook(GetBookRequest request) {
     return getBookCallable().call(request);
@@ -1212,6 +1287,11 @@ public class LibraryServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets a book. Returns NOT_FOUND if the book does not exist.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBook(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1257,7 +1337,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent The name of the shelf whose books we'd like to list.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBooksPagedResponse listBooks(@Nullable ShelfName parent) {
     ListBooksRequest request =
@@ -1288,7 +1370,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent The name of the shelf whose books we'd like to list.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBooksPagedResponse listBooks(String parent) {
     ListBooksRequest request = ListBooksRequest.newBuilder().setParent(parent).build();
@@ -1323,7 +1407,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBooksPagedResponse listBooks(ListBooksRequest request) {
     return listBooksPagedCallable().call(request);
@@ -1367,6 +1453,12 @@ public class LibraryServiceClient implements BackgroundResource {
    * Lists books in a shelf. The order is unspecified but deterministic. Newly created books will
    * not necessarily be added to the end of this list. Returns NOT_FOUND if the shelf does not
    * exist.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBooks(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1421,7 +1513,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the book to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBook(@Nullable BookName name) {
     DeleteBookRequest request =
@@ -1448,7 +1542,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the book to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBook(String name) {
     DeleteBookRequest request = DeleteBookRequest.newBuilder().setName(name).build();
@@ -1477,7 +1573,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBook(DeleteBookRequest request) {
     deleteBookCallable().call(request);
@@ -1486,6 +1584,12 @@ public class LibraryServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a book. Returns NOT_FOUND if the book does not exist.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBook(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1532,7 +1636,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param book The name of the book to update.
    * @param updateMask Required. Mask of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book updateBook(Book book, FieldMask updateMask) {
     UpdateBookRequest request =
@@ -1564,7 +1670,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book updateBook(UpdateBookRequest request) {
     return updateBookCallable().call(request);
@@ -1574,6 +1682,12 @@ public class LibraryServiceClient implements BackgroundResource {
   /**
    * Updates a book. Returns INVALID_ARGUMENT if the name of the book is non-empty and does not
    * equal the existing name.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBook(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * LibraryServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1621,7 +1735,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the book to move.
    * @param otherShelfName The name of the destination shelf.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book moveBook(@Nullable BookName name, @Nullable ShelfName otherShelfName) {
     MoveBookRequest request =
@@ -1654,7 +1770,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the book to move.
    * @param otherShelfName The name of the destination shelf.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book moveBook(@Nullable BookName name, String otherShelfName) {
     MoveBookRequest request =
@@ -1687,7 +1805,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the book to move.
    * @param otherShelfName The name of the destination shelf.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book moveBook(String name, @Nullable ShelfName otherShelfName) {
     MoveBookRequest request =
@@ -1720,7 +1840,9 @@ public class LibraryServiceClient implements BackgroundResource {
    *
    * @param name The name of the book to move.
    * @param otherShelfName The name of the destination shelf.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book moveBook(String name, String otherShelfName) {
     MoveBookRequest request =
@@ -1752,7 +1874,9 @@ public class LibraryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book moveBook(MoveBookRequest request) {
     return moveBookCallable().call(request);
@@ -1762,6 +1886,11 @@ public class LibraryServiceClient implements BackgroundResource {
   /**
    * Moves a book to another shelf, and returns the new book. The book id of the new book may not be
    * the same as the original book.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code moveBook(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code LibraryServiceSettings}.
    *
    * <p>Sample code:
    *

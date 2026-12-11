@@ -22,6 +22,7 @@ import com.google.api.generator.engine.ast.TypeNode;
 import com.google.api.generator.gapic.composer.utils.ClassNames;
 import com.google.api.generator.gapic.composer.utils.CommentFormatter;
 import com.google.api.generator.gapic.model.Method;
+import com.google.api.generator.gapic.model.Method.Stream;
 import com.google.api.generator.gapic.model.MethodArgument;
 import com.google.api.generator.gapic.model.Service;
 import com.google.api.generator.gapic.utils.JavaStyle;
@@ -37,10 +38,18 @@ import org.jspecify.annotations.Nullable;
 
 @NullMarked
 public class ServiceClientCommentComposer {
+  public enum CallableKind {
+    REGULAR,
+    LRO,
+    PAGED,
+  }
+
   // Tokens.
   private static final String EMPTY_STRING = "";
   private static final String API_EXCEPTION_TYPE_NAME = "com.google.api.gax.rpc.ApiException";
-  private static final String EXCEPTION_CONDITION = "if the remote call fails";
+  private static final String EXCEPTION_CONDITION =
+      "if the remote call fails. Inspect getStatusCode().getCode() for the canonical status code"
+          + " and getErrorDetails() for structured error details.";
   private static final String REQUEST_PARAM_NAME = "request";
   private static final String REQUEST_PARAM_DESCRIPTION =
       "The request object containing all of the parameters for the API call.";
@@ -74,6 +83,16 @@ public class ServiceClientCommentComposer {
       "Please refer to the GitHub repository's samples for more quickstart code snippets.";
 
   private static final String METHOD_DESCRIPTION_SAMPLE_CODE_SUMMARY_STRING = "Sample code:";
+  private static final String UNARY_CALLABLE_METHOD_DESCRIPTION_PATTERN =
+      "Returns an immutable <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+          + " for invoking this RPC directly. For most use cases, prefer {@code %s(...)} on this"
+          + " client for simplicity, and configure retries or timeouts through {@code %s}.";
+  private static final String UNARY_CALLABLE_METHOD_DESCRIPTION_NO_SETTINGS_PATTERN =
+      "Returns an immutable <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable\">UnaryCallable</a>"
+          + " for invoking this RPC directly. For most use cases, prefer {@code %s(...)} on this"
+          + " client for simplicity.";
 
   // Patterns.
   private static final String CREATE_METHOD_STUB_ARG_PATTERN =
@@ -361,12 +380,38 @@ public class ServiceClientCommentComposer {
 
   public static List<CommentStatement> createRpcCallableMethodHeaderComment(
       Method method, Optional<String> sampleCodeOpt) {
+    return createRpcCallableMethodHeaderComment(method, sampleCodeOpt, CallableKind.REGULAR, null);
+  }
+
+  public static List<CommentStatement> createRpcCallableMethodHeaderComment(
+      Method method,
+      Optional<String> sampleCodeOpt,
+      CallableKind callableKind,
+      @Nullable String settingsClassName) {
     JavaDocComment.Builder methodJavadocBuilder = JavaDocComment.builder();
 
+    boolean hasDescription = method.hasDescription() && !method.description().trim().isEmpty();
     if (method.hasDescription()) {
       String descriptionComment =
           CommentFormatter.formatAsJavaDocComment(method.description(), null);
       methodJavadocBuilder = methodJavadocBuilder.addUnescapedComment(descriptionComment);
+    }
+
+    if (callableKind == CallableKind.REGULAR
+        && method.stream().equals(Stream.NONE)
+        && !method.isResumableUpload()) {
+      String directMethodName =
+          method.hasLro()
+              ? JavaStyle.toLowerCamelCase(method.name()) + "Async"
+              : JavaStyle.toLowerCamelCase(method.name());
+      String unaryCallableDescription =
+          settingsClassName != null
+              ? String.format(
+                  UNARY_CALLABLE_METHOD_DESCRIPTION_PATTERN, directMethodName, settingsClassName)
+              : String.format(
+                  UNARY_CALLABLE_METHOD_DESCRIPTION_NO_SETTINGS_PATTERN, directMethodName);
+      methodJavadocBuilder.addUnescapedComment(
+          formatParagraph(unaryCallableDescription, hasDescription));
     }
 
     if (sampleCodeOpt.isPresent() && !method.isResumableUpload()) {
@@ -385,6 +430,10 @@ public class ServiceClientCommentComposer {
     return Arrays.asList(
         CommentComposer.AUTO_GENERATED_METHOD_COMMENT,
         CommentStatement.withComment(methodJavadocBuilder.build()));
+  }
+
+  private static String formatParagraph(String text, boolean prependParagraphTag) {
+    return prependParagraphTag ? "<p> " + text : text;
   }
 
   private static CommentStatement toSimpleComment(String comment) {

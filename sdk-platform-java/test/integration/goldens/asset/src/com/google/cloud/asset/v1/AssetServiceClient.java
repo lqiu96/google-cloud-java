@@ -602,7 +602,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<ExportAssetsResponse, ExportAssetsRequest> exportAssetsAsync(
       ExportAssetsRequest request) {
@@ -661,6 +663,12 @@ public class AssetServiceClient implements BackgroundResource {
    * exponential retry to poll the export operation result. For regular-size resource parent, the
    * export operation usually finishes within 5 minutes.
    *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportAssetsAsync(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -713,7 +721,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     Format: "organizations/[organization-number]" (such as "organizations/123"),
    *     "projects/[project-id]" (such as "projects/my-project-id"), "projects/[project-number]"
    *     (such as "projects/12345"), or "folders/[folder-number]" (such as "folders/12345").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListAssetsPagedResponse listAssets(@Nullable ResourceName parent) {
     ListAssetsRequest request =
@@ -745,7 +755,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     Format: "organizations/[organization-number]" (such as "organizations/123"),
    *     "projects/[project-id]" (such as "projects/my-project-id"), "projects/[project-number]"
    *     (such as "projects/12345"), or "folders/[folder-number]" (such as "folders/12345").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListAssetsPagedResponse listAssets(String parent) {
     ListAssetsRequest request = ListAssetsRequest.newBuilder().setParent(parent).build();
@@ -782,7 +794,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListAssetsPagedResponse listAssets(ListAssetsRequest request) {
     return listAssetsPagedCallable().call(request);
@@ -826,6 +840,11 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists assets with time and resource types and returns paged results in response.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listAssets(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -895,7 +914,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final BatchGetAssetsHistoryResponse batchGetAssetsHistory(
       BatchGetAssetsHistoryRequest request) {
@@ -909,6 +930,12 @@ public class AssetServiceClient implements BackgroundResource {
    * gaps in the output history. Otherwise, this API outputs history with asset in both non-delete
    * or deleted status. If a specified asset does not exist, this API returns an INVALID_ARGUMENT
    * error.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchGetAssetsHistory(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -961,7 +988,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     created in. It can only be an organization number (such as "organizations/123"), a folder
    *     number (such as "folders/123"), a project ID (such as "projects/my-project-id")", or a
    *     project number (such as "projects/12345").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Feed createFeed(String parent) {
     CreateFeedRequest request = CreateFeedRequest.newBuilder().setParent(parent).build();
@@ -992,7 +1021,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Feed createFeed(CreateFeedRequest request) {
     return createFeedCallable().call(request);
@@ -1001,6 +1032,11 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a feed in a parent project/folder/organization to listen to its asset updates.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFeed(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1048,7 +1084,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param name Required. The name of the Feed and it must be in the format of:
    *     projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id
    *     organizations/organization_number/feeds/feed_id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Feed getFeed(@Nullable FeedName name) {
     GetFeedRequest request =
@@ -1077,7 +1115,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param name Required. The name of the Feed and it must be in the format of:
    *     projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id
    *     organizations/organization_number/feeds/feed_id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Feed getFeed(String name) {
     GetFeedRequest request = GetFeedRequest.newBuilder().setName(name).build();
@@ -1106,7 +1146,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Feed getFeed(GetFeedRequest request) {
     return getFeedCallable().call(request);
@@ -1115,6 +1157,11 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets details about an asset feed.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeed(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1160,7 +1207,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param parent Required. The parent project/folder/organization whose feeds are to be listed. It
    *     can only be using project/folder/organization number (such as "folders/12345")", or a
    *     project ID (such as "projects/my-project-id").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListFeedsResponse listFeeds(String parent) {
     ListFeedsRequest request = ListFeedsRequest.newBuilder().setParent(parent).build();
@@ -1187,7 +1236,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListFeedsResponse listFeeds(ListFeedsRequest request) {
     return listFeedsCallable().call(request);
@@ -1196,6 +1247,11 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists all asset feeds in a parent project/folder/organization.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listFeeds(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1240,7 +1296,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param feed Required. The new values of feed details. It must match an existing feed and the
    *     field `name` must be in the format of: projects/project_number/feeds/feed_id or
    *     folders/folder_number/feeds/feed_id or organizations/organization_number/feeds/feed_id.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Feed updateFeed(Feed feed) {
     UpdateFeedRequest request = UpdateFeedRequest.newBuilder().setFeed(feed).build();
@@ -1270,7 +1328,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Feed updateFeed(UpdateFeedRequest request) {
     return updateFeedCallable().call(request);
@@ -1279,6 +1339,11 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates an asset feed configuration.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFeed(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1325,7 +1390,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param name Required. The name of the feed and it must be in the format of:
    *     projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id
    *     organizations/organization_number/feeds/feed_id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteFeed(@Nullable FeedName name) {
     DeleteFeedRequest request =
@@ -1354,7 +1421,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param name Required. The name of the feed and it must be in the format of:
    *     projects/project_number/feeds/feed_id folders/folder_number/feeds/feed_id
    *     organizations/organization_number/feeds/feed_id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteFeed(String name) {
     DeleteFeedRequest request = DeleteFeedRequest.newBuilder().setName(name).build();
@@ -1383,7 +1452,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteFeed(DeleteFeedRequest request) {
     deleteFeedCallable().call(request);
@@ -1392,6 +1463,11 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes an asset feed.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFeed(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1512,7 +1588,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     <p>See [RE2](https://github.com/google/re2/wiki/Syntax) for all supported regular
    *     expression syntax. If the regular expression does not match any supported asset type, an
    *     INVALID_ARGUMENT error will be returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SearchAllResourcesPagedResponse searchAllResources(
       String scope, String query, List<String> assetTypes) {
@@ -1558,7 +1636,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SearchAllResourcesPagedResponse searchAllResources(
       SearchAllResourcesRequest request) {
@@ -1609,6 +1689,12 @@ public class AssetServiceClient implements BackgroundResource {
    * Searches all Cloud resources within the specified scope, such as a project, folder, or
    * organization. The caller must be granted the `cloudasset.assets.searchAllResources` permission
    * on the desired scope, otherwise the request will be rejected.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchAllResources(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1724,7 +1810,9 @@ public class AssetServiceClient implements BackgroundResource {
    *           "user".
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SearchAllIamPoliciesPagedResponse searchAllIamPolicies(String scope, String query) {
     SearchAllIamPoliciesRequest request =
@@ -1764,7 +1852,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SearchAllIamPoliciesPagedResponse searchAllIamPolicies(
       SearchAllIamPoliciesRequest request) {
@@ -1814,6 +1904,12 @@ public class AssetServiceClient implements BackgroundResource {
    * Searches all IAM policies within the specified scope, such as a project, folder, or
    * organization. The caller must be granted the `cloudasset.assets.searchAllIamPolicies`
    * permission on the desired scope, otherwise the request will be rejected.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchAllIamPolicies(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1878,7 +1974,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AnalyzeIamPolicyResponse analyzeIamPolicy(AnalyzeIamPolicyRequest request) {
     return analyzeIamPolicyCallable().call(request);
@@ -1887,6 +1985,12 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Analyzes IAM policies to answer which identities have what accesses on which resources.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code analyzeIamPolicy(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1947,7 +2051,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final OperationFuture<
           AnalyzeIamPolicyLongrunningResponse, AnalyzeIamPolicyLongrunningMetadata>
@@ -2008,6 +2114,12 @@ public class AssetServiceClient implements BackgroundResource {
    * backoff retry to poll the operation result. The metadata contains the metadata for the
    * long-running operation.
    *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * analyzeIamPolicyLongrunningAsync(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code AssetServiceSettings}.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2061,7 +2173,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AnalyzeMoveResponse analyzeMove(AnalyzeMoveRequest request) {
     return analyzeMoveCallable().call(request);
@@ -2073,6 +2187,11 @@ public class AssetServiceClient implements BackgroundResource {
    * analysis is best effort depending on the user's permissions of viewing different hierarchical
    * policies and configurations. The policies and configuration are subject to change before the
    * actual resource migration takes place.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code analyzeMove(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2136,7 +2255,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final QueryAssetsResponse queryAssets(QueryAssetsRequest request) {
     return queryAssetsCallable().call(request);
@@ -2156,6 +2277,11 @@ public class AssetServiceClient implements BackgroundResource {
    * <p>Note, the query result has approximately 10 GB limitation enforced by BigQuery
    * https://cloud.google.com/bigquery/docs/best-practices-performance-output, queries return larger
    * results will result in errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryAssets(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2216,7 +2342,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
    *     <p>Notice that this field is required in the saved query creation, and the `name` field of
    *     the `saved_query` will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery createSavedQuery(
       @Nullable FolderName parent, SavedQuery savedQuery, String savedQueryId) {
@@ -2260,7 +2388,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
    *     <p>Notice that this field is required in the saved query creation, and the `name` field of
    *     the `saved_query` will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery createSavedQuery(
       @Nullable OrganizationName parent, SavedQuery savedQuery, String savedQueryId) {
@@ -2304,7 +2434,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
    *     <p>Notice that this field is required in the saved query creation, and the `name` field of
    *     the `saved_query` will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery createSavedQuery(
       @Nullable ProjectName parent, SavedQuery savedQuery, String savedQueryId) {
@@ -2348,7 +2480,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/.
    *     <p>Notice that this field is required in the saved query creation, and the `name` field of
    *     the `saved_query` will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery createSavedQuery(
       String parent, SavedQuery savedQuery, String savedQueryId) {
@@ -2385,7 +2519,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery createSavedQuery(CreateSavedQueryRequest request) {
     return createSavedQueryCallable().call(request);
@@ -2394,6 +2530,12 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a saved query in a parent project/folder/organization.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSavedQuery(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2446,7 +2588,9 @@ public class AssetServiceClient implements BackgroundResource {
    *       <li>organizations/organization_number/savedQueries/saved_query_id
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery getSavedQuery(@Nullable SavedQueryName name) {
     GetSavedQueryRequest request =
@@ -2479,7 +2623,9 @@ public class AssetServiceClient implements BackgroundResource {
    *       <li>organizations/organization_number/savedQueries/saved_query_id
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery getSavedQuery(String name) {
     GetSavedQueryRequest request = GetSavedQueryRequest.newBuilder().setName(name).build();
@@ -2509,7 +2655,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery getSavedQuery(GetSavedQueryRequest request) {
     return getSavedQueryCallable().call(request);
@@ -2518,6 +2666,11 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets details about a saved query.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSavedQuery(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2566,7 +2719,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param parent Required. The parent project/folder/organization whose savedQueries are to be
    *     listed. It can only be using project/folder/organization number (such as "folders/12345")",
    *     or a project ID (such as "projects/my-project-id").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSavedQueriesPagedResponse listSavedQueries(@Nullable FolderName parent) {
     ListSavedQueriesRequest request =
@@ -2599,7 +2754,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param parent Required. The parent project/folder/organization whose savedQueries are to be
    *     listed. It can only be using project/folder/organization number (such as "folders/12345")",
    *     or a project ID (such as "projects/my-project-id").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSavedQueriesPagedResponse listSavedQueries(@Nullable OrganizationName parent) {
     ListSavedQueriesRequest request =
@@ -2632,7 +2789,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param parent Required. The parent project/folder/organization whose savedQueries are to be
    *     listed. It can only be using project/folder/organization number (such as "folders/12345")",
    *     or a project ID (such as "projects/my-project-id").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSavedQueriesPagedResponse listSavedQueries(@Nullable ProjectName parent) {
     ListSavedQueriesRequest request =
@@ -2665,7 +2824,9 @@ public class AssetServiceClient implements BackgroundResource {
    * @param parent Required. The parent project/folder/organization whose savedQueries are to be
    *     listed. It can only be using project/folder/organization number (such as "folders/12345")",
    *     or a project ID (such as "projects/my-project-id").
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSavedQueriesPagedResponse listSavedQueries(String parent) {
     ListSavedQueriesRequest request =
@@ -2700,7 +2861,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListSavedQueriesPagedResponse listSavedQueries(ListSavedQueriesRequest request) {
     return listSavedQueriesPagedCallable().call(request);
@@ -2743,6 +2906,12 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists all saved queries in a parent project/folder/organization.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listSavedQueries(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2810,7 +2979,9 @@ public class AssetServiceClient implements BackgroundResource {
    *     </ul>
    *
    * @param updateMask Required. The list of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery updateSavedQuery(SavedQuery savedQuery, FieldMask updateMask) {
     UpdateSavedQueryRequest request =
@@ -2844,7 +3015,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final SavedQuery updateSavedQuery(UpdateSavedQueryRequest request) {
     return updateSavedQueryCallable().call(request);
@@ -2853,6 +3026,12 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a saved query.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSavedQuery(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2904,7 +3083,9 @@ public class AssetServiceClient implements BackgroundResource {
    *       <li>organizations/organization_number/savedQueries/saved_query_id
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSavedQuery(@Nullable SavedQueryName name) {
     DeleteSavedQueryRequest request =
@@ -2937,7 +3118,9 @@ public class AssetServiceClient implements BackgroundResource {
    *       <li>organizations/organization_number/savedQueries/saved_query_id
    *     </ul>
    *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSavedQuery(String name) {
     DeleteSavedQueryRequest request = DeleteSavedQueryRequest.newBuilder().setName(name).build();
@@ -2967,7 +3150,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteSavedQuery(DeleteSavedQueryRequest request) {
     deleteSavedQueryCallable().call(request);
@@ -2976,6 +3161,12 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a saved query.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSavedQuery(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * AssetServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3025,7 +3216,9 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final BatchGetEffectiveIamPoliciesResponse batchGetEffectiveIamPolicies(
       BatchGetEffectiveIamPoliciesRequest request) {
@@ -3035,6 +3228,12 @@ public class AssetServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets effective IAM policies for a batch of resources.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchGetEffectiveIamPolicies(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code AssetServiceSettings}.
    *
    * <p>Sample code:
    *

@@ -713,7 +713,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the location associated with the
    *     [KeyRings][google.cloud.kms.v1.KeyRing], in the format `projects/&#42;/locations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListKeyRingsPagedResponse listKeyRings(@Nullable LocationName parent) {
     ListKeyRingsRequest request =
@@ -746,7 +748,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the location associated with the
    *     [KeyRings][google.cloud.kms.v1.KeyRing], in the format `projects/&#42;/locations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListKeyRingsPagedResponse listKeyRings(String parent) {
     ListKeyRingsRequest request = ListKeyRingsRequest.newBuilder().setParent(parent).build();
@@ -782,7 +786,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListKeyRingsPagedResponse listKeyRings(ListKeyRingsRequest request) {
     return listKeyRingsPagedCallable().call(request);
@@ -827,6 +833,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists [KeyRings][google.cloud.kms.v1.KeyRing].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listKeyRings(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -889,7 +901,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the [KeyRing][google.cloud.kms.v1.KeyRing] to
    *     list, in the format `projects/&#42;/locations/&#42;/keyRings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListCryptoKeysPagedResponse listCryptoKeys(@Nullable KeyRingName parent) {
     ListCryptoKeysRequest request =
@@ -922,7 +936,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the [KeyRing][google.cloud.kms.v1.KeyRing] to
    *     list, in the format `projects/&#42;/locations/&#42;/keyRings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListCryptoKeysPagedResponse listCryptoKeys(String parent) {
     ListCryptoKeysRequest request = ListCryptoKeysRequest.newBuilder().setParent(parent).build();
@@ -958,7 +974,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListCryptoKeysPagedResponse listCryptoKeys(ListCryptoKeysRequest request) {
     return listCryptoKeysPagedCallable().call(request);
@@ -1003,6 +1021,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists [CryptoKeys][google.cloud.kms.v1.CryptoKey].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listCryptoKeys(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1068,7 +1092,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the [CryptoKey][google.cloud.kms.v1.CryptoKey] to
    *     list, in the format `projects/&#42;/locations/&#42;/keyRings/&#42;/cryptoKeys/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListCryptoKeyVersionsPagedResponse listCryptoKeyVersions(
       @Nullable CryptoKeyName parent) {
@@ -1104,7 +1130,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the [CryptoKey][google.cloud.kms.v1.CryptoKey] to
    *     list, in the format `projects/&#42;/locations/&#42;/keyRings/&#42;/cryptoKeys/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListCryptoKeyVersionsPagedResponse listCryptoKeyVersions(String parent) {
     ListCryptoKeyVersionsRequest request =
@@ -1144,7 +1172,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListCryptoKeyVersionsPagedResponse listCryptoKeyVersions(
       ListCryptoKeyVersionsRequest request) {
@@ -1192,6 +1222,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists [CryptoKeyVersions][google.cloud.kms.v1.CryptoKeyVersion].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listCryptoKeyVersions(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1257,7 +1293,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the [KeyRing][google.cloud.kms.v1.KeyRing] to
    *     list, in the format `projects/&#42;/locations/&#42;/keyRings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListImportJobsPagedResponse listImportJobs(@Nullable KeyRingName parent) {
     ListImportJobsRequest request =
@@ -1290,7 +1328,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param parent Required. The resource name of the [KeyRing][google.cloud.kms.v1.KeyRing] to
    *     list, in the format `projects/&#42;/locations/&#42;/keyRings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListImportJobsPagedResponse listImportJobs(String parent) {
     ListImportJobsRequest request = ListImportJobsRequest.newBuilder().setParent(parent).build();
@@ -1326,7 +1366,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListImportJobsPagedResponse listImportJobs(ListImportJobsRequest request) {
     return listImportJobsPagedCallable().call(request);
@@ -1371,6 +1413,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists [ImportJobs][google.cloud.kms.v1.ImportJob].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listImportJobs(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1432,7 +1480,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.KeyRing.name] of the
    *     [KeyRing][google.cloud.kms.v1.KeyRing] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final KeyRing getKeyRing(@Nullable KeyRingName name) {
     GetKeyRingRequest request =
@@ -1461,7 +1511,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.KeyRing.name] of the
    *     [KeyRing][google.cloud.kms.v1.KeyRing] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final KeyRing getKeyRing(String name) {
     GetKeyRingRequest request = GetKeyRingRequest.newBuilder().setName(name).build();
@@ -1491,7 +1543,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final KeyRing getKeyRing(GetKeyRingRequest request) {
     return getKeyRingCallable().call(request);
@@ -1500,6 +1554,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Returns metadata for a given [KeyRing][google.cloud.kms.v1.KeyRing].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKeyRing(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1550,7 +1610,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.CryptoKey.name] of the
    *     [CryptoKey][google.cloud.kms.v1.CryptoKey] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey getCryptoKey(@Nullable CryptoKeyName name) {
     GetCryptoKeyRequest request =
@@ -1582,7 +1644,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.CryptoKey.name] of the
    *     [CryptoKey][google.cloud.kms.v1.CryptoKey] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey getCryptoKey(String name) {
     GetCryptoKeyRequest request = GetCryptoKeyRequest.newBuilder().setName(name).build();
@@ -1616,7 +1680,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey getCryptoKey(GetCryptoKeyRequest request) {
     return getCryptoKeyCallable().call(request);
@@ -1627,6 +1693,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * Returns metadata for a given [CryptoKey][google.cloud.kms.v1.CryptoKey], as well as its
    * [primary][google.cloud.kms.v1.CryptoKey.primary]
    * [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCryptoKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1678,7 +1750,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.CryptoKeyVersion.name] of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion getCryptoKeyVersion(@Nullable CryptoKeyVersionName name) {
     GetCryptoKeyVersionRequest request =
@@ -1712,7 +1786,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.CryptoKeyVersion.name] of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion getCryptoKeyVersion(String name) {
     GetCryptoKeyVersionRequest request =
@@ -1750,7 +1826,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion getCryptoKeyVersion(GetCryptoKeyVersionRequest request) {
     return getCryptoKeyVersionCallable().call(request);
@@ -1759,6 +1837,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Returns metadata for a given [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCryptoKeyVersion(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1819,7 +1903,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.CryptoKeyVersion.name] of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] public key to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PublicKey getPublicKey(@Nullable CryptoKeyVersionName name) {
     GetPublicKeyRequest request =
@@ -1854,7 +1940,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.CryptoKeyVersion.name] of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] public key to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PublicKey getPublicKey(String name) {
     GetPublicKeyRequest request = GetPublicKeyRequest.newBuilder().setName(name).build();
@@ -1894,7 +1982,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PublicKey getPublicKey(GetPublicKeyRequest request) {
     return getPublicKeyCallable().call(request);
@@ -1906,6 +1996,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * The [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] must be
    * [ASYMMETRIC_SIGN][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ASYMMETRIC_SIGN] or
    * [ASYMMETRIC_DECRYPT][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ASYMMETRIC_DECRYPT].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPublicKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -1961,7 +2057,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.ImportJob.name] of the
    *     [ImportJob][google.cloud.kms.v1.ImportJob] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ImportJob getImportJob(@Nullable ImportJobName name) {
     GetImportJobRequest request =
@@ -1991,7 +2089,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The [name][google.cloud.kms.v1.ImportJob.name] of the
    *     [ImportJob][google.cloud.kms.v1.ImportJob] to get.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ImportJob getImportJob(String name) {
     GetImportJobRequest request = GetImportJobRequest.newBuilder().setName(name).build();
@@ -2023,7 +2123,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ImportJob getImportJob(GetImportJobRequest request) {
     return getImportJobCallable().call(request);
@@ -2032,6 +2134,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Returns metadata for a given [ImportJob][google.cloud.kms.v1.ImportJob].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getImportJob(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2086,7 +2194,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * @param keyRingId Required. It must be unique within a location and match the regular expression
    *     `[a-zA-Z0-9_-]{1,63}`
    * @param keyRing Required. A [KeyRing][google.cloud.kms.v1.KeyRing] with initial field values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final KeyRing createKeyRing(
       @Nullable LocationName parent, String keyRingId, KeyRing keyRing) {
@@ -2125,7 +2235,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * @param keyRingId Required. It must be unique within a location and match the regular expression
    *     `[a-zA-Z0-9_-]{1,63}`
    * @param keyRing Required. A [KeyRing][google.cloud.kms.v1.KeyRing] with initial field values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final KeyRing createKeyRing(String parent, String keyRingId, KeyRing keyRing) {
     CreateKeyRingRequest request =
@@ -2162,7 +2274,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final KeyRing createKeyRing(CreateKeyRingRequest request) {
     return createKeyRingCallable().call(request);
@@ -2171,6 +2285,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Create a new [KeyRing][google.cloud.kms.v1.KeyRing] in a given Project and Location.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createKeyRing(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2232,7 +2352,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     expression `[a-zA-Z0-9_-]{1,63}`
    * @param cryptoKey Required. A [CryptoKey][google.cloud.kms.v1.CryptoKey] with initial field
    *     values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey createCryptoKey(
       @Nullable KeyRingName parent, String cryptoKeyId, CryptoKey cryptoKey) {
@@ -2278,7 +2400,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     expression `[a-zA-Z0-9_-]{1,63}`
    * @param cryptoKey Required. A [CryptoKey][google.cloud.kms.v1.CryptoKey] with initial field
    *     values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey createCryptoKey(String parent, String cryptoKeyId, CryptoKey cryptoKey) {
     CreateCryptoKeyRequest request =
@@ -2321,7 +2445,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey createCryptoKey(CreateCryptoKeyRequest request) {
     return createCryptoKeyCallable().call(request);
@@ -2335,6 +2461,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * <p>[CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] and
    * [CryptoKey.version_template.algorithm][google.cloud.kms.v1.CryptoKeyVersionTemplate.algorithm]
    * are required.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCryptoKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2396,7 +2528,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     [CryptoKeyVersions][google.cloud.kms.v1.CryptoKeyVersion].
    * @param cryptoKeyVersion Required. A [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion]
    *     with initial field values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion createCryptoKeyVersion(
       @Nullable CryptoKeyName parent, CryptoKeyVersion cryptoKeyVersion) {
@@ -2440,7 +2574,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     [CryptoKeyVersions][google.cloud.kms.v1.CryptoKeyVersion].
    * @param cryptoKeyVersion Required. A [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion]
    *     with initial field values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion createCryptoKeyVersion(
       String parent, CryptoKeyVersion cryptoKeyVersion) {
@@ -2483,7 +2619,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion createCryptoKeyVersion(CreateCryptoKeyVersionRequest request) {
     return createCryptoKeyVersionCallable().call(request);
@@ -2497,6 +2635,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * <p>The server will assign the next sequential id. If unset,
    * [state][google.cloud.kms.v1.CryptoKeyVersion.state] will be set to
    * [ENABLED][google.cloud.kms.v1.CryptoKeyVersion.CryptoKeyVersionState.ENABLED].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCryptoKeyVersion(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2558,7 +2702,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion importCryptoKeyVersion(ImportCryptoKeyVersionRequest request) {
     return importCryptoKeyVersionCallable().call(request);
@@ -2572,6 +2718,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * <p>The version ID will be assigned the next sequential id within the
    * [CryptoKey][google.cloud.kms.v1.CryptoKey].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importCryptoKeyVersion(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2634,7 +2786,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     expression `[a-zA-Z0-9_-]{1,63}`
    * @param importJob Required. An [ImportJob][google.cloud.kms.v1.ImportJob] with initial field
    *     values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ImportJob createImportJob(
       @Nullable KeyRingName parent, String importJobId, ImportJob importJob) {
@@ -2679,7 +2833,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     expression `[a-zA-Z0-9_-]{1,63}`
    * @param importJob Required. An [ImportJob][google.cloud.kms.v1.ImportJob] with initial field
    *     values.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ImportJob createImportJob(String parent, String importJobId, ImportJob importJob) {
     CreateImportJobRequest request =
@@ -2719,7 +2875,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ImportJob createImportJob(CreateImportJobRequest request) {
     return createImportJobCallable().call(request);
@@ -2731,6 +2889,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [KeyRing][google.cloud.kms.v1.KeyRing].
    *
    * <p>[ImportJob.import_method][google.cloud.kms.v1.ImportJob.import_method] is required.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createImportJob(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2781,7 +2945,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param cryptoKey Required. [CryptoKey][google.cloud.kms.v1.CryptoKey] with updated values.
    * @param updateMask Required. List of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey updateCryptoKey(CryptoKey cryptoKey, FieldMask updateMask) {
     UpdateCryptoKeyRequest request =
@@ -2816,7 +2982,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey updateCryptoKey(UpdateCryptoKeyRequest request) {
     return updateCryptoKeyCallable().call(request);
@@ -2825,6 +2993,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Update a [CryptoKey][google.cloud.kms.v1.CryptoKey].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCryptoKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -2884,7 +3058,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * @param cryptoKeyVersion Required. [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] with
    *     updated values.
    * @param updateMask Required. List of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion updateCryptoKeyVersion(
       CryptoKeyVersion cryptoKeyVersion, FieldMask updateMask) {
@@ -2928,7 +3104,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion updateCryptoKeyVersion(UpdateCryptoKeyVersionRequest request) {
     return updateCryptoKeyVersionCallable().call(request);
@@ -2945,6 +3123,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [DestroyCryptoKeyVersion][google.cloud.kms.v1.KeyManagementService.DestroyCryptoKeyVersion] and
    * [RestoreCryptoKeyVersion][google.cloud.kms.v1.KeyManagementService.RestoreCryptoKeyVersion] to
    * move between other states.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCryptoKeyVersion(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3007,7 +3191,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     larger than 64KiB. For [HSM][google.cloud.kms.v1.ProtectionLevel.HSM] keys, the combined
    *     length of the plaintext and additional_authenticated_data fields must be no larger than
    *     8KiB.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EncryptResponse encrypt(@Nullable ResourceName name, ByteString plaintext) {
     EncryptRequest request =
@@ -3053,7 +3239,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     larger than 64KiB. For [HSM][google.cloud.kms.v1.ProtectionLevel.HSM] keys, the combined
    *     length of the plaintext and additional_authenticated_data fields must be no larger than
    *     8KiB.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EncryptResponse encrypt(String name, ByteString plaintext) {
     EncryptRequest request =
@@ -3093,7 +3281,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EncryptResponse encrypt(EncryptRequest request) {
     return encryptCallable().call(request);
@@ -3105,6 +3295,11 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [Decrypt][google.cloud.kms.v1.KeyManagementService.Decrypt]. The
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] must be
    * [ENCRYPT_DECRYPT][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ENCRYPT_DECRYPT].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code encrypt(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3165,7 +3360,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     use for decryption. The server will choose the appropriate version.
    * @param ciphertext Required. The encrypted data originally returned in
    *     [EncryptResponse.ciphertext][google.cloud.kms.v1.EncryptResponse.ciphertext].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final DecryptResponse decrypt(@Nullable CryptoKeyName name, ByteString ciphertext) {
     DecryptRequest request =
@@ -3204,7 +3401,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     use for decryption. The server will choose the appropriate version.
    * @param ciphertext Required. The encrypted data originally returned in
    *     [EncryptResponse.ciphertext][google.cloud.kms.v1.EncryptResponse.ciphertext].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final DecryptResponse decrypt(String name, ByteString ciphertext) {
     DecryptRequest request =
@@ -3244,7 +3443,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final DecryptResponse decrypt(DecryptRequest request) {
     return decryptCallable().call(request);
@@ -3256,6 +3457,11 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [Encrypt][google.cloud.kms.v1.KeyManagementService.Encrypt]. The
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] must be
    * [ENCRYPT_DECRYPT][google.cloud.kms.v1.CryptoKey.CryptoKeyPurpose.ENCRYPT_DECRYPT].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code decrypt(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3318,7 +3524,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * @param digest Required. The digest of the data to sign. The digest must be produced with the
    *     same digest algorithm as specified by the key version's
    *     [algorithm][google.cloud.kms.v1.CryptoKeyVersion.algorithm].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AsymmetricSignResponse asymmetricSign(
       @Nullable CryptoKeyVersionName name, Digest digest) {
@@ -3361,7 +3569,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * @param digest Required. The digest of the data to sign. The digest must be produced with the
    *     same digest algorithm as specified by the key version's
    *     [algorithm][google.cloud.kms.v1.CryptoKeyVersion.algorithm].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AsymmetricSignResponse asymmetricSign(String name, Digest digest) {
     AsymmetricSignRequest request =
@@ -3404,7 +3614,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AsymmetricSignResponse asymmetricSign(AsymmetricSignRequest request) {
     return asymmetricSignCallable().call(request);
@@ -3416,6 +3628,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] ASYMMETRIC_SIGN, producing a
    * signature that can be verified with the public key retrieved from
    * [GetPublicKey][google.cloud.kms.v1.KeyManagementService.GetPublicKey].
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code asymmetricSign(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3482,7 +3700,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to use for decryption.
    * @param ciphertext Required. The data encrypted with the named
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion]'s public key using OAEP.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AsymmetricDecryptResponse asymmetricDecrypt(
       @Nullable CryptoKeyVersionName name, ByteString ciphertext) {
@@ -3525,7 +3745,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to use for decryption.
    * @param ciphertext Required. The data encrypted with the named
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion]'s public key using OAEP.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AsymmetricDecryptResponse asymmetricDecrypt(String name, ByteString ciphertext) {
     AsymmetricDecryptRequest request =
@@ -3568,7 +3790,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final AsymmetricDecryptResponse asymmetricDecrypt(AsymmetricDecryptRequest request) {
     return asymmetricDecryptCallable().call(request);
@@ -3580,6 +3804,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [GetPublicKey][google.cloud.kms.v1.KeyManagementService.GetPublicKey] corresponding to a
    * [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] with
    * [CryptoKey.purpose][google.cloud.kms.v1.CryptoKey.purpose] ASYMMETRIC_DECRYPT.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code asymmetricDecrypt(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3645,7 +3875,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     update.
    * @param cryptoKeyVersionId Required. The id of the child
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to use as primary.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey updateCryptoKeyPrimaryVersion(
       @Nullable CryptoKeyName name, String cryptoKeyVersionId) {
@@ -3686,7 +3918,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *     update.
    * @param cryptoKeyVersionId Required. The id of the child
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to use as primary.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey updateCryptoKeyPrimaryVersion(String name, String cryptoKeyVersionId) {
     UpdateCryptoKeyPrimaryVersionRequest request =
@@ -3726,7 +3960,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKey updateCryptoKeyPrimaryVersion(
       UpdateCryptoKeyPrimaryVersionRequest request) {
@@ -3739,6 +3975,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [Encrypt][google.cloud.kms.v1.KeyManagementService.Encrypt].
    *
    * <p>Returns an error if called on an asymmetric key.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateCryptoKeyPrimaryVersion(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3805,7 +4047,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to destroy.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion destroyCryptoKeyVersion(@Nullable CryptoKeyVersionName name) {
     DestroyCryptoKeyVersionRequest request =
@@ -3852,7 +4096,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to destroy.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion destroyCryptoKeyVersion(String name) {
     DestroyCryptoKeyVersionRequest request =
@@ -3903,7 +4149,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion destroyCryptoKeyVersion(DestroyCryptoKeyVersionRequest request) {
     return destroyCryptoKeyVersionCallable().call(request);
@@ -3925,6 +4173,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * <p>Before the [destroy_time][google.cloud.kms.v1.CryptoKeyVersion.destroy_time] is reached,
    * [RestoreCryptoKeyVersion][google.cloud.kms.v1.KeyManagementService.RestoreCryptoKeyVersion] may
    * be called to reverse the process.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code destroyCryptoKeyVersion(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -3989,7 +4243,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to restore.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion restoreCryptoKeyVersion(@Nullable CryptoKeyVersionName name) {
     RestoreCryptoKeyVersionRequest request =
@@ -4030,7 +4286,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the
    *     [CryptoKeyVersion][google.cloud.kms.v1.CryptoKeyVersion] to restore.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion restoreCryptoKeyVersion(String name) {
     RestoreCryptoKeyVersionRequest request =
@@ -4075,7 +4333,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CryptoKeyVersion restoreCryptoKeyVersion(RestoreCryptoKeyVersionRequest request) {
     return restoreCryptoKeyVersionCallable().call(request);
@@ -4091,6 +4351,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * [state][google.cloud.kms.v1.CryptoKeyVersion.state] will be set to
    * [DISABLED][google.cloud.kms.v1.CryptoKeyVersion.CryptoKeyVersionState.DISABLED], and
    * [destroy_time][google.cloud.kms.v1.CryptoKeyVersion.destroy_time] will be cleared.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code restoreCryptoKeyVersion(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -4152,7 +4418,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -4162,6 +4430,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. ADDED ONLY FOR MIXIN TESTS. Returns an empty
    * policy if the resource exists and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -4219,7 +4493,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLocationsPagedResponse listLocations(ListLocationsRequest request) {
     return listLocationsPagedCallable().call(request);
@@ -4263,6 +4539,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists information about the supported locations for this service.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLocations(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -4321,7 +4603,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Location getLocation(GetLocationRequest request) {
     return getLocationCallable().call(request);
@@ -4330,6 +4614,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets information about a location.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *
@@ -4380,7 +4670,9 @@ public class KeyManagementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -4390,6 +4682,12 @@ public class KeyManagementServiceClient implements BackgroundResource {
   /**
    * This is a different comment for TestIamPermissions in the yaml file that should clobber the
    * documentation in iam_policy.proto.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * KeyManagementServiceSettings}.
    *
    * <p>Sample code:
    *

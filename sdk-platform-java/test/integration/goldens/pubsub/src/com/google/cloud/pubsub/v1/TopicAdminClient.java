@@ -416,7 +416,9 @@ public class TopicAdminClient implements BackgroundResource {
    *     letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`),
    *     tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in
    *     length, and it must not start with `"goog"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Topic createTopic(@Nullable TopicName name) {
     Topic request = Topic.newBuilder().setName(name == null ? null : name.toString()).build();
@@ -447,7 +449,9 @@ public class TopicAdminClient implements BackgroundResource {
    *     letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`),
    *     tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in
    *     length, and it must not start with `"goog"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Topic createTopic(String name) {
     Topic request = Topic.newBuilder().setName(name).build();
@@ -483,7 +487,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Topic createTopic(Topic request) {
     return createTopicCallable().call(request);
@@ -493,6 +499,11 @@ public class TopicAdminClient implements BackgroundResource {
   /**
    * Creates the given topic with the given name. See the [resource name rules]
    * (https://cloud.google.com/pubsub/docs/admin#resource_names).
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTopic(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -546,7 +557,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Topic updateTopic(UpdateTopicRequest request) {
     return updateTopicCallable().call(request);
@@ -555,6 +568,11 @@ public class TopicAdminClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates an existing topic. Note that certain properties of a topic are not modifiable.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTopic(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -602,7 +620,9 @@ public class TopicAdminClient implements BackgroundResource {
    * @param topic Required. The messages in the request will be published on this topic. Format is
    *     `projects/{project}/topics/{topic}`.
    * @param messages Required. The messages to publish.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PublishResponse publish(@Nullable TopicName topic, List<PubsubMessage> messages) {
     PublishRequest request =
@@ -635,7 +655,9 @@ public class TopicAdminClient implements BackgroundResource {
    * @param topic Required. The messages in the request will be published on this topic. Format is
    *     `projects/{project}/topics/{topic}`.
    * @param messages Required. The messages to publish.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PublishResponse publish(String topic, List<PubsubMessage> messages) {
     PublishRequest request =
@@ -666,7 +688,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final PublishResponse publish(PublishRequest request) {
     return publishCallable().call(request);
@@ -675,6 +699,11 @@ public class TopicAdminClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Adds one or more messages to the topic. Returns `NOT_FOUND` if the topic does not exist.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code publish(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -720,7 +749,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. The name of the topic to get. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Topic getTopic(@Nullable TopicName topic) {
     GetTopicRequest request =
@@ -748,7 +779,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. The name of the topic to get. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Topic getTopic(String topic) {
     GetTopicRequest request = GetTopicRequest.newBuilder().setTopic(topic).build();
@@ -777,7 +810,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Topic getTopic(GetTopicRequest request) {
     return getTopicCallable().call(request);
@@ -786,6 +821,11 @@ public class TopicAdminClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets the configuration of a topic.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTopic(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -832,7 +872,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param project Required. The name of the project in which to list topics. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicsPagedResponse listTopics(@Nullable ProjectName project) {
     ListTopicsRequest request =
@@ -864,7 +906,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param project Required. The name of the project in which to list topics. Format is
    *     `projects/{project-id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicsPagedResponse listTopics(String project) {
     ListTopicsRequest request = ListTopicsRequest.newBuilder().setProject(project).build();
@@ -897,7 +941,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicsPagedResponse listTopics(ListTopicsRequest request) {
     return listTopicsPagedCallable().call(request);
@@ -937,6 +983,11 @@ public class TopicAdminClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists matching topics.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listTopics(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -994,7 +1045,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. The name of the topic that subscriptions are attached to. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicSubscriptionsPagedResponse listTopicSubscriptions(
       @Nullable TopicName topic) {
@@ -1027,7 +1080,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. The name of the topic that subscriptions are attached to. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicSubscriptionsPagedResponse listTopicSubscriptions(String topic) {
     ListTopicSubscriptionsRequest request =
@@ -1061,7 +1116,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicSubscriptionsPagedResponse listTopicSubscriptions(
       ListTopicSubscriptionsRequest request) {
@@ -1104,6 +1161,12 @@ public class TopicAdminClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists the names of the attached subscriptions on this topic.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listTopicSubscriptions(...)}
+   * on this client for simplicity, and configure retries or timeouts through {@code
+   * TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1166,7 +1229,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. The name of the topic that snapshots are attached to. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicSnapshotsPagedResponse listTopicSnapshots(@Nullable TopicName topic) {
     ListTopicSnapshotsRequest request =
@@ -1201,7 +1266,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. The name of the topic that snapshots are attached to. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicSnapshotsPagedResponse listTopicSnapshots(String topic) {
     ListTopicSnapshotsRequest request =
@@ -1238,7 +1305,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListTopicSnapshotsPagedResponse listTopicSnapshots(
       ListTopicSnapshotsRequest request) {
@@ -1287,6 +1356,12 @@ public class TopicAdminClient implements BackgroundResource {
    * [Seek](https://cloud.google.com/pubsub/docs/replay-overview) operations, which allow you to
    * manage message acknowledgments in bulk. That is, you can set the acknowledgment state of
    * messages in an existing subscription to the state captured by a snapshot.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listTopicSnapshots(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1347,7 +1422,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. Name of the topic to delete. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteTopic(@Nullable TopicName topic) {
     DeleteTopicRequest request =
@@ -1378,7 +1455,9 @@ public class TopicAdminClient implements BackgroundResource {
    *
    * @param topic Required. Name of the topic to delete. Format is
    *     `projects/{project}/topics/{topic}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteTopic(String topic) {
     DeleteTopicRequest request = DeleteTopicRequest.newBuilder().setTopic(topic).build();
@@ -1410,7 +1489,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteTopic(DeleteTopicRequest request) {
     deleteTopicCallable().call(request);
@@ -1422,6 +1503,11 @@ public class TopicAdminClient implements BackgroundResource {
    * topic is deleted, a new topic may be created with the same name; this is an entirely new topic
    * with none of the old configuration or subscriptions. Existing subscriptions to this topic are
    * not deleted, but their `topic` field is set to `_deleted-topic_`.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTopic(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1470,7 +1556,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final DetachSubscriptionResponse detachSubscription(DetachSubscriptionRequest request) {
     return detachSubscriptionCallable().call(request);
@@ -1481,6 +1569,12 @@ public class TopicAdminClient implements BackgroundResource {
    * Detaches a subscription from this topic. All messages retained in the subscription are dropped.
    * Subsequent `Pull` and `StreamingPull` requests will return FAILED_PRECONDITION. If the
    * subscription is a push subscription, pushes to the endpoint will stop.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code detachSubscription(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1533,7 +1627,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -1544,6 +1640,11 @@ public class TopicAdminClient implements BackgroundResource {
    * Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1594,7 +1695,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -1604,6 +1707,11 @@ public class TopicAdminClient implements BackgroundResource {
   /**
    * Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code TopicAdminSettings}.
    *
    * <p>Sample code:
    *
@@ -1657,7 +1765,9 @@ public class TopicAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -1671,6 +1781,12 @@ public class TopicAdminClient implements BackgroundResource {
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
    * warning.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code
+   * TopicAdminSettings}.
    *
    * <p>Sample code:
    *

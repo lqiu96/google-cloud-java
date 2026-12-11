@@ -176,7 +176,9 @@ public class BookshopClient implements BackgroundResource {
    *
    * @param booksCount
    * @param books
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book getBook(int booksCount, List<Book> books) {
     GetBookRequest request =
@@ -203,7 +205,9 @@ public class BookshopClient implements BackgroundResource {
    *
    * @param booksList
    * @param books
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book getBook(String booksList, List<Book> books) {
     GetBookRequest request =
@@ -233,7 +237,9 @@ public class BookshopClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Book getBook(GetBookRequest request) {
     return getBookCallable().call(request);
@@ -241,7 +247,12 @@ public class BookshopClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sample code:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBook(...)} on this client
+   * for simplicity, and configure retries or timeouts through {@code BookshopSettings}.
+   *
+   * <p>Sample code:
    *
    * <pre>{@code
    * // This snippet has been automatically generated and should be regarded as a code template only.

@@ -243,7 +243,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EchoResponse echoShouldGenerateAsUsual() {
     EchoRequest request = EchoRequest.newBuilder().build();
@@ -269,7 +271,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * }</pre>
    *
    * @param name
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EchoResponse echoShouldGenerateAsUsual(@Nullable FoobarName name) {
     EchoRequest request =
@@ -296,7 +300,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * }</pre>
    *
    * @param name
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EchoResponse echoShouldGenerateAsUsual(String name) {
     EchoRequest request = EchoRequest.newBuilder().setName(name).build();
@@ -327,7 +333,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final EchoResponse echoShouldGenerateAsUsual(EchoRequest request) {
     return echoShouldGenerateAsUsualCallable().call(request);
@@ -335,7 +343,13 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sample code:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * echoShouldGenerateAsUsual(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code EchoServiceShouldGeneratePartialUsualSettings}.
+   *
+   * <p>Sample code:
    *
    * <pre>{@code
    * // This snippet has been automatically generated and should be regarded as a code template only.
@@ -450,7 +464,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * <p><b>Warning: </b>This method is for internal use only. Please do not use it directly.
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   @InternalApi("This API is not intended for public consumption.")
   public final EchoResponse chatShouldGenerateAsInternal() {
@@ -479,7 +495,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * <p><b>Warning: </b>This method is for internal use only. Please do not use it directly.
    *
    * @param name
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   @InternalApi("This API is not intended for public consumption.")
   public final EchoResponse chatShouldGenerateAsInternal(@Nullable FoobarName name) {
@@ -509,7 +527,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * <p><b>Warning: </b>This method is for internal use only. Please do not use it directly.
    *
    * @param name
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   @InternalApi("This API is not intended for public consumption.")
   public final EchoResponse chatShouldGenerateAsInternal(String name) {
@@ -543,7 +563,9 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
    * <p><b>Warning: </b>This method is for internal use only. Please do not use it directly.
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   @InternalApi("This API is not intended for public consumption.")
   public final EchoResponse chatShouldGenerateAsInternal(EchoRequest request) {
@@ -552,7 +574,13 @@ public class EchoServiceShouldGeneratePartialUsualClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sample code:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * chatShouldGenerateAsInternal(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code EchoServiceShouldGeneratePartialUsualSettings}.
+   *
+   * <p>Sample code:
    *
    * <pre>{@code
    * // This snippet has been automatically generated and should be regarded as a code template only.

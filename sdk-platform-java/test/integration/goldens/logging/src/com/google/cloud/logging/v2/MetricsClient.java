@@ -287,7 +287,9 @@ public class MetricsClient implements BackgroundResource {
    *
    * @param parent Required. The name of the project containing the metrics:
    *     <p>"projects/[PROJECT_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogMetricsPagedResponse listLogMetrics(@Nullable ProjectName parent) {
     ListLogMetricsRequest request =
@@ -319,7 +321,9 @@ public class MetricsClient implements BackgroundResource {
    *
    * @param parent Required. The name of the project containing the metrics:
    *     <p>"projects/[PROJECT_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogMetricsPagedResponse listLogMetrics(String parent) {
     ListLogMetricsRequest request = ListLogMetricsRequest.newBuilder().setParent(parent).build();
@@ -352,7 +356,9 @@ public class MetricsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListLogMetricsPagedResponse listLogMetrics(ListLogMetricsRequest request) {
     return listLogMetricsPagedCallable().call(request);
@@ -393,6 +399,11 @@ public class MetricsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists logs-based metrics.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listLogMetrics(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MetricsSettings}.
    *
    * <p>Sample code:
    *
@@ -449,7 +460,9 @@ public class MetricsClient implements BackgroundResource {
    *
    * @param metricName Required. The resource name of the desired metric:
    *     <p>"projects/[PROJECT_ID]/metrics/[METRIC_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric getLogMetric(@Nullable LogMetricName metricName) {
     GetLogMetricRequest request =
@@ -479,7 +492,9 @@ public class MetricsClient implements BackgroundResource {
    *
    * @param metricName Required. The resource name of the desired metric:
    *     <p>"projects/[PROJECT_ID]/metrics/[METRIC_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric getLogMetric(String metricName) {
     GetLogMetricRequest request =
@@ -509,7 +524,9 @@ public class MetricsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric getLogMetric(GetLogMetricRequest request) {
     return getLogMetricCallable().call(request);
@@ -518,6 +535,11 @@ public class MetricsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets a logs-based metric.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLogMetric(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MetricsSettings}.
    *
    * <p>Sample code:
    *
@@ -566,7 +588,9 @@ public class MetricsClient implements BackgroundResource {
    *     <p>The new metric must be provided in the request.
    * @param metric Required. The new logs-based metric, which must not have an identifier that
    *     already exists.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric createLogMetric(@Nullable ProjectName parent, LogMetric metric) {
     CreateLogMetricRequest request =
@@ -601,7 +625,9 @@ public class MetricsClient implements BackgroundResource {
    *     <p>The new metric must be provided in the request.
    * @param metric Required. The new logs-based metric, which must not have an identifier that
    *     already exists.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric createLogMetric(String parent, LogMetric metric) {
     CreateLogMetricRequest request =
@@ -632,7 +658,9 @@ public class MetricsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric createLogMetric(CreateLogMetricRequest request) {
     return createLogMetricCallable().call(request);
@@ -641,6 +669,11 @@ public class MetricsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a logs-based metric.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createLogMetric(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MetricsSettings}.
    *
    * <p>Sample code:
    *
@@ -691,7 +724,9 @@ public class MetricsClient implements BackgroundResource {
    *     same as `[METRIC_ID]` If the metric does not exist in `[PROJECT_ID]`, then a new metric is
    *     created.
    * @param metric Required. The updated metric.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric updateLogMetric(@Nullable LogMetricName metricName, LogMetric metric) {
     UpdateLogMetricRequest request =
@@ -727,7 +762,9 @@ public class MetricsClient implements BackgroundResource {
    *     same as `[METRIC_ID]` If the metric does not exist in `[PROJECT_ID]`, then a new metric is
    *     created.
    * @param metric Required. The updated metric.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric updateLogMetric(String metricName, LogMetric metric) {
     UpdateLogMetricRequest request =
@@ -758,7 +795,9 @@ public class MetricsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final LogMetric updateLogMetric(UpdateLogMetricRequest request) {
     return updateLogMetricCallable().call(request);
@@ -767,6 +806,11 @@ public class MetricsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates or updates a logs-based metric.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLogMetric(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MetricsSettings}.
    *
    * <p>Sample code:
    *
@@ -812,7 +856,9 @@ public class MetricsClient implements BackgroundResource {
    *
    * @param metricName Required. The resource name of the metric to delete:
    *     <p>"projects/[PROJECT_ID]/metrics/[METRIC_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteLogMetric(@Nullable LogMetricName metricName) {
     DeleteLogMetricRequest request =
@@ -842,7 +888,9 @@ public class MetricsClient implements BackgroundResource {
    *
    * @param metricName Required. The resource name of the metric to delete:
    *     <p>"projects/[PROJECT_ID]/metrics/[METRIC_ID]"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteLogMetric(String metricName) {
     DeleteLogMetricRequest request =
@@ -872,7 +920,9 @@ public class MetricsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteLogMetric(DeleteLogMetricRequest request) {
     deleteLogMetricCallable().call(request);
@@ -881,6 +931,11 @@ public class MetricsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a logs-based metric.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteLogMetric(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code MetricsSettings}.
    *
    * <p>Sample code:
    *

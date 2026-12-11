@@ -744,7 +744,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of a bucket to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBucket(@Nullable BucketName name) {
     DeleteBucketRequest request =
@@ -771,7 +773,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of a bucket to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBucket(String name) {
     DeleteBucketRequest request = DeleteBucketRequest.newBuilder().setName(name).build();
@@ -802,7 +806,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteBucket(DeleteBucketRequest request) {
     deleteBucketCallable().call(request);
@@ -811,6 +817,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Permanently deletes an empty bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -856,7 +867,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of a bucket.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket getBucket(@Nullable BucketName name) {
     GetBucketRequest request =
@@ -883,7 +896,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of a bucket.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket getBucket(String name) {
     GetBucketRequest request = GetBucketRequest.newBuilder().setName(name).build();
@@ -915,7 +930,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket getBucket(GetBucketRequest request) {
     return getBucketCallable().call(request);
@@ -924,6 +941,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Returns metadata for the specified bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -978,7 +1000,9 @@ public class StorageClient implements BackgroundResource {
    * @param bucketId Required. The ID to use for this bucket, which will become the final component
    *     of the bucket's resource name. For example, the value `foo` might result in a bucket with
    *     the name `projects/123456/buckets/foo`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket createBucket(@Nullable ProjectName parent, Bucket bucket, String bucketId) {
     CreateBucketRequest request =
@@ -1017,7 +1041,9 @@ public class StorageClient implements BackgroundResource {
    * @param bucketId Required. The ID to use for this bucket, which will become the final component
    *     of the bucket's resource name. For example, the value `foo` might result in a bucket with
    *     the name `projects/123456/buckets/foo`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket createBucket(String parent, Bucket bucket, String bucketId) {
     CreateBucketRequest request =
@@ -1055,7 +1081,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket createBucket(CreateBucketRequest request) {
     return createBucketCallable().call(request);
@@ -1064,6 +1092,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -1113,7 +1146,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The project whose buckets we are listing.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(@Nullable ProjectName parent) {
     ListBucketsRequest request =
@@ -1144,7 +1179,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The project whose buckets we are listing.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(String parent) {
     ListBucketsRequest request = ListBucketsRequest.newBuilder().setParent(parent).build();
@@ -1179,7 +1216,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListBucketsPagedResponse listBuckets(ListBucketsRequest request) {
     return listBucketsPagedCallable().call(request);
@@ -1222,6 +1261,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves a list of buckets for a given project.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBuckets(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -1278,7 +1322,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param bucket Required. Name of a bucket.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket lockBucketRetentionPolicy(@Nullable BucketName bucket) {
     LockBucketRetentionPolicyRequest request =
@@ -1307,7 +1353,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param bucket Required. Name of a bucket.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket lockBucketRetentionPolicy(String bucket) {
     LockBucketRetentionPolicyRequest request =
@@ -1338,7 +1386,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket lockBucketRetentionPolicy(LockBucketRetentionPolicyRequest request) {
     return lockBucketRetentionPolicyCallable().call(request);
@@ -1347,6 +1397,12 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Locks retention policy on a bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * lockBucketRetentionPolicy(...)} on this client for simplicity, and configure retries or
+   * timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -1397,7 +1453,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param resource REQUIRED: The resource for which the policy is being requested. See the
    *     operation documentation for the appropriate value for this field.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
@@ -1430,7 +1488,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param resource REQUIRED: The resource for which the policy is being requested. See the
    *     operation documentation for the appropriate value for this field.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(String resource) {
     GetIamPolicyRequest request = GetIamPolicyRequest.newBuilder().setResource(resource).build();
@@ -1464,7 +1524,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy getIamPolicy(GetIamPolicyRequest request) {
     return getIamPolicyCallable().call(request);
@@ -1475,6 +1537,11 @@ public class StorageClient implements BackgroundResource {
    * Gets the IAM policy for a specified bucket or object. The `resource` field in the request
    * should be projects/_/buckets/&lt;bucket_name&gt; for a bucket or
    * projects/_/buckets/&lt;bucket_name&gt;/objects/&lt;object_name&gt; for an object.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -1529,7 +1596,9 @@ public class StorageClient implements BackgroundResource {
    * @param policy REQUIRED: The complete policy to be applied to the `resource`. The size of the
    *     policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Cloud
    *     Platform services (such as Projects) might reject them.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(@Nullable ResourceName resource, Policy policy) {
     SetIamPolicyRequest request =
@@ -1567,7 +1636,9 @@ public class StorageClient implements BackgroundResource {
    * @param policy REQUIRED: The complete policy to be applied to the `resource`. The size of the
    *     policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Cloud
    *     Platform services (such as Projects) might reject them.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(String resource, Policy policy) {
     SetIamPolicyRequest request =
@@ -1603,7 +1674,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Policy setIamPolicy(SetIamPolicyRequest request) {
     return setIamPolicyCallable().call(request);
@@ -1614,6 +1687,11 @@ public class StorageClient implements BackgroundResource {
    * Updates an IAM policy for the specified bucket or object. The `resource` field in the request
    * should be projects/_/buckets/&lt;bucket_name&gt; for a bucket or
    * projects/_/buckets/&lt;bucket_name&gt;/objects/&lt;object_name&gt; for an object.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -1670,7 +1748,9 @@ public class StorageClient implements BackgroundResource {
    * @param permissions The set of permissions to check for the `resource`. Permissions with
    *     wildcards (such as '&#42;' or 'storage.&#42;') are not allowed. For more information see
    *     [IAM Overview](https://cloud.google.com/iam/docs/overview#permissions).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(
       @Nullable ResourceName resource, List<String> permissions) {
@@ -1710,7 +1790,9 @@ public class StorageClient implements BackgroundResource {
    * @param permissions The set of permissions to check for the `resource`. Permissions with
    *     wildcards (such as '&#42;' or 'storage.&#42;') are not allowed. For more information see
    *     [IAM Overview](https://cloud.google.com/iam/docs/overview#permissions).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(
       String resource, List<String> permissions) {
@@ -1750,7 +1832,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final TestIamPermissionsResponse testIamPermissions(TestIamPermissionsRequest request) {
     return testIamPermissionsCallable().call(request);
@@ -1762,6 +1846,11 @@ public class StorageClient implements BackgroundResource {
    * caller. The `resource` field in the request should be projects/_/buckets/&lt;bucket_name&gt;
    * for a bucket or projects/_/buckets/&lt;bucket_name&gt;/objects/&lt;object_name&gt; for an
    * object.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -1819,7 +1908,9 @@ public class StorageClient implements BackgroundResource {
    *     field's value.
    *     <p>Not specifying any fields is an error. Not specifying a field while setting that field
    *     to a non-default value is an error.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket updateBucket(Bucket bucket, FieldMask updateMask) {
     UpdateBucketRequest request =
@@ -1854,7 +1945,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Bucket updateBucket(UpdateBucketRequest request) {
     return updateBucketCallable().call(request);
@@ -1863,6 +1956,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a bucket. Equivalent to JSON API's storage.buckets.patch method.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBucket(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -1911,7 +2009,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The parent bucket of the notification.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteNotification(@Nullable NotificationName name) {
     DeleteNotificationRequest request =
@@ -1940,7 +2040,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The parent bucket of the notification.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteNotification(String name) {
     DeleteNotificationRequest request =
@@ -1970,7 +2072,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteNotification(DeleteNotificationRequest request) {
     deleteNotificationCallable().call(request);
@@ -1979,6 +2083,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Permanently deletes a notification subscription.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteNotification(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2023,7 +2132,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param name Required. The parent bucket of the notification. Format:
    *     `projects/{project}/buckets/{bucket}/notificationConfigs/{notification}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Notification getNotification(@Nullable BucketName name) {
     GetNotificationRequest request =
@@ -2051,7 +2162,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param name Required. The parent bucket of the notification. Format:
    *     `projects/{project}/buckets/{bucket}/notificationConfigs/{notification}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Notification getNotification(String name) {
     GetNotificationRequest request = GetNotificationRequest.newBuilder().setName(name).build();
@@ -2080,7 +2193,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Notification getNotification(GetNotificationRequest request) {
     return getNotificationCallable().call(request);
@@ -2089,6 +2204,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * View a notification config.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNotification(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2136,7 +2256,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param parent Required. The bucket to which this notification belongs.
    * @param notification Required. Properties of the notification to be inserted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Notification createNotification(
       @Nullable ProjectName parent, Notification notification) {
@@ -2171,7 +2293,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param parent Required. The bucket to which this notification belongs.
    * @param notification Required. Properties of the notification to be inserted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Notification createNotification(String parent, Notification notification) {
     CreateNotificationRequest request =
@@ -2207,7 +2331,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Notification createNotification(CreateNotificationRequest request) {
     return createNotificationCallable().call(request);
@@ -2218,6 +2344,11 @@ public class StorageClient implements BackgroundResource {
    * Creates a notification subscription for a given bucket. These notifications, when triggered,
    * publish messages to the specified Pub/Sub topics. See
    * https://cloud.google.com/storage/docs/pubsub-notifications.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createNotification(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2265,7 +2396,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Name of a Google Cloud Storage bucket.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListNotificationsPagedResponse listNotifications(@Nullable ProjectName parent) {
     ListNotificationsRequest request =
@@ -2296,7 +2429,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Name of a Google Cloud Storage bucket.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListNotificationsPagedResponse listNotifications(String parent) {
     ListNotificationsRequest request =
@@ -2330,7 +2465,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListNotificationsPagedResponse listNotifications(ListNotificationsRequest request) {
     return listNotificationsPagedCallable().call(request);
@@ -2372,6 +2509,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves a list of notification subscriptions for a given bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listNotifications(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2440,7 +2582,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Object composeObject(ComposeObjectRequest request) {
     return composeObjectCallable().call(request);
@@ -2449,6 +2593,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Concatenates a list of existing objects into a new object in the same bucket.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code composeObject(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2505,7 +2654,9 @@ public class StorageClient implements BackgroundResource {
    * @param bucket Required. Name of the bucket in which the object resides.
    * @param object Required. The name of the finalized object to delete. Note: If you want to delete
    *     an unfinalized resumable upload please use `CancelResumableWrite`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteObject(String bucket, String object) {
     DeleteObjectRequest request =
@@ -2539,7 +2690,9 @@ public class StorageClient implements BackgroundResource {
    *     an unfinalized resumable upload please use `CancelResumableWrite`.
    * @param generation If present, permanently deletes a specific revision of this object (as
    *     opposed to the latest version, the default).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteObject(String bucket, String object, long generation) {
     DeleteObjectRequest request =
@@ -2581,7 +2734,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteObject(DeleteObjectRequest request) {
     deleteObjectCallable().call(request);
@@ -2591,6 +2746,11 @@ public class StorageClient implements BackgroundResource {
   /**
    * Deletes an object and its metadata. Deletions are permanent if versioning is not enabled for
    * the bucket, or if the `generation` parameter is used.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteObject(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2642,7 +2802,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param uploadId Required. The upload_id of the resumable upload to cancel. This should be
    *     copied from the `upload_id` field of `StartResumableWriteResponse`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CancelResumableWriteResponse cancelResumableWrite(String uploadId) {
     CancelResumableWriteRequest request =
@@ -2670,7 +2832,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CancelResumableWriteResponse cancelResumableWrite(
       CancelResumableWriteRequest request) {
@@ -2680,6 +2844,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Cancels an in-progress resumable upload.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelResumableWrite(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2725,7 +2894,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param bucket Required. Name of the bucket in which the object resides.
    * @param object Required. Name of the object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Object getObject(String bucket, String object) {
     GetObjectRequest request =
@@ -2757,7 +2928,9 @@ public class StorageClient implements BackgroundResource {
    * @param object Required. Name of the object.
    * @param generation If present, selects a specific revision of this object (as opposed to the
    *     latest version, the default).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Object getObject(String bucket, String object, long generation) {
     GetObjectRequest request =
@@ -2799,7 +2972,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Object getObject(GetObjectRequest request) {
     return getObjectCallable().call(request);
@@ -2808,6 +2983,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves an object's metadata.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getObject(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -2908,7 +3088,9 @@ public class StorageClient implements BackgroundResource {
    *     field's value.
    *     <p>Not specifying any fields is an error. Not specifying a field while setting that field
    *     to a non-default value is an error.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Object updateObject(Object object, FieldMask updateMask) {
     UpdateObjectRequest request =
@@ -2945,7 +3127,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final Object updateObject(UpdateObjectRequest request) {
     return updateObjectCallable().call(request);
@@ -2954,6 +3138,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates an object's metadata. Equivalent to JSON API's storage.objects.patch.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateObject(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3093,7 +3282,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Name of the bucket in which to look for objects.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListObjectsPagedResponse listObjects(@Nullable ProjectName parent) {
     ListObjectsRequest request =
@@ -3124,7 +3315,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Name of the bucket in which to look for objects.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListObjectsPagedResponse listObjects(String parent) {
     ListObjectsRequest request = ListObjectsRequest.newBuilder().setParent(parent).build();
@@ -3164,7 +3357,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListObjectsPagedResponse listObjects(ListObjectsRequest request) {
     return listObjectsPagedCallable().call(request);
@@ -3212,6 +3407,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves a list of objects matching the criteria.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listObjects(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3300,7 +3500,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final RewriteResponse rewriteObject(RewriteObjectRequest request) {
     return rewriteObjectCallable().call(request);
@@ -3309,6 +3511,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Rewrites a source object to a destination object. Optionally overrides metadata.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rewriteObject(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3382,7 +3589,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final StartResumableWriteResponse startResumableWrite(StartResumableWriteRequest request) {
     return startResumableWriteCallable().call(request);
@@ -3392,6 +3601,11 @@ public class StorageClient implements BackgroundResource {
   /**
    * Starts a resumable write. How long the write operation remains valid, and what happens when the
    * write operation becomes invalid, are service-dependent.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code startResumableWrite(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3450,7 +3664,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param uploadId Required. The name of the resume token for the object whose write status is
    *     being requested.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final QueryWriteStatusResponse queryWriteStatus(String uploadId) {
     QueryWriteStatusRequest request =
@@ -3491,7 +3707,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final QueryWriteStatusResponse queryWriteStatus(QueryWriteStatusRequest request) {
     return queryWriteStatusCallable().call(request);
@@ -3510,6 +3728,11 @@ public class StorageClient implements BackgroundResource {
    * and needs to know which data can be safely evicted. For any sequence of `QueryWriteStatus()`
    * calls for a given object name, the sequence of returned `persisted_size` values will be
    * non-decreasing.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryWriteStatus(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3557,7 +3780,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param project Required. Project ID, in the format of "projects/&lt;projectIdentifier&gt;".
    *     &lt;projectIdentifier&gt; can be the project ID or project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ServiceAccount getServiceAccount(@Nullable ProjectName project) {
     GetServiceAccountRequest request =
@@ -3587,7 +3812,9 @@ public class StorageClient implements BackgroundResource {
    *
    * @param project Required. Project ID, in the format of "projects/&lt;projectIdentifier&gt;".
    *     &lt;projectIdentifier&gt; can be the project ID or project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ServiceAccount getServiceAccount(String project) {
     GetServiceAccountRequest request =
@@ -3617,7 +3844,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ServiceAccount getServiceAccount(GetServiceAccountRequest request) {
     return getServiceAccountCallable().call(request);
@@ -3626,6 +3855,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Retrieves the name of a project's Google Cloud Storage service account.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceAccount(...)} on
+   * this client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3674,7 +3908,9 @@ public class StorageClient implements BackgroundResource {
    *     format of "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the
    *     project ID or project number.
    * @param serviceAccountEmail Required. The service account to create the HMAC for.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CreateHmacKeyResponse createHmacKey(
       @Nullable ProjectName project, String serviceAccountEmail) {
@@ -3709,7 +3945,9 @@ public class StorageClient implements BackgroundResource {
    *     format of "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the
    *     project ID or project number.
    * @param serviceAccountEmail Required. The service account to create the HMAC for.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CreateHmacKeyResponse createHmacKey(String project, String serviceAccountEmail) {
     CreateHmacKeyRequest request =
@@ -3743,7 +3981,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final CreateHmacKeyResponse createHmacKey(CreateHmacKeyRequest request) {
     return createHmacKeyCallable().call(request);
@@ -3752,6 +3992,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new HMAC key for the given service account.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createHmacKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3801,7 +4046,9 @@ public class StorageClient implements BackgroundResource {
    * @param project Required. The project that owns the HMAC key, in the format of
    *     "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the project ID or
    *     project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteHmacKey(String accessId, @Nullable ProjectName project) {
     DeleteHmacKeyRequest request =
@@ -3835,7 +4082,9 @@ public class StorageClient implements BackgroundResource {
    * @param project Required. The project that owns the HMAC key, in the format of
    *     "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the project ID or
    *     project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteHmacKey(String accessId, String project) {
     DeleteHmacKeyRequest request =
@@ -3866,7 +4115,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final void deleteHmacKey(DeleteHmacKeyRequest request) {
     deleteHmacKeyCallable().call(request);
@@ -3875,6 +4126,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a given HMAC key. Key must be in an INACTIVE state.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteHmacKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -3923,7 +4179,9 @@ public class StorageClient implements BackgroundResource {
    * @param project Required. The project the HMAC key lies in, in the format of
    *     "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the project ID or
    *     project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final HmacKeyMetadata getHmacKey(String accessId, @Nullable ProjectName project) {
     GetHmacKeyRequest request =
@@ -3957,7 +4215,9 @@ public class StorageClient implements BackgroundResource {
    * @param project Required. The project the HMAC key lies in, in the format of
    *     "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the project ID or
    *     project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final HmacKeyMetadata getHmacKey(String accessId, String project) {
     GetHmacKeyRequest request =
@@ -3988,7 +4248,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final HmacKeyMetadata getHmacKey(GetHmacKeyRequest request) {
     return getHmacKeyCallable().call(request);
@@ -3997,6 +4259,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Gets an existing HMAC key metadata for the given id.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHmacKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -4045,7 +4312,9 @@ public class StorageClient implements BackgroundResource {
    * @param project Required. The project to list HMAC keys for, in the format of
    *     "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the project ID or
    *     project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListHmacKeysPagedResponse listHmacKeys(@Nullable ProjectName project) {
     ListHmacKeysRequest request =
@@ -4078,7 +4347,9 @@ public class StorageClient implements BackgroundResource {
    * @param project Required. The project to list HMAC keys for, in the format of
    *     "projects/&lt;projectIdentifier&gt;". &lt;projectIdentifier&gt; can be the project ID or
    *     project number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListHmacKeysPagedResponse listHmacKeys(String project) {
     ListHmacKeysRequest request = ListHmacKeysRequest.newBuilder().setProject(project).build();
@@ -4113,7 +4384,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final ListHmacKeysPagedResponse listHmacKeys(ListHmacKeysRequest request) {
     return listHmacKeysPagedCallable().call(request);
@@ -4157,6 +4430,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Lists HMAC keys under a given project with the additional filters provided.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listHmacKeys(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
@@ -4218,7 +4496,9 @@ public class StorageClient implements BackgroundResource {
    *     used to identify the key.
    * @param updateMask Update mask for hmac_key. Not specifying any fields will mean only the
    *     `state` field is updated to the value specified in `hmac_key`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final HmacKeyMetadata updateHmacKey(HmacKeyMetadata hmacKey, FieldMask updateMask) {
     UpdateHmacKeyRequest request =
@@ -4249,7 +4529,9 @@ public class StorageClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails. Inspect
+   *     getStatusCode().getCode() for the canonical status code and getErrorDetails() for
+   *     structured error details.
    */
   public final HmacKeyMetadata updateHmacKey(UpdateHmacKeyRequest request) {
     return updateHmacKeyCallable().call(request);
@@ -4258,6 +4540,11 @@ public class StorageClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a given HMAC key state between ACTIVE and INACTIVE.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateHmacKey(...)} on this
+   * client for simplicity, and configure retries or timeouts through {@code StorageSettings}.
    *
    * <p>Sample code:
    *
