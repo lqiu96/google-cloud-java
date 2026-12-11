@@ -34,7 +34,6 @@ package com.google.auth.oauth2;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -94,10 +93,10 @@ class DefaultCredentialsProviderTest {
   }
 
   private static final String USER_CLIENT_SECRET = "jakuaL9YyieakhECKL2SwZcu";
-  private static final String USER_CLIENT_ID = "ya29.1.AADtN_UtlxN3PuGAxrN2XQnZTVRvDyVWnYq4I6dws";
+  private static final String USER_CLIENT_ID = "test-client-id";
   private static final String GCLOUDSDK_CLIENT_ID =
       "764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com";
-  private static final String REFRESH_TOKEN = "1/Tl6awhpFjkMkSJoj1xsli0H2eL5YsMgU_NKPY2TyGWY";
+  private static final String REFRESH_TOKEN = "test-refresh-token";
   private static final String ACCESS_TOKEN = "1/MkSJoj1xsli0AccessToken_NKPY2";
   private static final String SA_CLIENT_EMAIL =
       "36680232662-vrd7ji19qe3nelgchd0ah2csanun6bnr@developer.gserviceaccount.com";
@@ -255,43 +254,30 @@ class DefaultCredentialsProviderTest {
   }
 
   @Test
-  void getDefaultCredentials_appEngineClassWithoutRuntime_NotFoundError() {
-    MockHttpTransportFactory transportFactory = new MockHttpTransportFactory();
+  void getDefaultCredentials_appEngineRuntimeWithoutJettyLogger_returnsComputeCredentials()
+      throws IOException {
+    MockMetadataServerTransportFactory transportFactory = new MockMetadataServerTransportFactory();
+    transportFactory.transport.setServiceAccountEmail(SA_CLIENT_EMAIL);
     TestDefaultCredentialsProvider testProvider = new TestDefaultCredentialsProvider();
-    testProvider.addType(MockOffAppEngineSystemProperty.class);
-    testProvider.setProperty("isOnGAEStandard7", "true");
+    testProvider.setProperty("com.google.appengine.runtime.version", "Google App Engine/2.0.33");
 
-    IOException e =
-        assertThrows(IOException.class, () -> testProvider.getDefaultCredentials(transportFactory));
-    String message = e.getMessage();
-    assertEquals(DefaultCredentialsProvider.CLOUDSDK_MISSING_CREDENTIALS, message);
+    GoogleCredentials defaultCredentials = testProvider.getDefaultCredentials(transportFactory);
+
+    assertInstanceOf(ComputeEngineCredentials.class, defaultCredentials);
+    Map<String, List<String>> metadata = defaultCredentials.getRequestMetadata(CALL_URI);
+    TestUtils.assertContainsBearerToken(metadata, ACCESS_TOKEN);
   }
 
   @Test
-  void getDefaultCredentials_appEngineRuntimeWithoutClass_throwsHelpfulLoadError() {
-    MockHttpTransportFactory transportFactory = new MockHttpTransportFactory();
+  void getDefaultCredentials_appEngineSkipEnvVarSet_returnsComputeCredentials() throws IOException {
+    MockMetadataServerTransportFactory transportFactory = new MockMetadataServerTransportFactory();
     TestDefaultCredentialsProvider testProvider = new TestDefaultCredentialsProvider();
-    testProvider.addType(MockAppEngineSystemProperty.class);
-    testProvider.setProperty("isOnGAEStandard7", "true");
+    testProvider.setProperty("com.google.appengine.runtime.version", "Google App Engine/2.0.33");
+    testProvider.setEnv("GOOGLE_APPLICATION_CREDENTIALS_SKIP_APP_ENGINE", "true");
 
-    IOException e =
-        assertThrows(IOException.class, () -> testProvider.getDefaultCredentials(transportFactory));
-    String message = e.getMessage();
-    assertNotEquals(DefaultCredentialsProvider.CLOUDSDK_MISSING_CREDENTIALS, message);
-    assertTrue(message.contains("Check that the App Engine SDK is deployed."));
-  }
+    GoogleCredentials defaultCredentials = testProvider.getDefaultCredentials(transportFactory);
 
-  @Test
-  void getDefaultCredentials_appEngineSkipWorks_retrievesCloudShellCredential() throws IOException {
-    MockHttpTransportFactory transportFactory = new MockHttpTransportFactory();
-    TestDefaultCredentialsProvider testProvider = new TestDefaultCredentialsProvider();
-    testProvider.addType(MockOffAppEngineSystemProperty.class);
-    testProvider.setEnv(DefaultCredentialsProvider.CLOUD_SHELL_ENV_VAR, "9090");
-    testProvider.setEnv(DefaultCredentialsProvider.SKIP_APP_ENGINE_ENV_VAR, "true");
-    testProvider.setProperty("isOnGAEStanadard7", "true");
-    GoogleCredentials credentials = testProvider.getDefaultCredentials(transportFactory);
-    assertNotNull(credentials);
-    assertInstanceOf(CloudShellCredentials.class, credentials);
+    assertInstanceOf(ComputeEngineCredentials.class, defaultCredentials);
   }
 
   @Test
@@ -711,17 +697,6 @@ class DefaultCredentialsProviderTest {
     TestUtils.assertContainsBearerToken(metadata, accessToken);
   }
 
-  public static class MockAppEngineCredentials extends GoogleCredentials {
-    private static final long serialVersionUID = 2695173591854484322L;
-
-    public MockAppEngineCredentials(Collection<String> scopes) {}
-
-    @Override
-    public AccessToken refreshAccessToken() throws IOException {
-      return null;
-    }
-  }
-
   @Test
   void getDefaultCredentials_envVarSet_serviceAccountCredentials_correctCredentialInfo()
       throws IOException {
@@ -842,46 +817,6 @@ class DefaultCredentialsProviderTest {
     assertNull(credentialInfo.get("Principal"));
   }
 
-  /*
-   * App Engine is detected by calling SystemProperty.environment.value() via Reflection.
-   * The following mock types simulate the shape and behavior of that call sequence.
-   */
-
-  private static class MockAppEngineSystemProperty {
-
-    @SuppressWarnings("unused")
-    public static final MockEnvironment environment =
-        new MockEnvironment(MockEnvironmentEnum.PRODUCTION);
-  }
-
-  private static class MockOffAppEngineSystemProperty {
-
-    @SuppressWarnings("unused")
-    public static final MockEnvironment environment = new MockEnvironment(null);
-  }
-
-  private enum MockEnvironmentEnum {
-    PRODUCTION,
-    DEVELOPMENT;
-  }
-
-  public static class MockEnvironment {
-
-    private final MockEnvironmentEnum innerValue;
-
-    MockEnvironment(MockEnvironmentEnum value) {
-      this.innerValue = value;
-    }
-
-    public MockEnvironmentEnum value() {
-      return innerValue;
-    }
-  }
-
-  /*
-   * End of types simulating SystemProperty.environment.value() to detect App Engine.
-   */
-
   static class MockRequestCountingTransport extends MockHttpTransport {
     int requestCount = 0;
 
@@ -905,7 +840,6 @@ class DefaultCredentialsProviderTest {
 
   static class TestDefaultCredentialsProvider extends DefaultCredentialsProvider {
 
-    private final Map<String, Class<?>> types = new HashMap<>();
     private final Map<String, String> variables = new HashMap<>();
     private final Map<String, String> properties = new HashMap<>();
     private final Map<String, InputStream> files = new HashMap<>();
@@ -915,10 +849,6 @@ class DefaultCredentialsProviderTest {
 
     void addFile(String file, InputStream stream) {
       files.put(file, stream);
-    }
-
-    void addType(Class<?> type) {
-      types.put(DefaultCredentialsProvider.APP_ENGINE_SIGNAL_CLASS, type);
     }
 
     @Override
@@ -938,20 +868,6 @@ class DefaultCredentialsProviderTest {
 
     void setProperty(String property, @Nullable String value) {
       properties.put(property, value);
-    }
-
-    @Override
-    Class<?> forName(String className) throws ClassNotFoundException {
-      Class<?> lookup = types.get(className);
-      if (lookup != null) {
-        return lookup;
-      }
-      throw new ClassNotFoundException("TestDefaultCredentialProvider: Class not found.");
-    }
-
-    @Override
-    protected boolean isOnGAEStandard7() {
-      return getProperty("isOnGAEStandard7", "false").equals("true");
     }
 
     @Override
