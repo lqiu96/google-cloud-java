@@ -32,7 +32,9 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <github.global.server>github</github.global.server>
     <site.installationModule>google-cloud-bigquery-jdbc</site.installationModule>
-    <skipShade>false</skipShade>
+    <!-- Default to shade.skip so -Pquick-build and -Dshade.skip=true skip shading while
+         preserving -DskipShade=... overrides (e.g. Makefile). -->
+    <skipShade>${shade.skip}</skipShade>
     <!-- Default for @{argLine} in the failsafe configuration below, so a plain build resolves it
          to nothing while jacoco:prepare-agent (make full-coverage) can still inject its agent. -->
     <argLine></argLine>
