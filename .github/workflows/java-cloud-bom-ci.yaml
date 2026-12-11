@@ -18,6 +18,7 @@ permissions:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 name: java-cloud-bom ci
 env:
   BUILD_SUBDIR: java-cloud-bom
@@ -29,6 +30,7 @@ concurrency:
 
 jobs:
   filter:
+    if: ${{ github.event.pull_request.draft == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -48,7 +50,10 @@ jobs:
             - 'java-shared-config/**'
   dependencies:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: >-
+      needs.filter.outputs.library == 'true' &&
+      !(github.head_ref == 'release-please--branches--main' &&
+        endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -105,14 +110,19 @@ jobs:
       with:
         bom-path: java-cloud-bom/libraries-bom/pom.xml
     - name: Ensure the BOM has valid content (at releases)
-      if: github.head_ref == 'release-please--branches--main'
+      if: >-
+        github.head_ref == 'release-please--branches--main' &&
+        !endsWith(github.event.pull_request.title, 'SNAPSHOT')
       run: |
         mvn -B -V -ntp verify -Dtest="BomContentTest#testLibrariesBom"
       working-directory: java-cloud-bom/tests
 
   test-invalid-bom:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: >-
+      needs.filter.outputs.library == 'true' &&
+      !(github.head_ref == 'release-please--branches--main' &&
+        endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -142,7 +152,10 @@ jobs:
 
   dashboard:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' }}
+    if: >-
+      needs.filter.outputs.library == 'true' &&
+      !(github.head_ref == 'release-please--branches--main' &&
+        endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -161,7 +174,11 @@ jobs:
 
   shared-dependencies-convergence:
     needs: filter
-    if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' && github.head_ref == 'release-please--branches--main' }}
+    if: >-
+      needs.filter.outputs.library == 'true' &&
+      github.repository_owner == 'googleapis' &&
+      github.head_ref == 'release-please--branches--main' &&
+      !endsWith(github.event.pull_request.title, 'SNAPSHOT')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

@@ -18,6 +18,7 @@ permissions:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
@@ -134,7 +135,11 @@ jobs:
   # detect which libraries have changed
   changes:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: >-
+      needs.generated-libraries-filter.outputs.runnable == 'true' &&
+      github.event.pull_request.draft == false &&
+      !(github.head_ref == 'release-please--branches--main' &&
+        endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -376,7 +381,11 @@ jobs:
         run: echo "Success!"
   windows:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.build == 'true' }}
+    if: >-
+      needs.generated-libraries-filter.outputs.build == 'true' &&
+      github.event.pull_request.draft == false &&
+      !(github.head_ref == 'release-please--branches--main' &&
+        endsWith(github.event.pull_request.title, 'SNAPSHOT'))
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -437,6 +446,7 @@ jobs:
     needs: generated-libraries-filter
     if: |
       needs.generated-libraries-filter.outputs.runnable == 'true' &&
+      github.event.pull_request.draft == false &&
       github.head_ref == 'release-please--branches--main' &&
       !endsWith(github.event.pull_request.title, 'SNAPSHOT')
     runs-on: ubuntu-latest
@@ -459,7 +469,9 @@ jobs:
     - run: mvn -B -ntp enforcer:enforce@enforce-banned-duplicate-classes -T 1C
   gapic-libraries-bom:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.pom == 'true' }}
+    if: >-
+      needs.generated-libraries-filter.outputs.pom == 'true' &&
+      github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
