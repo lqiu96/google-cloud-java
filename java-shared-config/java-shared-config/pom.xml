@@ -167,6 +167,10 @@
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>clirr-maven-plugin</artifactId>
           <version>2.8</version>
+          <configuration>
+            <ignoredDifferencesFile>clirr-ignored-differences.xml</ignoredDifferencesFile>
+            <logResults>true</logResults>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>com.spotify.fmt</groupId>
@@ -712,24 +716,17 @@
       <id>clirr-compatibility-check</id>
       <!--
           CLIRR Maven plugin's dependencies are quite old and not available
-          in some build environment (Airlock).
+          in some build environments (Airlock).
           https://github.com/googleapis/java-shared-config/issues/956
-          Extracting this plugin declaration as a profile enables us to disable
-          the CLIRR dependency resolution by `mvn -P=-clirr-compatibility-check ...`
+          Keep this profile opt-in (-Pclirr-compatibility-check) so clirr:check
+          does not auto-bind to verify and fork compile during install/verify;
+          direct `mvn clirr:check` invocations inherit pluginManagement configuration.
       -->
-      <activation>
-        <!-- The compatibility check runs by default in CIs -->
-        <jdk>[1.8,)</jdk>
-      </activation>
       <build>
         <plugins>
           <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>clirr-maven-plugin</artifactId>
-            <configuration>
-              <ignoredDifferencesFile>clirr-ignored-differences.xml</ignoredDifferencesFile>
-              <logResults>true</logResults>
-            </configuration>
             <executions>
               <execution>
                 <goals>
