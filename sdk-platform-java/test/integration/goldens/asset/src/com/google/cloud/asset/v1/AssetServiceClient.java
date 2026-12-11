@@ -579,6 +579,16 @@ public class AssetServiceClient implements BackgroundResource {
    * exponential retry to poll the export operation result. For regular-size resource parent, the
    * export operation usually finishes within 5 minutes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -602,7 +612,6 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportAssetsResponse, ExportAssetsRequest> exportAssetsAsync(
       ExportAssetsRequest request) {
@@ -619,6 +628,13 @@ public class AssetServiceClient implements BackgroundResource {
    * allows you to keep track of the export. We recommend intervals of at least 2 seconds with
    * exponential retry to poll the export operation result. For regular-size resource parent, the
    * export operation usually finishes within 5 minutes.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code exportAssetsAsync(...)}
+   * on this client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
@@ -1926,6 +1942,16 @@ public class AssetServiceClient implements BackgroundResource {
    * backoff retry to poll the operation result. The metadata contains the metadata for the
    * long-running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1947,7 +1973,6 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           AnalyzeIamPolicyLongrunningResponse, AnalyzeIamPolicyLongrunningMetadata>
@@ -1965,6 +1990,14 @@ public class AssetServiceClient implements BackgroundResource {
    * to track the operation status. We recommend intervals of at least 2 seconds with exponential
    * backoff retry to poll the operation result. The metadata contains the metadata for the
    * long-running operation.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code
+   * analyzeIamPolicyLongrunningAsync(...)} on this client for simplicity, and keep this client open
+   * until the operation completes.
    *
    * <p>Sample code:
    *

@@ -919,6 +919,16 @@ public class CloudRedisClient implements BackgroundResource {
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -948,7 +958,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     </ul>
    *
    * @param instance Required. A Redis [Instance] resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> createInstanceAsync(
       @Nullable LocationName parent, String instanceId, Instance instance) {
@@ -975,6 +984,16 @@ public class CloudRedisClient implements BackgroundResource {
    *
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1005,7 +1024,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     </ul>
    *
    * @param instance Required. A Redis [Instance] resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> createInstanceAsync(
       String parent, String instanceId, Instance instance) {
@@ -1033,6 +1051,16 @@ public class CloudRedisClient implements BackgroundResource {
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1053,7 +1081,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> createInstanceAsync(CreateInstanceRequest request) {
     return createInstanceOperationCallable().futureCall(request);
@@ -1073,6 +1100,13 @@ public class CloudRedisClient implements BackgroundResource {
    *
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code createInstanceAsync(...)}
+   * on this client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
@@ -1149,6 +1183,16 @@ public class CloudRedisClient implements BackgroundResource {
    * The returned operation is automatically deleted after a few hours, so there is no need to call
    * DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1170,7 +1214,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     <p>&#42; `displayName` &#42; `labels` &#42; `memorySizeGb` &#42; `redisConfig` &#42;
    *     `replica_count`
    * @param instance Required. Update description. Only fields specified in update_mask are updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> updateInstanceAsync(
       FieldMask updateMask, Instance instance) {
@@ -1186,6 +1229,16 @@ public class CloudRedisClient implements BackgroundResource {
    * <p>Completed longrunning.Operation will contain the new instance object in the response field.
    * The returned operation is automatically deleted after a few hours, so there is no need to call
    * DeleteOperation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1206,7 +1259,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> updateInstanceAsync(UpdateInstanceRequest request) {
     return updateInstanceOperationCallable().futureCall(request);
@@ -1219,6 +1271,13 @@ public class CloudRedisClient implements BackgroundResource {
    * <p>Completed longrunning.Operation will contain the new instance object in the response field.
    * The returned operation is automatically deleted after a few hours, so there is no need to call
    * DeleteOperation.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code updateInstanceAsync(...)}
+   * on this client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
@@ -1282,6 +1341,16 @@ public class CloudRedisClient implements BackgroundResource {
   /**
    * Upgrades Redis instance to the newer Redis version specified in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1301,7 +1370,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id`
    *     refers to a GCP region.
    * @param redisVersion Required. Specifies the target version of Redis software to upgrade to.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> upgradeInstanceAsync(
       @Nullable InstanceName name, String redisVersion) {
@@ -1316,6 +1384,16 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Upgrades Redis instance to the newer Redis version specified in the request.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1336,7 +1414,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id`
    *     refers to a GCP region.
    * @param redisVersion Required. Specifies the target version of Redis software to upgrade to.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> upgradeInstanceAsync(
       String name, String redisVersion) {
@@ -1348,6 +1425,16 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Upgrades Redis instance to the newer Redis version specified in the request.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1368,7 +1455,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> upgradeInstanceAsync(UpgradeInstanceRequest request) {
     return upgradeInstanceOperationCallable().futureCall(request);
@@ -1377,6 +1463,14 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Upgrades Redis instance to the newer Redis version specified in the request.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code
+   * upgradeInstanceAsync(...)} on this client for simplicity, and keep this client open until the
+   * operation completes.
    *
    * <p>Sample code:
    *
@@ -1442,6 +1536,16 @@ public class CloudRedisClient implements BackgroundResource {
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1461,7 +1565,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id`
    *     refers to a GCP region.
    * @param inputConfig Required. Specify data to be imported.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> importInstanceAsync(
       String name, InputConfig inputConfig) {
@@ -1479,6 +1582,16 @@ public class CloudRedisClient implements BackgroundResource {
    *
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1499,7 +1612,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> importInstanceAsync(ImportInstanceRequest request) {
     return importInstanceOperationCallable().futureCall(request);
@@ -1514,6 +1626,13 @@ public class CloudRedisClient implements BackgroundResource {
    *
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code importInstanceAsync(...)}
+   * on this client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
@@ -1584,6 +1703,16 @@ public class CloudRedisClient implements BackgroundResource {
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1603,7 +1732,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id`
    *     refers to a GCP region.
    * @param outputConfig Required. Specify data to be exported.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> exportInstanceAsync(
       String name, OutputConfig outputConfig) {
@@ -1620,6 +1748,16 @@ public class CloudRedisClient implements BackgroundResource {
    *
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1640,7 +1778,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> exportInstanceAsync(ExportInstanceRequest request) {
     return exportInstanceOperationCallable().futureCall(request);
@@ -1654,6 +1791,13 @@ public class CloudRedisClient implements BackgroundResource {
    *
    * <p>The returned operation is automatically deleted after a few hours, so there is no need to
    * call DeleteOperation.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code exportInstanceAsync(...)}
+   * on this client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
@@ -1719,6 +1863,16 @@ public class CloudRedisClient implements BackgroundResource {
    * Initiates a failover of the primary node to current replica node for a specific STANDARD tier
    * Cloud Memorystore for Redis instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1740,7 +1894,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     refers to a GCP region.
    * @param dataProtectionMode Optional. Available data protection modes that the user can choose.
    *     If it's unspecified, data protection mode will be LIMITED_DATA_LOSS by default.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> failoverInstanceAsync(
       @Nullable InstanceName name, FailoverInstanceRequest.DataProtectionMode dataProtectionMode) {
@@ -1756,6 +1909,16 @@ public class CloudRedisClient implements BackgroundResource {
   /**
    * Initiates a failover of the primary node to current replica node for a specific STANDARD tier
    * Cloud Memorystore for Redis instance.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1778,7 +1941,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     refers to a GCP region.
    * @param dataProtectionMode Optional. Available data protection modes that the user can choose.
    *     If it's unspecified, data protection mode will be LIMITED_DATA_LOSS by default.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> failoverInstanceAsync(
       String name, FailoverInstanceRequest.DataProtectionMode dataProtectionMode) {
@@ -1794,6 +1956,16 @@ public class CloudRedisClient implements BackgroundResource {
   /**
    * Initiates a failover of the primary node to current replica node for a specific STANDARD tier
    * Cloud Memorystore for Redis instance.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1813,7 +1985,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> failoverInstanceAsync(
       FailoverInstanceRequest request) {
@@ -1824,6 +1995,14 @@ public class CloudRedisClient implements BackgroundResource {
   /**
    * Initiates a failover of the primary node to current replica node for a specific STANDARD tier
    * Cloud Memorystore for Redis instance.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code
+   * failoverInstanceAsync(...)} on this client for simplicity, and keep this client open until the
+   * operation completes.
    *
    * <p>Sample code:
    *
@@ -1882,6 +2061,16 @@ public class CloudRedisClient implements BackgroundResource {
   /**
    * Deletes a specific Redis instance. Instance stops serving and data is deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1899,7 +2088,6 @@ public class CloudRedisClient implements BackgroundResource {
    * @param name Required. Redis instance resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id`
    *     refers to a GCP region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteInstanceAsync(@Nullable InstanceName name) {
     DeleteInstanceRequest request =
@@ -1910,6 +2098,16 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific Redis instance. Instance stops serving and data is deleted.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1928,7 +2126,6 @@ public class CloudRedisClient implements BackgroundResource {
    * @param name Required. Redis instance resource name using the form:
    *     `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id`
    *     refers to a GCP region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteInstanceAsync(String name) {
     DeleteInstanceRequest request = DeleteInstanceRequest.newBuilder().setName(name).build();
@@ -1938,6 +2135,16 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific Redis instance. Instance stops serving and data is deleted.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -1957,7 +2164,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, Any> deleteInstanceAsync(DeleteInstanceRequest request) {
     return deleteInstanceOperationCallable().futureCall(request);
@@ -1966,6 +2172,13 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a specific Redis instance. Instance stops serving and data is deleted.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code deleteInstanceAsync(...)}
+   * on this client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
@@ -2023,6 +2236,16 @@ public class CloudRedisClient implements BackgroundResource {
   /**
    * Reschedule maintenance for a given instance in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2048,7 +2271,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     as well.
    * @param scheduleTime Optional. Timestamp when the maintenance shall be rescheduled to if
    *     reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> rescheduleMaintenanceAsync(
       @Nullable InstanceName name,
@@ -2066,6 +2288,16 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Reschedule maintenance for a given instance in a given project and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -2092,7 +2324,6 @@ public class CloudRedisClient implements BackgroundResource {
    *     as well.
    * @param scheduleTime Optional. Timestamp when the maintenance shall be rescheduled to if
    *     reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> rescheduleMaintenanceAsync(
       String name,
@@ -2110,6 +2341,16 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Reschedule maintenance for a given instance in a given project and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -2130,7 +2371,6 @@ public class CloudRedisClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, Any> rescheduleMaintenanceAsync(
       RescheduleMaintenanceRequest request) {
@@ -2140,6 +2380,14 @@ public class CloudRedisClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Reschedule maintenance for a given instance in a given project and location.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code
+   * rescheduleMaintenanceAsync(...)} on this client for simplicity, and keep this client open until
+   * the operation completes.
    *
    * <p>Sample code:
    *

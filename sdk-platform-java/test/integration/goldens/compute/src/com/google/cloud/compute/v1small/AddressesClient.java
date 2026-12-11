@@ -392,6 +392,16 @@ public class AddressesClient implements BackgroundResource {
   /**
    * Deletes the specified address resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -411,7 +421,6 @@ public class AddressesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param address Name of the address resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String address) {
@@ -427,6 +436,16 @@ public class AddressesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes the specified address resource.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -449,7 +468,6 @@ public class AddressesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(DeleteAddressRequest request) {
     return deleteOperationCallable().futureCall(request);
@@ -458,6 +476,13 @@ public class AddressesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes the specified address resource.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code deleteAsync(...)} on this
+   * client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
@@ -521,6 +546,16 @@ public class AddressesClient implements BackgroundResource {
   /**
    * Creates an address resource in the specified project by using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -540,7 +575,6 @@ public class AddressesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param addressResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, Address addressResource) {
@@ -556,6 +590,16 @@ public class AddressesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates an address resource in the specified project by using the data included in the request.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
    *
    * <p>Sample code:
    *
@@ -578,7 +622,6 @@ public class AddressesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(InsertAddressRequest request) {
     return insertOperationCallable().futureCall(request);
@@ -587,6 +630,13 @@ public class AddressesClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates an address resource in the specified project by using the data included in the request.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code insertAsync(...)} on this
+   * client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *

@@ -1048,6 +1048,16 @@ public class EchoClient implements BackgroundResource {
    * This method will wait for the requested amount of time and then return. This method showcases
    * how a client handles a request timeout.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Failures from starting or executing
+   * the operation surface through {@code get()} as an {@code ExecutionException} wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>.
+   * Calling {@code get(timeout, unit)} or {@code cancel(true)} stops local waiting or polling
+   * without cancelling the server-side operation. See the <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+   * guide</a> for lifecycle and cancellation details.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1063,7 +1073,6 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WaitResponse, WaitMetadata> waitAsync(WaitRequest request) {
     return waitOperationCallable().futureCall(request);
@@ -1073,6 +1082,13 @@ public class EchoClient implements BackgroundResource {
   /**
    * This method will wait for the requested amount of time and then return. This method showcases
    * how a client handles a request timeout.
+   *
+   * <p>Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation, which returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * representing the ongoing operation. For most use cases, prefer {@code waitAsync(...)} on this
+   * client for simplicity, and keep this client open until the operation completes.
    *
    * <p>Sample code:
    *
