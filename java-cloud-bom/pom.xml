@@ -40,14 +40,13 @@
     <module>libraries-bom</module>
 
     <!-- maven.deploy.skip is set to true in the following modules so that they are not published to Maven Central -->
-    <module>dashboard</module>
     <module>release-note-generation</module>
     <module>libraries-release-data</module>
     <module>tests</module>
     <!-- tests/dependency-convergence is not in the reactor. It depends on every artifact of the
          latest libraries-bom, so a release resolves the whole release train it just published.
          Under Airlock-only resolution that fails until Airlock imports every new 1P artifact
-         (b/568717591). CI runs it on its own: .kokoro/dashboard.sh (dependency-convergence-check). -->
+         (b/568717591). CI runs it on its own in java-cloud-bom-ci.yaml (shared-dependencies-convergence). -->
     <module>tests/validate-bom</module>
   </modules>
 
