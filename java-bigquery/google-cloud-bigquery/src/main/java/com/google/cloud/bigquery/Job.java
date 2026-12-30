@@ -56,7 +56,7 @@ public class Job extends JobInfo {
 
   private static final long serialVersionUID = -4324100991693024704L;
 
-  private static final RetrySettings DEFAULT_JOB_WAIT_SETTINGS =
+  static final RetrySettings DEFAULT_QUERY_JOB_WAIT_SETTINGS =
       RetrySettings.newBuilder()
           .setTotalTimeoutDuration(Duration.ofHours(12L))
           .setInitialRetryDelayDuration(Duration.ofSeconds(1L))
@@ -65,7 +65,7 @@ public class Job extends JobInfo {
           .setMaxRetryDelayDuration(Duration.ofMinutes(1L))
           .build();
 
-  static final RetrySettings DEFAULT_QUERY_JOB_WAIT_SETTINGS =
+  static final RetrySettings DEFAULT_JOB_WAIT_SETTINGS =
       RetrySettings.newBuilder()
           .setTotalTimeoutDuration(Duration.ofHours(12L))
           .setInitialRetryDelayDuration(Duration.ofSeconds(3L))
@@ -330,12 +330,12 @@ public class Job extends JobInfo {
       if (getConfiguration().getType() == Type.QUERY) {
         completedJobResponse =
             waitForQueryResults(
-                RetryOption.mergeToSettings(DEFAULT_JOB_WAIT_SETTINGS, waitOptions),
+                RetryOption.mergeToSettings(DEFAULT_QUERY_JOB_WAIT_SETTINGS, waitOptions),
                 bigQueryRetryConfig,
                 DEFAULT_QUERY_WAIT_OPTIONS);
       } else {
         completedJobResponse =
-            waitForJob(RetryOption.mergeToSettings(DEFAULT_QUERY_JOB_WAIT_SETTINGS, waitOptions));
+            waitForJob(RetryOption.mergeToSettings(DEFAULT_JOB_WAIT_SETTINGS, waitOptions));
       }
 
       return completedJobResponse == null ? null : reload();
@@ -401,7 +401,7 @@ public class Job extends JobInfo {
 
       QueryResponse response =
           waitForQueryResults(
-              DEFAULT_JOB_WAIT_SETTINGS,
+              DEFAULT_QUERY_JOB_WAIT_SETTINGS,
               DEFAULT_RETRY_CONFIG,
               waitOptions.toArray(new QueryResultsOption[0]));
 
