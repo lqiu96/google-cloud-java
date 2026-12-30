@@ -600,6 +600,23 @@ class JobTest {
   }
 
   @Test
+  void testDefaultWaitSettingsMatchJobTypes() {
+    assertEquals(
+        Duration.ofHours(12L), Job.DEFAULT_QUERY_JOB_WAIT_SETTINGS.getTotalTimeoutDuration());
+    assertEquals(
+        Duration.ofSeconds(1L), Job.DEFAULT_QUERY_JOB_WAIT_SETTINGS.getInitialRetryDelayDuration());
+    assertEquals(2.0, Job.DEFAULT_QUERY_JOB_WAIT_SETTINGS.getRetryDelayMultiplier());
+    assertEquals(
+        Duration.ofMinutes(1L), Job.DEFAULT_QUERY_JOB_WAIT_SETTINGS.getMaxRetryDelayDuration());
+
+    assertEquals(Duration.ofHours(12L), Job.DEFAULT_JOB_WAIT_SETTINGS.getTotalTimeoutDuration());
+    assertEquals(
+        Duration.ofSeconds(3L), Job.DEFAULT_JOB_WAIT_SETTINGS.getInitialRetryDelayDuration());
+    assertEquals(1.0, Job.DEFAULT_JOB_WAIT_SETTINGS.getRetryDelayMultiplier());
+    assertEquals(Duration.ofSeconds(3L), Job.DEFAULT_JOB_WAIT_SETTINGS.getMaxRetryDelayDuration());
+  }
+
+  @Test
   void testToAndFromPb() {
     compareJob(expectedJob, Job.fromPb(bigquery, expectedJob.toPb()));
   }
