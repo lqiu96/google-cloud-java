@@ -45,6 +45,7 @@ import com.google.api.client.http.HttpHeaders;
 import com.google.api.client.http.HttpResponseException;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.retrying.TimedAttemptSettings;
 import com.google.api.gax.rpc.ServerStream;
 import com.google.api.gax.rpc.ServerStreamingCallable;
@@ -95,6 +96,7 @@ import java.math.BigInteger;
 import java.net.ConnectException;
 import java.net.UnknownHostException;
 import java.nio.channels.Channels;
+import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -3877,6 +3879,158 @@ public class BigQueryImplTest {
     // establish idempotency
     verify(bigqueryRpcMock, times(6))
         .getQueryResultsSkipExceptionTranslation(PROJECT, JOB, null, EMPTY_RPC_OPTIONS);
+  }
+
+  @Test
+  void testJobWaitForWithEmptyRetryConfigDoesNotRetryRateLimitInGetQueryResults()
+      throws IOException {
+    JobId queryJobId = JobId.of(PROJECT, JOB);
+    Map<BigQueryRpc.Option, ?> waitOptionsMap = optionMap(Job.DEFAULT_QUERY_WAIT_OPTIONS);
+    when(bigqueryRpcMock.getQueryResultsSkipExceptionTranslation(
+            PROJECT, JOB, null, waitOptionsMap))
+        .thenThrow(new BigQueryException(400, BigQueryErrorMessages.RATE_LIMIT_EXCEEDED_MSG));
+
+    RetrySettings fastInnerRetry =
+        ServiceOptions.getDefaultRetrySettings().toBuilder()
+            .setMaxAttempts(6)
+            .setInitialRetryDelayDuration(Duration.ofMillis(1))
+            .setMaxRetryDelayDuration(Duration.ofMillis(1))
+            .build();
+    bigquery = options.toBuilder().setRetrySettings(fastInnerRetry).build().getService();
+    Job job =
+        Job.fromPb(
+            bigquery,
+            new com.google.api.services.bigquery.model.Job()
+                .setJobReference(queryJobId.toPb())
+                .setConfiguration(QUERY_JOB_CONFIGURATION_FOR_QUERY.toPb()));
+
+    assertThrows(
+        BigQueryException.class, () -> job.waitFor(BigQueryRetryConfig.newBuilder().build()));
+    verify(bigqueryRpcMock, times(1))
+        .getQueryResultsSkipExceptionTranslation(PROJECT, JOB, null, waitOptionsMap);
+  }
+
+  @Test
+  void testJobWaitForWithCustomRetryConfigAndMaxAttemptsDoesNotMultiplyRetries()
+      throws IOException {
+    JobId queryJobId = JobId.of(PROJECT, JOB);
+    Map<BigQueryRpc.Option, ?> waitOptionsMap = optionMap(Job.DEFAULT_QUERY_WAIT_OPTIONS);
+    when(bigqueryRpcMock.getQueryResultsSkipExceptionTranslation(
+            PROJECT, JOB, null, waitOptionsMap))
+        .thenThrow(new BigQueryException(400, "custom retryable error"));
+
+    RetrySettings fastInnerRetry =
+        ServiceOptions.getDefaultRetrySettings().toBuilder()
+            .setMaxAttempts(6)
+            .setInitialRetryDelayDuration(Duration.ofMillis(1))
+            .setMaxRetryDelayDuration(Duration.ofMillis(1))
+            .build();
+    bigquery = options.toBuilder().setRetrySettings(fastInnerRetry).build().getService();
+    Job job =
+        Job.fromPb(
+            bigquery,
+            new com.google.api.services.bigquery.model.Job()
+                .setJobReference(queryJobId.toPb())
+                .setConfiguration(QUERY_JOB_CONFIGURATION_FOR_QUERY.toPb()));
+
+    BigQueryRetryConfig customConfig =
+        BigQueryRetryConfig.newBuilder().retryOnMessage("custom retryable error").build();
+    assertThrows(
+        BigQueryException.class,
+        () ->
+            job.waitFor(
+                customConfig,
+                RetryOption.maxAttempts(2),
+                RetryOption.initialRetryDelayDuration(Duration.ofMillis(1)),
+                RetryOption.maxRetryDelayDuration(Duration.ofMillis(1))));
+    verify(bigqueryRpcMock, times(2))
+        .getQueryResultsSkipExceptionTranslation(PROJECT, JOB, null, waitOptionsMap);
+  }
+
+  @Test
+  void testJobWaitForWithEmptyRetryConfigStillRetriesHttp5xx()
+      throws IOException, InterruptedException {
+    JobId queryJobId = JobId.of(PROJECT, JOB);
+    Map<BigQueryRpc.Option, ?> waitOptionsMap = optionMap(Job.DEFAULT_QUERY_WAIT_OPTIONS);
+    GetQueryResultsResponse completedResponse =
+        new GetQueryResultsResponse().setJobReference(queryJobId.toPb()).setJobComplete(true);
+    com.google.api.services.bigquery.model.Job completedJobPb =
+        new com.google.api.services.bigquery.model.Job()
+            .setJobReference(queryJobId.toPb())
+            .setConfiguration(QUERY_JOB_CONFIGURATION_FOR_QUERY.toPb())
+            .setStatus(new com.google.api.services.bigquery.model.JobStatus().setState("DONE"));
+
+    when(bigqueryRpcMock.getQueryResultsSkipExceptionTranslation(
+            PROJECT, JOB, null, waitOptionsMap))
+        .thenThrow(new BigQueryException(503, "Service Unavailable"))
+        .thenReturn(completedResponse);
+    when(bigqueryRpcMock.getJobSkipExceptionTranslation(PROJECT, JOB, null, EMPTY_RPC_OPTIONS))
+        .thenReturn(completedJobPb);
+
+    RetrySettings fastInnerRetry =
+        ServiceOptions.getDefaultRetrySettings().toBuilder()
+            .setMaxAttempts(3)
+            .setInitialRetryDelayDuration(Duration.ofMillis(1))
+            .setMaxRetryDelayDuration(Duration.ofMillis(1))
+            .build();
+    bigquery = options.toBuilder().setRetrySettings(fastInnerRetry).build().getService();
+    Job job =
+        Job.fromPb(
+            bigquery,
+            new com.google.api.services.bigquery.model.Job()
+                .setJobReference(queryJobId.toPb())
+                .setConfiguration(QUERY_JOB_CONFIGURATION_FOR_QUERY.toPb()));
+
+    Job completedJob = job.waitFor(BigQueryRetryConfig.newBuilder().build());
+    assertNotNull(completedJob);
+    assertEquals(JobStatus.State.DONE, completedJob.getStatus().getState());
+    verify(bigqueryRpcMock, times(2))
+        .getQueryResultsSkipExceptionTranslation(PROJECT, JOB, null, waitOptionsMap);
+  }
+
+  @Test
+  void testJobWaitForDefaultRetryConfigRetriesRateLimitInOuterLoop()
+      throws IOException, InterruptedException {
+    JobId queryJobId = JobId.of(PROJECT, JOB);
+    Map<BigQueryRpc.Option, ?> waitOptionsMap = optionMap(Job.DEFAULT_QUERY_WAIT_OPTIONS);
+    GetQueryResultsResponse completedResponse =
+        new GetQueryResultsResponse().setJobReference(queryJobId.toPb()).setJobComplete(true);
+    com.google.api.services.bigquery.model.Job completedJobPb =
+        new com.google.api.services.bigquery.model.Job()
+            .setJobReference(queryJobId.toPb())
+            .setConfiguration(QUERY_JOB_CONFIGURATION_FOR_QUERY.toPb())
+            .setStatus(new com.google.api.services.bigquery.model.JobStatus().setState("DONE"));
+
+    when(bigqueryRpcMock.getQueryResultsSkipExceptionTranslation(
+            PROJECT, JOB, null, waitOptionsMap))
+        .thenThrow(new BigQueryException(400, BigQueryErrorMessages.RATE_LIMIT_EXCEEDED_MSG))
+        .thenThrow(new BigQueryException(400, BigQueryErrorMessages.RATE_LIMIT_EXCEEDED_MSG))
+        .thenReturn(completedResponse);
+    when(bigqueryRpcMock.getJobSkipExceptionTranslation(PROJECT, JOB, null, EMPTY_RPC_OPTIONS))
+        .thenReturn(completedJobPb);
+
+    RetrySettings fastInnerRetry =
+        ServiceOptions.getDefaultRetrySettings().toBuilder()
+            .setMaxAttempts(6)
+            .setInitialRetryDelayDuration(Duration.ofMillis(1))
+            .setMaxRetryDelayDuration(Duration.ofMillis(1))
+            .build();
+    bigquery = options.toBuilder().setRetrySettings(fastInnerRetry).build().getService();
+    Job job =
+        Job.fromPb(
+            bigquery,
+            new com.google.api.services.bigquery.model.Job()
+                .setJobReference(queryJobId.toPb())
+                .setConfiguration(QUERY_JOB_CONFIGURATION_FOR_QUERY.toPb()));
+
+    Job completedJob =
+        job.waitFor(
+            RetryOption.initialRetryDelayDuration(Duration.ofMillis(1)),
+            RetryOption.maxRetryDelayDuration(Duration.ofMillis(1)));
+    assertNotNull(completedJob);
+    assertEquals(JobStatus.State.DONE, completedJob.getStatus().getState());
+    verify(bigqueryRpcMock, times(3))
+        .getQueryResultsSkipExceptionTranslation(PROJECT, JOB, null, waitOptionsMap);
   }
 
   @Test

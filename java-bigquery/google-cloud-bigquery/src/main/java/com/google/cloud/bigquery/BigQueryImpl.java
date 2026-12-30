@@ -652,8 +652,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
 
   private final HttpBigQueryRpc bigQueryRpc;
 
-  private static final BigQueryRetryConfig EMPTY_RETRY_CONFIG =
-      BigQueryRetryConfig.newBuilder().build();
+  static final BigQueryRetryConfig EMPTY_RETRY_CONFIG = BigQueryRetryConfig.newBuilder().build();
 
   private static final BigQueryRetryConfig DEFAULT_RETRY_CONFIG =
       BigQueryRetryConfig.newBuilder()
@@ -3269,6 +3268,19 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
 
   @Override
   public QueryResponse getQueryResults(JobId jobId, QueryResultsOption... options) {
+    return getQueryResults(jobId, DEFAULT_RETRY_CONFIG, options);
+  }
+
+  /**
+   * Executes {@code jobs.getQueryResults} with an explicit {@link BigQueryRetryConfig}.
+   *
+   * <p>Called by {@link Job#waitForQueryResults} with {@link #EMPTY_RETRY_CONFIG} so message-based
+   * retries remain solely in {@link Job#waitFor(BigQueryRetryConfig, RetryOption...)}'s outer loop,
+   * while direct callers of {@link #getQueryResults(JobId, QueryResultsOption...)} keep {@link
+   * #DEFAULT_RETRY_CONFIG}.
+   */
+  QueryResponse getQueryResults(
+      JobId jobId, BigQueryRetryConfig retryConfig, QueryResultsOption... options) {
     Map<BigQueryRpc.Option, ?> optionsMap = optionMap(options);
     Span getQueryResults = null;
     if (getOptions().isOpenTelemetryTracingEnabled()
@@ -3283,7 +3295,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
     }
     try (Scope getQueryResultsScope =
         getQueryResults != null ? getQueryResults.makeCurrent() : null) {
-      return getQueryResults(jobId, getOptions(), optionsMap);
+      return getQueryResults(jobId, getOptions(), optionsMap, retryConfig);
     } finally {
       if (getQueryResults != null) {
         getQueryResults.end();
@@ -3294,7 +3306,8 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
   private static QueryResponse getQueryResults(
       JobId jobId,
       final BigQueryOptions serviceOptions,
-      final Map<BigQueryRpc.Option, ?> optionsMap) {
+      final Map<BigQueryRpc.Option, ?> optionsMap,
+      final BigQueryRetryConfig retryConfig) {
     final JobId completeJobId =
         jobId
             .setProjectId(serviceOptions.getProjectId())
@@ -3320,7 +3333,7 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
               serviceOptions.getRetrySettings(),
               BigQueryRetryHelper.maybeWrapForHttpRetry(serviceOptions.getResultRetryAlgorithm()),
               serviceOptions.getClock(),
-              DEFAULT_RETRY_CONFIG,
+              retryConfig,
               serviceOptions.isOpenTelemetryTracingEnabled(),
               serviceOptions.getOpenTelemetryTracer());
 

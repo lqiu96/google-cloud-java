@@ -502,6 +502,12 @@ public class Job extends JobInfo {
           new Callable<QueryResponse>() {
             @Override
             public QueryResponse call() {
+              if (bigquery instanceof BigQueryImpl) {
+                // Keep BigQueryRetryConfig message retries solely in this outer loop so caller
+                // config and RetryOption bounds are not overridden or multiplied by inner retries.
+                return ((BigQueryImpl) bigquery)
+                    .getQueryResults(getJobId(), BigQueryImpl.EMPTY_RETRY_CONFIG, resultsOptions);
+              }
               return bigquery.getQueryResults(getJobId(), resultsOptions);
             }
           },
